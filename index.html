@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
 /* Układ: czarne studio jak w Nocte (duże nagłówki, cienkie linie zamiast ramek, mono-etykiety, pigułki),
    struktura strony startowej jak w Goat (hero, statystyki, kroki, plany), sklep jako lookbook, w którym tło zmienia się z produktem. */
@@ -1621,6 +1621,358 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 .mc-dc .ico { font-size: 1rem; }
 .mc.g-zarzad { --gc: #ffc24a; } .mc.g-dev { --gc: #5cc8ff; } .mc.g-admin { --gc: #a98bff; } .mc.g-staff { --gc: #4be0b0; }
 @media (max-width: 960px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 520px) { .tgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* =====================================================================
+   v14: przebudowa wizualna. Monochrom, jeden akcent, Plus Jakarta Sans + Inter,
+   linie 1px, dużo oddechu, bez efektów dekoracyjnych
+   ===================================================================== */
+:root {
+  --bg: #08090C; --bg-2: #0F1117; --bg-pop: #0F1117; --theme: #08090C;
+  --fg: #F3F4F6; --fg-2: #9CA3AF; --fg-3: #6B7280;
+  --line: rgba(255, 255, 255, .08); --line-2: rgba(255, 255, 255, .14);
+  --or: #6CC4FF; --or-l: #D1D5DB; --or-rgb: 255, 255, 255; --on-or: #06121C; --or-ink: #6CC4FF;
+  --ac: #6CC4FF;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --disp: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; --mono: 'Inter', system-ui, sans-serif;
+  --tint: none; color-scheme: dark;
+}
+html, body { background: #08090C; }
+body { font: 400 1rem/1.6 var(--sans); font-variant-numeric: normal; }
+body::before, body::after, .gridov, .bloom, #bgfx, #snow, .aur, .hx-shard, .spk, .scroll-cue { display: none !important; }
+.pcard::after, .sc::after, .fc::after, .st-c::after, .kpi::after, .pf-card::after, .pod::after, .rk-row::after, .member::after, .card::after, .bt::after, .sx-card::after, .mode::before, .mode::after { display: none !important; }
+
+/* typografia */
+h1, h2, h3, .h1, .h2, .h3, .pcat-h h2, .pod h3, .pf-id h2, .kpi b, .stat b, .pc-price b, .lb-price b, .rk-nm b, .pst b, .rk-pos { font-family: var(--disp); text-transform: none; font-weight: 700; letter-spacing: -.03em; background: none; -webkit-text-fill-color: currentColor; color: var(--fg); }
+.h2 em, .h1 em { color: var(--fg-3); -webkit-text-fill-color: var(--fg-3); font-style: normal; }
+.h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.04; }
+.h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.1; }
+.lead { color: var(--fg-2); font-size: 1.05rem; line-height: 1.65; }
+.label, .mono, .eyebrow { font: 600 .72rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); }
+.label::before { content: none !important; }
+.label b { font-weight: 600; color: inherit; }
+.fine { color: var(--fg-3); }
+
+/* przyciski: jeden akcent tylko na konwersji */
+.btn { border-radius: 8px; font-weight: 600; font-size: .95rem; padding: .85em 1.5em; background: #F3F4F6; color: #08090C; }
+.btn::before { display: none; }
+.btn:hover { background: #fff; transform: none; }
+.btn-or { background: var(--ac); color: #06121C; }
+.btn-or:hover { background: #8fd3ff; color: #06121C; }
+.btn-line { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-line:hover { background: rgba(255, 255, 255, .05); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.btn-lg { padding: 1em 1.8em; font-size: 1rem; } .btn-sm { padding: .6em 1.1em; font-size: .86rem; }
+.btn.done { background: #F3F4F6; }
+.dc-btn { background: transparent; border-color: var(--line-2); color: var(--fg); } .dc-btn:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .3); }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+
+/* nagłówek */
+.annc { display: none; }
+.nav { background: rgba(8, 9, 12, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav::after { display: none; }
+.nav-in { min-height: 64px; gap: 24px; }
+.brand { height: 64px; } .brand img { height: 36px; filter: none; transform: none; } .brand::after { display: none; }
+.links { gap: 4px; }
+.links a { position: relative; padding: .9em .95em; font: 500 .75rem/1 var(--sans); letter-spacing: .1em; color: var(--fg-2); }
+.links a::after { content: ""; position: absolute; left: .95em; right: .95em; bottom: .45em; height: 1px; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.links a:hover { color: #fff; } .links a:hover::after { transform: scaleX(1); opacity: .5; }
+.links a[aria-current="page"] { color: #fff; background: none; box-shadow: none; } .links a[aria-current="page"]::after { transform: scaleX(1); opacity: 1; }
+.nav-end { gap: 8px; } .nav-end .ctl { height: 38px; border-radius: 8px; background: transparent; border-color: var(--line); } .nav-end .ctl:hover { background: rgba(255, 255, 255, .05); border-color: var(--line-2); }
+.nav-cta, .rw-btn { display: none !important; }
+.cart-link .n { color: var(--fg); } .cart-link .n.on { color: var(--ac); }
+.menu { background: #0F1117; border-color: var(--line-2); }
+.user-btn .av-s { background: #1a1d26; color: var(--fg); }
+.loader .ld-logo, .wipe img { filter: none; }
+.ld-bar i { background: #fff; box-shadow: none; } .topbar { background: var(--ac); box-shadow: none; }
+
+/* powierzchnie */
+.pcard, .sc, .fc, .st-c, .kpi, .pf-card, .rk-row, .mode, .rc-tab, .rc-form, .cdw, .qa, .plan, .card, .member, .mc, .ed .ed-art, .eds .ed-art, .tbl-wrap, .notice, .pf-head, .pf-need, .rw-promo, .sx-card, .stp4, .cat-btn, .rc-out { border-color: var(--line); border-radius: 12px; background: var(--bg-2); box-shadow: none; background-image: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pcard:hover, .card:hover, .rk-row:hover, .mc:hover, .stp4:hover, .rc-tab:hover { border-color: var(--line-2); transform: none; box-shadow: none; background: #12151d; }
+.pcard { --rc: #9CA3AF !important; --sv: #9CA3AF !important; border-top: 1px solid var(--line) !important; }
+.pcard.skin, .pcard.rank { border-top: 1px solid var(--line) !important; }
+.pc-art { background: #0b0d12; } .pc-art::before { display: none !important; } .pcard.rank .pc-art::after, .vit::after { display: none; }
+.pc-badge, .pc-badge.new, .pc-badge.best { display: none; }
+.rar, .rar.rare, .rar.epic, .rar.legendary { background: transparent; color: var(--fg-2); border: 1px solid var(--line-2); font-weight: 600; letter-spacing: .08em; }
+.sev i.on { background: var(--fg-2) !important; } .per-line b { color: var(--fg-2); } .per-bar i { background: var(--fg-2); }
+.pc-price b { color: var(--fg); }
+.pcard.rank:hover { transform: none; }
+.sc-tabs, .rk-modes, .pf-modes { background: transparent; border-radius: 10px; border: 1px solid var(--line); padding: 4px; gap: 2px; }
+.sc-tabs button, .rk-modes button, .pf-modes button { border-radius: 7px; border: 0; font: 600 .8rem/1 var(--sans); letter-spacing: 0; text-transform: none; padding: .75em 1.2em; color: var(--fg-2); background: transparent; }
+.sc-tabs button.on, .rk-modes button.on, .pf-modes button.on { background: #F3F4F6; color: #08090C; box-shadow: none; }
+.sc-tabs button small { color: var(--fg-3); } .sc-tabs button.on small { color: #6B7280; }
+.cat-btn[aria-pressed="true"] { border-color: rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .05); }
+.reveal { filter: none; transform: none; opacity: 1; transition: none; }
+.view { animation: none; }
+
+/* strona główna */
+.hero6 { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero6::before { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 420px at 50% -8%, rgba(108, 196, 255, .14), transparent 70%); pointer-events: none; }
+.hero6::after { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 100%; background: linear-gradient(180deg, rgba(255, 255, 255, .0), rgba(255, 255, 255, .06) 30%, rgba(255, 255, 255, 0)); pointer-events: none; display: none; }
+.hero6-in { position: relative; display: grid; justify-items: center; gap: 26px; text-align: center; padding-block: clamp(88px, 15vh, 168px) clamp(64px, 9vh, 104px); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: .55em 1em; border: 1px solid var(--line-2); border-radius: 999px; color: var(--fg-2); letter-spacing: .1em; }
+.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--ac); }
+.h6 { font: 700 clamp(2.9rem, 7.4vw, 6.4rem)/1 var(--disp); letter-spacing: -.045em; max-width: 14ch; margin-inline: auto; text-wrap: balance; color: #fff; }
+.lead6 { max-width: 52ch; color: var(--fg-2); font-size: clamp(1.02rem, 1.3vw, 1.2rem); line-height: 1.6; }
+.lead6 b { color: var(--fg); font-weight: 600; }
+.acts6 { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+.conn { display: inline-flex; align-items: center; gap: 12px; padding: .6em .9em; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--fg-2); font: 500 .8rem/1 var(--sans); cursor: pointer; transition: border-color .2s, color .2s; }
+.conn:hover { border-color: var(--line-2); color: #fff; }
+.conn code { font: 500 .82rem/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; color: var(--fg); }
+.conn .k { color: var(--fg-3); letter-spacing: .1em; font-size: .7rem; }
+.stats6 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); }
+.stats6 > div { display: grid; gap: 6px; padding: 28px 24px; } .stats6 > div + div { border-left: 1px solid var(--line); }
+.stats6 dt { font: 700 clamp(1.7rem, 3vw, 2.5rem)/1 var(--disp); letter-spacing: -.03em; color: #fff; order: 1; }
+.stats6 dd { margin: 0; order: 2; color: var(--fg-3); font-size: .86rem; }
+@media (max-width: 800px) { .stats6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats6 > div:nth-child(3) { border-left: 0; } .stats6 > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+.s6 { padding-block: clamp(72px, 10vw, 128px) 0; }
+.s6 + .s6 { }
+.s6-head { display: grid; gap: 14px; max-width: 62ch; margin-bottom: clamp(32px, 4vw, 52px); }
+.s6-head.row { max-width: none; display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px 32px; }
+.s6-head.row > div { display: grid; gap: 14px; max-width: 62ch; }
+.tlink { display: inline-flex; align-items: center; gap: .55em; font-weight: 500; font-size: .92rem; color: var(--fg-2); text-decoration: none; transition: color .2s; } .tlink:hover { color: #fff; } .tlink .ico { transition: transform .25s var(--ease); } .tlink:hover .ico { transform: translateX(3px); }
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.why > div { display: grid; gap: 12px; align-content: start; padding: 28px 28px 8px 0; } .why > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.why .n { font: 600 .8rem/1 var(--sans); color: var(--fg-3); letter-spacing: .08em; }
+.why h3 { font-size: 1.35rem; line-height: 1.15; } .why p { color: var(--fg-2); max-width: 38ch; }
+@media (max-width: 860px) { .why { grid-template-columns: minmax(0, 1fr); } .why > div, .why > div + div { padding: 24px 0 8px; border-left: 0; } .why > div + div { border-top: 1px solid var(--line); } }
+.st4 { gap: 0; border-top: 1px solid var(--line); }
+.stp4 { border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 28px 28px 8px 0; } .stp4 + .stp4 { padding-left: 28px; border-left: 1px solid var(--line) !important; }
+.stp4 .n { font: 600 .8rem/1 var(--sans); color: var(--fg-3); letter-spacing: .08em; } .stp4 h3 { font-size: 1.15rem; text-transform: none; } .stp4 p { color: var(--fg-2); }
+@media (max-width: 960px) { .st4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stp4, .stp4 + .stp4 { padding: 24px 20px 8px 0; border-left: 0 !important; } }
+.faq3 { max-width: 820px; margin-top: 0; }
+.qa summary { font: 600 1.05rem/1.4 var(--sans); letter-spacing: -.01em; }
+.cta6 { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px 40px; padding: clamp(32px, 5vw, 56px); border: 1px solid var(--line-2); border-radius: 14px; background: radial-gradient(600px 220px at 100% 0, rgba(108, 196, 255, .1), transparent 70%), var(--bg-2); }
+.cta6 h2 { max-width: 20ch; }
+.cta6 p { color: var(--fg-2); margin-top: 8px; }
+
+/* team: tylko leaderzy i devy */
+.tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mc { --gc: #F3F4F6; display: grid; justify-items: start; gap: 4px; padding: 24px; text-align: left; overflow: visible; }
+.mc::before { display: none; }
+.mc-av { width: 72px; height: 72px; margin: 0 0 14px; background: #161922; color: var(--fg); box-shadow: 0 0 0 1px var(--line-2); font-size: 1.3rem; }
+.mc-n { margin-top: 0; font: 700 1.2rem/1.15 var(--disp); letter-spacing: -.02em; text-transform: none; }
+.mc-role { padding: 0; background: none; color: var(--fg-2); font: 500 .78rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; }
+.mc-h { color: var(--fg-3); font: 400 .8rem/1.3 var(--sans); }
+.mc-dc { margin-top: 14px; padding: .5em 0; border: 0; color: var(--fg-2); font-weight: 500; } .mc-dc:hover { background: none; color: #fff; }
+.mc-dc .ico { display: none; }
+@media (max-width: 960px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 520px) { .tgrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* pozostałe widoki: stonowanie */
+.ph { border-bottom-color: var(--line); }
+.stat b.hot, .kpi.hl b { color: #fff; } .kpi.hl { background: var(--bg-2); border-color: var(--line); }
+.rk-row.top { background: var(--bg-2); border-color: var(--line); } .rk-row.top .rk-pos { color: #fff; }
+.rk-modes { padding: 4px; }
+.pod { background: var(--bg-2); border-color: var(--line); } .pod::before { display: none; } .pod .no { color: rgba(255, 255, 255, .07); } .pod.p1 .pst b { color: #fff; }
+.rk-av { background: #1a1d26; box-shadow: none; } .rk-nm small { color: var(--fg-3); } .rk-nm small i { display: none; }
+.rk-kd .tr i, .mbar .tr i { background: var(--fg-2); box-shadow: none; }
+.pf-tag { background: rgba(255, 255, 255, .06); color: var(--fg-2); } .pf-tag i { background: var(--ac); box-shadow: none; }
+.checks input:checked + span { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .4); }
+.agree input { accent-color: #6CC4FF; }
+.rc-tab[aria-pressed="true"] { border-color: rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .04); }
+.rc-tab b, .rc-form h2 { font-family: var(--disp); text-transform: none; letter-spacing: -.02em; }
+.fld > label, .fld > .lb { font: 600 .72rem/1.3 var(--sans); letter-spacing: .08em; color: var(--fg-3); }
+.fld > label i, .fld > .lb i { color: var(--fg-2); }
+.live i, .chip i { background: var(--ac); box-shadow: none; }
+
+/* =====================================================================
+   v15: pula 10 000 zł, karty sklepu, scena karnetów i pakietów, oś czasu, FAQ, zespół
+   ===================================================================== */
+:root { --gold: #f0b94d; --gold-l: #ffe2a0; }
+
+/* pula nagród w hero */
+.prize6 { position: relative; display: grid; justify-items: center; gap: 4px; padding: 18px 40px 20px; border: 1px solid rgba(240, 185, 77, .38); border-radius: 14px; background: radial-gradient(120% 160% at 50% -20%, rgba(240, 185, 77, .2), transparent 70%), #0F1117; box-shadow: 0 0 0 1px rgba(240, 185, 77, .06), 0 30px 80px -34px rgba(240, 185, 77, .45); }
+.prize6 .pl { font: 600 .7rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.prize6 b { font: 800 clamp(2.4rem, 5.4vw, 4rem)/1 var(--disp); letter-spacing: -.04em; background: linear-gradient(180deg, #fff3cf, #f0b94d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.prize6 b small { font-size: .42em; letter-spacing: .02em; margin-left: .15em; }
+.prize6 .ps { color: var(--fg-2); font-size: .86rem; }
+
+/* sekcja campu z pulą */
+.camp { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 14px; }
+.pz { position: relative; display: grid; align-content: space-between; gap: 28px; padding: clamp(28px, 4vw, 48px); min-height: 360px; border: 1px solid rgba(240, 185, 77, .32); border-radius: 14px; overflow: hidden; background: radial-gradient(90% 120% at 0 0, rgba(240, 185, 77, .18), transparent 62%), #0F1117; }
+.pz::after { content: "10 000"; position: absolute; right: -2%; bottom: -14%; font: 800 clamp(7rem, 16vw, 14rem)/1 var(--disp); letter-spacing: -.06em; color: rgba(240, 185, 77, .045); pointer-events: none; }
+.pz .pl { font: 600 .72rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.pz b { display: block; font: 800 clamp(3.4rem, 8vw, 6.6rem)/.95 var(--disp); letter-spacing: -.05em; margin-top: 14px; background: linear-gradient(180deg, #fff3cf, #f0b94d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.pz b small { font-size: .38em; letter-spacing: .01em; margin-left: .12em; }
+.pz p { position: relative; z-index: 1; color: var(--fg-2); max-width: 40ch; }
+.cmpf { display: grid; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); }
+.cmpf > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 20px 26px; } .cmpf > div + div { border-top: 1px solid var(--line); }
+.cmpf dt { color: var(--fg-3); font-size: .9rem; } .cmpf dd { margin: 0; font-weight: 600; text-align: right; }
+.camp .acts { grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+@media (max-width: 860px) { .camp { grid-template-columns: minmax(0, 1fr); } }
+
+/* oś czasu */
+.tml { position: relative; display: grid; gap: 0; max-width: 920px; }
+.tml::before { content: ""; position: absolute; left: 31px; top: 14px; bottom: 14px; width: 1px; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .06)); }
+.tml-i { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 20px; padding-bottom: 44px; }
+.tml-i:last-child { padding-bottom: 0; }
+.tml-n { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--line-2); border-radius: 50%; background: #08090C; font: 700 1.05rem/1 var(--disp); letter-spacing: -.02em; color: var(--fg); }
+.tml-i.now .tml-n { border-color: rgba(240, 185, 77, .6); color: var(--gold-l); box-shadow: 0 0 0 5px rgba(240, 185, 77, .08); }
+.tml-c { display: grid; gap: 8px; align-content: start; padding-top: 4px; }
+.tml-w { font: 600 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--fg-3); }
+.tml-i.now .tml-w { color: var(--gold); }
+.tml-c h3 { font: 700 clamp(1.3rem, 2.2vw, 1.7rem)/1.15 var(--disp); letter-spacing: -.03em; }
+.tml-c p { color: var(--fg-2); max-width: 62ch; }
+.history { padding-top: 40px; }
+
+/* FAQ */
+.faq6 { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+.faq6-l { position: sticky; top: calc(var(--nav-h) + 28px); display: grid; gap: 18px; justify-items: start; }
+.faq6-l .lead { max-width: 34ch; }
+.faq6-r { display: grid; gap: 10px; }
+.fq { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); transition: border-color .2s, background .2s; }
+.fq:hover { border-color: var(--line-2); }
+.fq.open { border-color: rgba(255, 255, 255, .22); background: #12151d; }
+.fq:focus-within:has(:focus-visible) { border-color: rgba(255, 255, 255, .4); }
+.fq > button { display: flex; justify-content: space-between; align-items: center; gap: 20px; width: 100%; padding: 22px 24px; border: 0; background: none; color: var(--fg); text-align: left; font: 600 1.02rem/1.4 var(--sans); letter-spacing: -.01em; outline: none; border-radius: 12px; }
+.fq > button:focus { outline: none; } .fq > button:focus-visible { outline: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.fq .pm { position: relative; flex: none; width: 18px; height: 18px; transition: transform .35s var(--ease); }
+.fq .pm::before, .fq .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; margin-top: -.75px; background: var(--fg-2); border-radius: 2px; }
+.fq .pm::after { transform: rotate(90deg); }
+.fq.open .pm { transform: rotate(45deg); } .fq.open .pm::before, .fq.open .pm::after { background: #fff; }
+.fq-p { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .38s var(--ease); }
+.fq.open .fq-p { grid-template-rows: 1fr; }
+.fq-p > div { overflow: hidden; } .fq-p p { padding: 0 24px 24px; max-width: 62ch; color: var(--fg-2); }
+@media (max-width: 860px) { .faq6 { grid-template-columns: minmax(0, 1fr); } .faq6-l { position: static; } }
+
+/* karty produktów */
+.pc2 { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: 14px; background: #0c0e14; overflow: hidden; transition: border-color .25s, transform .3s var(--ease); }
+.pc2:hover { border-color: var(--line-2); transform: translateY(-3px); }
+.pc2-stage { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; isolation: isolate; cursor: pointer; background: radial-gradient(60% 55% at 50% 42%, color-mix(in srgb, var(--rc, #8b93a1) 26%, transparent), transparent 72%), #0a0c11; }
+.pc2-stage .wm { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); z-index: -1; text-align: center; font: 800 clamp(3.4rem, 7vw, 5.6rem)/1 var(--disp); letter-spacing: -.05em; color: rgba(255, 255, 255, .045); white-space: nowrap; overflow: hidden; }
+.pc2-stage .flr { position: absolute; left: 12%; right: 12%; bottom: 7%; height: 28%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--rc, #8b93a1) 24%, transparent), transparent), repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 22px); -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); transform: perspective(220px) rotateX(58deg); }
+.pc2-stage img { width: 88%; height: 88%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .55)); transition: transform .5s var(--ease); }
+.pc2:hover .pc2-stage img { transform: scale(1.05) translateY(-3px); }
+.tg { position: absolute; z-index: 2; top: 14px; display: inline-flex; align-items: center; padding: .5em .8em; border-radius: 6px; font: 700 .64rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.tg.l { left: 14px; } .tg.r { right: 14px; }
+.tg.hot { background: #F3F4F6; color: #08090C; }
+.tg.bonus { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.tg.rar { color: var(--rc); background: color-mix(in srgb, var(--rc) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rc) 45%, transparent); }
+.tg.mut { color: var(--fg-2); background: rgba(255, 255, 255, .05); }
+.pc2-body { display: grid; gap: 10px; align-content: start; padding: 20px 20px 20px; }
+.pc2-body h3 { font: 700 1.2rem/1.15 var(--disp); letter-spacing: -.02em; }
+.pc2-body .d { color: var(--fg-2); font-size: .9rem; line-height: 1.5; min-height: 2.7em; }
+.pc2-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc2-meta span { padding: .35em .7em; border-radius: 6px; background: rgba(255, 255, 255, .05); color: var(--fg-2); font-size: .74rem; font-weight: 500; }
+.pc2-price { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.pc2-price b { font: 800 1.7rem/1 var(--disp); letter-spacing: -.03em; }
+.pc2-price small { color: var(--fg-3); font-size: .78rem; }
+.pc2-price s { color: var(--fg-3); font-size: .86rem; margin-left: 8px; font-weight: 500; }
+.pc2-buy { width: 100%; padding: .95em 1em; }
+.pgrid .pc2 { min-width: 0; }
+
+/* scena karnetów i pakietów */
+.stg { display: grid; gap: 14px; }
+.stg-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.stg-pills button { display: inline-flex; align-items: baseline; gap: 10px; padding: .7em 1.1em; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--fg-2); font: 600 .86rem/1 var(--sans); transition: border-color .2s, color .2s, background .2s; }
+.stg-pills button small { color: var(--fg-3); font-weight: 500; }
+.stg-pills button:hover { border-color: var(--line-2); color: #fff; }
+.stg-pills button[aria-pressed="true"] { background: #F3F4F6; border-color: #F3F4F6; color: #08090C; } .stg-pills button[aria-pressed="true"] small { color: #6B7280; }
+.stg-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; background: #0c0e14; overflow: hidden; }
+.stg-perks { display: grid; align-content: start; gap: 6px; padding: 28px 24px; border-right: 1px solid var(--line); }
+.stg-perks .label { margin-bottom: 8px; }
+.pk { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); }
+.pk:first-of-type { border-top: 0; }
+.pk .rt { display: inline-flex; align-items: center; gap: 8px; font: 700 .62rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--rc); }
+.pk .rt i { width: 6px; height: 6px; border-radius: 50%; background: var(--rc); box-shadow: 0 0 10px var(--rc); }
+.pk span.t { font-weight: 500; line-height: 1.4; }
+.stg-vis { position: relative; display: grid; place-items: center; min-height: 420px; overflow: hidden; isolation: isolate; background: radial-gradient(52% 50% at 50% 44%, color-mix(in srgb, var(--rc) 30%, transparent), transparent 74%), #090b10; }
+.stg-vis .wm { position: absolute; left: 0; right: 0; top: 46%; transform: translateY(-50%); z-index: -1; text-align: center; font: 800 clamp(5rem, 12vw, 10rem)/1 var(--disp); letter-spacing: -.06em; color: rgba(255, 255, 255, .05); white-space: nowrap; overflow: hidden; text-transform: uppercase; }
+.stg-vis .flr { position: absolute; left: 8%; right: 8%; bottom: 4%; height: 34%; z-index: -1; background: radial-gradient(closest-side, color-mix(in srgb, var(--rc) 30%, transparent), transparent), repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 1px, transparent 1px 28px), repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 22px); -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent); transform: perspective(300px) rotateX(62deg); }
+.stg-vis img { width: min(92%, 560px); height: auto; filter: drop-shadow(0 28px 36px rgba(0, 0, 0, .6)); animation: stgin .5s var(--ease) both; }
+@keyframes stgin { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.stg-buy { display: grid; align-content: space-between; gap: 22px; padding: 28px 26px; border-left: 1px solid var(--line); }
+.stg-buy .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.stg-buy .tags .tg { position: static; }
+.stg-buy h3 { font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.1 var(--disp); letter-spacing: -.03em; margin-top: 14px; }
+.stg-buy .d { color: var(--fg-2); margin-top: 10px; font-size: .95rem; }
+.stg-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.stg-price b { font: 800 clamp(2.1rem, 3.4vw, 2.8rem)/1 var(--disp); letter-spacing: -.04em; }
+.stg-price small { color: var(--fg-3); } .stg-price s { color: var(--fg-3); }
+.stg-save { padding: .5em .8em; border-radius: 6px; background: rgba(255, 255, 255, .08); font-size: .8rem; font-weight: 600; }
+.stg-cta { display: grid; gap: 8px; }
+.stg-cta .btn { width: 100%; }
+@media (max-width: 1000px) { .stg-main { grid-template-columns: minmax(0, 1fr); } .stg-perks { border-right: 0; border-bottom: 1px solid var(--line); order: 2; } .stg-buy { border-left: 0; border-top: 1px solid var(--line); order: 3; } .stg-vis { order: 1; min-height: 300px; } }
+
+/* zespół z opisami */
+.tgrid.tl2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mc { grid-template-columns: 76px minmax(0, 1fr); column-gap: 20px; align-items: start; justify-items: start; padding: 28px; }
+.mc-av { grid-row: 1 / span 4; margin: 0; width: 76px; height: 76px; }
+.mc-bio { grid-column: 2; margin-top: 10px; color: var(--fg-2); font-size: .93rem; line-height: 1.55; }
+.mc-dc { grid-column: 2; }
+.mc > * { grid-column: 2; } .mc > .mc-av { grid-column: 1; }
+@media (max-width: 700px) { .tgrid.tl2 { grid-template-columns: minmax(0, 1fr); } .mc { grid-template-columns: 60px minmax(0, 1fr); } .mc-av { width: 60px; height: 60px; } }
+
+/* ===== v16: pula w statystykach i tabela campu, zespół bez opisów ===== */
+.prize6, .pz { display: none; }
+.stats6 { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+.stats6 .hl { position: relative; }
+.stats6 .hl::before { content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 2px; background: var(--gold); }
+.stats6 .hl dt { font-size: clamp(2.3rem, 4.4vw, 3.5rem); }
+.stats6 .hl dd { color: var(--gold-l); }
+@media (max-width: 800px) {
+  .stats6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats6 .hl { grid-column: 1 / -1; } .stats6 > div + div { border-left: 0; } .stats6 > div:nth-child(3) { border-left: 1px solid var(--line); } .stats6 > div:nth-child(n+2) { border-top: 1px solid var(--line); }
+}
+.camp2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.camp2-l { display: grid; gap: 18px; justify-items: start; }
+.camp2-l .lead { max-width: 44ch; }
+.camp2-l .note { color: var(--fg-3); font-size: .92rem; max-width: 44ch; }
+.camp2-l .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.cmpf { box-shadow: none; }
+.cmpf .hl { box-shadow: inset 2px 0 0 var(--gold); background: rgba(240, 185, 77, .05); }
+.cmpf .hl dt { color: var(--gold-l); } .cmpf .hl dd { font: 700 1.5rem/1 var(--disp); letter-spacing: -.03em; color: #fff; }
+@media (max-width: 860px) { .camp2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* zespół: karty bez opisów */
+.tgrid.tl2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mc { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+.mc > * { grid-column: auto; } .mc > .mc-av { grid-column: auto; grid-row: auto; margin-bottom: 14px; width: 72px; height: 72px; }
+.mc-dc { grid-column: auto; }
+@media (max-width: 960px) { .tgrid.tl2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 520px) { .tgrid.tl2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== v18: pula + rowny sklep ===== */
+.pool6 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 16px; background: #0c0e14; overflow: hidden; margin-top: 8px; }
+.pool6-main { position: relative; display: grid; align-content: center; gap: 10px; padding: clamp(24px, 3.4vw, 44px) clamp(24px, 3.6vw, 52px); border-right: 1px solid var(--line); }
+.pool6-main::before { content: ""; position: absolute; left: clamp(24px, 3.6vw, 52px); top: 0; width: 64px; height: 3px; background: var(--gold); }
+.pool6-k { font: 700 .74rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--gold-l, #f5cf7a); }
+.pool6-v { font: 800 clamp(3.4rem, 8.4vw, 7rem)/.95 var(--disp); letter-spacing: -.05em; color: #fff; white-space: nowrap; }
+.pool6-v i { font-style: normal; font-size: .46em; letter-spacing: -.01em; color: var(--gold-l, #f5cf7a); margin-left: .12em; }
+.pool6-s { color: var(--fg-2); font-size: clamp(.9rem, 1.2vw, 1.02rem); }
+.pool6-st { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.pool6-st > div { display: grid; align-content: center; gap: 8px; padding: 24px clamp(14px, 2vw, 28px); } .pool6-st > div + div { border-left: 1px solid var(--line); }
+.pool6-st dt { font: 700 clamp(1.8rem, 3.2vw, 2.7rem)/1 var(--disp); letter-spacing: -.03em; color: #fff; order: 1; }
+.pool6-st dd { margin: 0; order: 2; color: var(--fg-3); font-size: .84rem; line-height: 1.35; }
+@media (max-width: 900px) {
+  .pool6 { grid-template-columns: minmax(0, 1fr); }
+  .pool6-main { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 520px) { .pool6-st > div { padding: 18px 12px; } .pool6-st dt { font-size: 1.5rem; } }
+
+/* siatki */
+.pgrid { align-items: stretch; }
+.pgrid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pgrid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pgrid.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1280px) { .pgrid.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } .pgrid.n4 .pc2-body { padding: 18px; } }
+.pgrid.n4 .pc2-stage, .pgrid.n2 .pc2-stage { aspect-ratio: 16 / 11; }
+@media (max-width: 760px) { .pgrid.n3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .pgrid.n2, .pgrid.n4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* karta */
+.pc2 { display: flex; flex-direction: column; height: 100%; }
+.pc2-stage { flex: none; width: 100%; }
+.pc2-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; align-content: normal; padding: 20px; }
+.pc2-body h3 { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc2-body .d { margin: 0; min-height: 2.9em; font-size: .88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pc2-inc { list-style: none; margin: 2px 0 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; align-content: start; gap: 9px; min-height: calc(3 * 1.25rem + 2 * 9px + 14px); }
+.pc2-inc li { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: .84rem; line-height: 1.25rem; color: var(--fg-2); }
+.pc2-inc li i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--rc, #6b7280); }
+.pc2-inc li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc2-foot { margin-top: auto; display: grid; gap: 12px; padding-top: 6px; }
+.pc2-note { font-size: .78rem; color: var(--fg-3); } .pc2-note b { color: #fff; font-weight: 700; }
+.pc2-price { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pc2-price .pp { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; min-width: 0; }
+.pc2-price .pp s { margin: 0; }
+.pc2-price small { white-space: nowrap; }
+.pc2-buy { width: 100%; }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
 <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
@@ -1633,7 +1985,6 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 </div>
 <div class="topbar" id="topbar" aria-hidden="true"></div>
 
-<div class="annc"><i class="dot"></i><b data-i18n="an_a">Edycja III · styczeń 2027</b><i class="sep"></i><span data-i18n="an_b">Do wygrania łącznie 10 000 zł</span><i class="sep"></i><a data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener" data-i18n="an_c">Zapisz skład na Discordzie →</a></div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#start" aria-label="VKCup"><img src="assets/ice-logo.webp" width="88" height="54" alt="VKCup"></a>
@@ -1656,7 +2007,6 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
         </div>
       </div>
       <div class="menu-wrap" id="authWrap"></div>
-      <a class="btn btn-or btn-sm nav-cta" href="#sklep"><span data-i18n="h2_buy">Kup wejściówkę</span></a>
       <button class="ctl cart-link" id="cartOpen" type="button" aria-label="Cart"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span class="n" id="cartN">0</span></button>
     </div>
   </div>
@@ -1665,90 +2015,88 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 <main>
   <!-- ============ START ============ -->
   <section class="view" id="view-start" data-view="start" aria-labelledby="stH">
-    <div class="hero4" id="hero">
-      <canvas id="snow" aria-hidden="true"></canvas>
-      <div class="wrap hero4-in">
-        <div class="h4-copy">
-          <div class="chips"><span class="chip"><i></i><span data-i18n="h4_open">Zapisy na Edycję III otwarte</span></span><button class="chip" type="button" data-copy-cmd><span class="k">F8</span><code data-cmd>connect 83.168.107.4</code><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr" data-i18n="copy">Kopiuj</span></button></div>
-          <div class="h5w">
-            <h1 class="h5-h1 hx-h1" id="stH">
-              <span class="on" data-i18n="hero_a1">Największy serwer <em>Camp w Polsce.</em></span>
-              <span data-i18n="hero_a4">Do wygrania łącznie <em>10 000 zł.</em></span>
-            </h1>
-            <i class="spk" style="left:2%;top:6%;--d:0s"></i><i class="spk" style="left:96%;top:2%;--d:1.2s"></i><i class="spk" style="left:50%;top:-4%;--d:2.1s"></i><i class="spk" style="left:88%;top:68%;--d:.6s"></i><i class="spk" style="left:8%;top:72%;--d:1.8s"></i>
-          </div>
-          <p class="h4-p" data-i18n="h2_sub"></p>
-          <div class="h4-acts">
-            <a class="btn btn-or btn-lg" href="#sklep"><span data-i18n="h2_buy">Kup wejściówkę</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-            <a class="btn btn-line btn-lg" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><svg class="ico glyph" aria-hidden="true"><use href="#b-discord"/></svg><span data-i18n="h2_dc">Dołącz na Discord</span><span class="lv"><i></i><span id="liveN" data-i18n="live_idle">Zapisy otwarte</span></span></a>
-          </div>
-          <ul class="trust"><li><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg><span data-i18n="tr1">Aktywacja zaraz po płatności</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-i18n="tr2">Płatności przez SellAuth</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="tr3">Zapisy przez Discord</span></li></ul>
+    <div class="hero6" id="hero">
+      <div class="wrap hero6-in">
+        <span class="eyebrow"><i></i><span data-i18n="h6_eyebrow">Edycja III · styczeń 2027</span></span>
+        <h1 class="h6" id="stH" data-i18n="h6_h">Największy serwer Camp w Polsce.</h1>
+        <p class="lead6" data-i18n="h6_lead"></p>
+        <div class="acts6">
+          <a class="btn btn-or btn-lg" href="#sklep"><span data-i18n="h6_buy">Kup wejściówkę</span></a>
+          <a class="btn btn-line btn-lg" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><span data-i18n="h6_dc">Dołącz na Discord</span></a>
+        </div>
+        <button class="conn" type="button" data-copy-cmd><span class="k">F8</span><code data-cmd>connect vkcup.pl</code><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span class="sr" data-i18n="copy">Kopiuj</span></button>
+      </div>
+      <div class="wrap">
+        <div class="pool6">
+          <div class="pool6-main"><span class="pool6-k" data-i18n="pz_k">Do wygrania łącznie</span><b class="pool6-v">10 000<i>zł</i></b><span class="pool6-s" data-i18n="pz_s2">w III edycji VK Cup · styczeń 2027</span></div>
+          <dl class="pool6-st">
+            <div><dt>128</dt><dd data-i18n="st_a">Slotów w campie</dd></div>
+            <div><dt>III</dt><dd data-i18n="st_b">Edycja VK Cup</dd></div>
+            <div><dt>24/7</dt><dd data-i18n="st_c">Trening i wagery</dd></div>
+          </dl>
         </div>
       </div>
     </div>
 
     <div class="wrap">
-      <div class="facts4">
-        <div><b class="cnt" data-count="128">128</b><span data-i18n="n_slots">Slotów w campie</span></div>
-        <div><b class="cnt" data-count="3">3</b><span data-i18n="n_ed">Edycje turnieju</span></div>
-        <div><b>24<em>/</em>7</b><span data-i18n="n_train">Trening i wagery</span></div>
-        <div><b>10 000<em> zł</em></b><span data-i18n="n_prize">Do wygrania łącznie</span></div>
-      </div>
-
-      <div class="sec4">
-        <div class="head4 reveal"><div class="copy"><span class="label"><b data-i18n="sum_label">W skrócie</b></span><h2 class="h2" data-i18n="sum_h">Camp, wager i trening.</h2><p class="lead" data-i18n="sum_lead"></p></div></div>
-        <div class="modes">
-          <article class="mode reveal"><span class="label"><b data-i18n="c1_l">Campy</b></span><h3 data-i18n="c1_h"></h3><p data-i18n="c1_p"></p><svg class="svgv" viewBox="0 0 400 150" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="392" height="142" rx="10" stroke="rgba(150,200,255,.22)" fill="rgba(92,200,255,.04)"/>
-<circle cx="200" cy="75" r="64" stroke="rgba(150,200,255,.25)"/><circle cx="200" cy="75" r="42" class="dash" stroke="#5cc8ff"/><circle cx="200" cy="75" r="20" stroke="#a6e0ff"/><circle cx="200" cy="75" r="42" class="pulse-r" stroke="#5cc8ff"/>
-<g fill="#fff" stroke="none"><circle cx="150" cy="56" r="3.5"/><circle cx="172" cy="104" r="3.5"/><circle cx="236" cy="62" r="3.5"/><circle cx="218" cy="96" r="3.5"/><circle cx="96" cy="88" r="3.5" opacity=".4"/><circle cx="318" cy="48" r="3.5" opacity=".4"/></g></svg></article>
-          <article class="mode reveal"><span class="label"><b data-i18n="c2_l">Wager</b></span><h3 data-i18n="c2_h"></h3><p data-i18n="c2_p"></p><svg class="svgv" viewBox="0 0 400 150" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="4" y="6" width="150" height="86" rx="10" stroke="rgba(150,200,255,.28)" fill="rgba(92,200,255,.07)"/><rect x="246" y="6" width="150" height="86" rx="10" stroke="rgba(150,200,255,.28)"/>
-<text x="20" y="32" fill="#a6e0ff" font-size="10.5" letter-spacing="2.4" font-family="DM Mono, monospace">GRACZ A</text><text x="20" y="78" fill="#fff" font-size="38" font-family="Chakra Petch, sans-serif" font-weight="700">07</text>
-<text x="262" y="32" fill="rgba(238,246,255,.5)" font-size="10.5" letter-spacing="2.4" font-family="DM Mono, monospace">GRACZ B</text><text x="262" y="78" fill="rgba(238,246,255,.85)" font-size="38" font-family="Chakra Petch, sans-serif" font-weight="700">05</text>
-<path d="M178 38 200 26 222 38 222 62 200 74 178 62Z" stroke="#5cc8ff" fill="rgba(92,200,255,.12)"/><text x="200" y="56" text-anchor="middle" fill="#fff" font-size="14" font-family="Chakra Petch, sans-serif" font-weight="700">VS</text>
-<rect x="4" y="106" width="392" height="40" rx="8" stroke="rgba(150,200,255,.22)"/><text x="18" y="131" fill="rgba(238,246,255,.5)" font-size="10" letter-spacing="2.4" font-family="DM Mono, monospace">STAWKA</text><text x="84" y="132" fill="#a6e0ff" font-size="16" font-family="Chakra Petch, sans-serif" font-weight="700">500 VK</text><rect x="214" y="123" width="164" height="6" rx="3" fill="rgba(255,255,255,.08)" stroke="none"/><rect x="214" y="123" width="104" height="6" rx="3" fill="#5cc8ff" stroke="none"/></svg></article>
-          <article class="mode reveal"><span class="label"><b data-i18n="c3_l">Trening</b></span><h3 data-i18n="c3_h"></h3><p data-i18n="c3_p"></p><svg class="svgv" viewBox="0 0 400 150" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="392" height="142" rx="10" stroke="rgba(150,200,255,.25)" fill="rgba(92,200,255,.04)"/><g stroke="rgba(150,200,255,.1)"><path d="M4 40H396M4 76H396M4 112H396M70 4V146M136 4V146M202 4V146M268 4V146M334 4V146"/></g>
-<g stroke="rgba(150,200,255,.4)" fill="rgba(150,200,255,.06)"><rect x="40" y="22" width="52" height="28" rx="3"/><rect x="300" y="20" width="60" height="34" rx="3"/><rect x="236" y="94" width="46" height="30" rx="3"/><rect x="80" y="92" width="64" height="24" rx="3"/><path d="M168 54 196 42 224 54 224 78 196 90 168 78Z"/></g>
-<path class="dash" d="M52 128C110 116 150 138 196 102S300 90 352 120" stroke="#5cc8ff"/><circle cx="196" cy="66" r="24" stroke="#5cc8ff" class="pulse-r"/><circle cx="196" cy="66" r="5" fill="#a6e0ff" stroke="none"/><path d="M196 51V59M196 73V81M181 66H189M203 66H211" stroke="#a6e0ff"/></svg></article>
+      <div class="s6" id="camp">
+        <div class="s6-head"><span class="label" data-i18n="cp_label">Edycja III</span><h2 class="h2" data-i18n="cp_h">Camp o pulę 10 000 zł.</h2></div>
+        <div class="camp2">
+          <div class="camp2-l"><p class="lead" data-i18n="cp_lead"></p><p class="note" data-i18n="cp_note"></p>
+            <div class="acts"><a class="btn btn-or btn-lg" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><span data-i18n="pk_btn">Zapisz skład</span></a><a class="btn btn-line btn-lg" href="#regulamin"><span data-i18n="n_rules">Regulamin</span></a></div></div>
+          <dl class="cmpf">
+            <div class="hl"><dt data-i18n="pz_l">Pula nagród</dt><dd data-i18n="cp_v5">10 000 zł łącznie</dd></div>
+            <div><dt data-i18n="cp_f1">Termin</dt><dd data-i18n="cp_v1">Styczeń 2027</dd></div><div><dt data-i18n="cp_f2">Format</dt><dd data-i18n="cp_v2">Składy po 3–5 osób</dd></div><div><dt data-i18n="cp_f3">Sloty</dt><dd data-i18n="cp_v3">128</dd></div>
+            <div><dt data-i18n="cp_f4">Zapisy</dt><dd data-i18n="cp_v4">Discord</dd></div>
+          </dl>
         </div>
       </div>
 
-      <div class="sec4">
-        <div class="prize reveal">
-          <div class="prize-n">10 000<small> zł</small></div>
-          <div class="prize-c"><span class="label"><b data-i18n="pk_label">Pula nagród</b></span><h2 class="h2" data-i18n="pk_h">Gramy o 10 000 zł.</h2><p data-i18n="pk_p"></p>
-            <a class="btn btn-or" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><svg class="ico glyph" aria-hidden="true"><use href="#b-discord"/></svg><span data-i18n="pk_btn">Zapisz skład</span></a></div>
-          <div class="eds" id="homeEds" hidden></div>
+      <div class="s6">
+        <div class="s6-head"><span class="label" data-i18n="why_label">Serwer</span><h2 class="h2" data-i18n="why_h">Gramy o wygraną. Cały czas.</h2><p class="lead" data-i18n="why_lead"></p></div>
+        <div class="why">
+          <div><span class="n">01</span><h3 data-i18n="w1_h">Campy</h3><p data-i18n="w1_p"></p></div>
+          <div><span class="n">02</span><h3 data-i18n="w2_h">System Wager</h3><p data-i18n="w2_p"></p></div>
+          <div><span class="n">03</span><h3 data-i18n="w3_h">Mapy treningowe</h3><p data-i18n="w3_p"></p></div>
         </div>
       </div>
 
-      <div class="sec4">
-        <div class="head4 reveal"><div class="copy"><span class="label"><b data-i18n="how_label">Jak to działa</b></span><h2 class="h2" data-i18n="how_h">Zacznij grać w czterech krokach.</h2></div></div>
+      <div class="s6">
+        <div class="s6-head"><span class="label" data-i18n="hist_story">Historia</span><h2 class="h2" data-i18n="hist_story_h">Od RP do największego Cupa w Polsce.</h2></div>
+        <div id="homeTl"></div>
+      </div>
+
+      <div class="s6" id="storeSc">
+        <div class="s6-head row"><div><span class="label" data-i18n="s6_label">Sklep</span><h2 class="h2" data-i18n="s6_h">Wejściówki, coinsy, skiny.</h2><p class="lead" data-i18n="s6_lead"></p></div><a class="tlink" href="#sklep"><span data-i18n="plans_all">Cały sklep</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        <div class="sc-tabs" id="scTabs" role="tablist" style="margin-bottom:20px"></div>
+        <div class="pgrid" id="scGrid"></div>
+        <p class="fine" style="margin-top:24px" data-i18n="plans_note"></p>
+      </div>
+
+      <div class="s6">
+        <div class="s6-head"><span class="label" data-i18n="how_label2">Jak dołączyć</span><h2 class="h2" data-i18n="how_h2">Cztery kroki do pierwszego campu.</h2></div>
         <div class="st4" id="homeSteps"></div>
       </div>
 
-      <div class="sec4" id="storeSc">
-        <div class="head4 reveal"><div class="copy"><span class="label"><b data-i18n="sh_label">Sklep</b></span><h2 class="h2" data-i18n="sc_h">Wejściówka, coinsy, skiny.</h2><p class="lead" data-i18n="sc_lead"></p></div><a class="tlink" href="#sklep"><span data-i18n="plans_all">Cały sklep</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
-        <div class="sc-tabs" id="scTabs" role="tablist"></div>
-        <div class="pgrid" id="scGrid"></div>
-        <p class="fine reveal" style="text-align:center;margin-top:28px" data-i18n="plans_note"></p>
+      <div class="s6">
+        <div class="s6-head row"><div><span class="label" data-i18n="tm6_label">Zespół</span><h2 class="h2" data-i18n="tm6_h">Ludzie za VKCup.</h2></div><a class="tlink" href="#team"><span data-i18n="team_all">Cały zespół</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        <div class="tgrid tl2" id="homeTeam"></div>
       </div>
 
-      <div class="sec4">
-        <div class="head4 reveal"><div class="copy"><span class="label"><b data-i18n="team_label">Ludzie</b></span><h2 class="h2">Team</h2></div><a class="tlink" href="#team"><span data-i18n="team_all">Cały zespół</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
-        <div class="tgrid" id="homeTeam" style="margin-top:0"></div>
-      </div>
-
-      <div class="sec4">
-        <div class="head4 reveal"><div class="copy"><span class="label"><b data-i18n="faq_label">Pytania</b></span><h2 class="h2" data-i18n="faq_h">Zanim wbijesz.</h2></div></div>
-        <div class="faq3 reveal" id="faq3" style="margin-top:0"></div>
-      </div>
-
-      <div class="sec4" style="padding-bottom:clamp(60px,8vw,110px)">
-        <div class="cta reveal">
-          <div style="display:grid;gap:22px"><span class="label" data-i18n="cta_label">3. edycja · styczeń 2027</span><h2 class="h2" data-i18n="cta_h">Zbierz team i wbij do gry.</h2></div>
-          <a class="btn btn-lg" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><svg class="ico glyph" aria-hidden="true"><use href="#b-discord"/></svg><span data-i18n="cta_btn">Dołącz na Discord</span></a>
+      <div class="s6">
+        <div class="faq6">
+          <div class="faq6-l"><span class="label" data-i18n="faq_label">Pytania</span><h2 class="h2" data-i18n="faq6_h">Najczęstsze pytania.</h2><p class="lead" data-i18n="faq_l_p"></p><a class="btn btn-line" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><span data-i18n="faq_l_b">Napisz na Discordzie</span></a></div>
+          <div class="faq6-r" id="faq3"></div>
         </div>
       </div>
+
+      <div class="s6" style="padding-bottom:clamp(72px,10vw,128px)">
+        <div class="cta6">
+          <div><h2 class="h2" data-i18n="c6_h">Edycja III startuje w styczniu 2027.</h2><p data-i18n="c6_p">Zapisz skład na Discordzie.</p></div>
+          <a class="btn btn-or btn-lg" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><span data-i18n="h6_dc">Dołącz na Discord</span></a>
+        </div>
+      </div>
+      <div id="homeEds" hidden></div>
     </div>
   </section>
 
@@ -1814,6 +2162,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
               <select id="sort"><option value="rec" data-i18n="sort_rec">Polecane</option><option value="asc" data-i18n="sort_asc">Cena: rosnąco</option><option value="desc" data-i18n="sort_desc">Cena: malejąco</option></select>
             </label>
           </div>
+          <div id="shopStage"></div>
           <div id="pgrid"></div>
           <div class="empty" id="shopEmpty" hidden><h2 class="h3" data-i18n="sh_none">Brak produktów</h2></div>
         </div>
@@ -1968,7 +2317,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
       <div>
         <a class="brand" href="#start" aria-label="VKCup"><img src="assets/ice-logo.webp" width="79" height="48" alt="VKCup"></a>
         <p data-i18n="ft_text"></p>
-        <div class="connect"><span class="k">F8</span><code data-cmd>connect 83.168.107.4</code><button class="btn btn-sm" type="button" data-copy-cmd><span data-i18n="copy">Kopiuj</span></button></div>
+        <div class="connect"><span class="k">F8</span><code data-cmd>connect vkcup.pl</code><button class="btn btn-sm" type="button" data-copy-cmd><span data-i18n="copy">Kopiuj</span></button></div>
       </div>
       <div>
         <h4 class="label" data-i18n="ft_site">Serwis</h4>
@@ -2042,7 +2391,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 
   /* ================= KONFIGURACJA ================= */
   var CONFIG = {
-    command: 'connect 83.168.107.4',
+    command: 'connect vkcup.pl',
     links: { discord: 'https://discord.gg/vkcup', x: 'https://x.com/vkcup', site: 'https://vkcup.pl' },
     checkoutUrl: 'https://vkcup.pl',
     /* Logowanie Discordem (OAuth2 implicit grant, scope: identify).
@@ -2341,20 +2690,13 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 
   /* VK Team. Pole id to Discord ID. Awatary i nazwy można odświeżyć skryptem discord-team.mjs (team.json). */
   var TEAM = [
-    { name: 'Szumi', role: 'Project Leader', grp: 'zarzad', id: '445252605178806302', user: 'szumi3', avatar: 'assets/team/445252605178806302.png' },
+    { name: 'Szumi', role: 'Project Leader / Developer', grp: 'zarzad', id: '445252605178806302', user: 'szumi3', avatar: 'assets/team/445252605178806302.webp' },
     { name: 'Batman', role: 'Project Leader', grp: 'zarzad', id: '1122117670884605952', user: 'batmanbatmanbatmanbatmanbatman', avatar: 'assets/team/1122117670884605952.webp' },
-    { name: 'Kamilose', role: 'Developer', grp: 'dev', id: '1258367648643940454', user: 'kamilosee.', avatar: 'assets/team/1258367648643940454.webp' },
-    { name: 'Squizi', role: 'Developer', grp: 'dev', id: '517055479608770560', user: 'squizi', avatar: 'assets/team/517055479608770560.webp' },
-    { name: 'xeii', role: 'Head Admin', grp: 'admin' },
-    { name: 'brzoza', role: 'Head Admin', grp: 'admin' },
-    { name: 'tomeczek', role: 'Admin', grp: 'admin' },
-    { name: 'Johny Hufflepuff', role: 'Manager', grp: 'staff' },
-    { name: 'beton', role: 'Support', grp: 'staff' },
-    { name: 'poker', role: 'Support', grp: 'staff' }
+    { name: 'Kamilosee', role: 'Lead Developer', grp: 'dev', id: '1258367648643940454', user: 'kamilosee.', avatar: 'assets/team/1258367648643940454.webp' },
+    { name: 'Squizi', role: 'Developer', grp: 'dev', id: '517055479608770560', user: 'squizi', avatar: 'assets/team/517055479608770560.webp' }
   ];
   var GROUPS = [
-    { id: 'zarzad', n: ['Zarząd', 'Management', 'Leitung'], big: 1 }, { id: 'dev', n: ['Programiści', 'Developers', 'Entwickler'], big: 1 },
-    { id: 'admin', n: ['Administracja', 'Administration', 'Administration'] }, { id: 'staff', n: ['Zespół', 'Staff', 'Team'] }
+    { id: 'zarzad', n: ['Project Leaderzy', 'Project Leaders', 'Project Leader'] }, { id: 'dev', n: ['Programiści', 'Developers', 'Entwickler'] }
   ];
 
   /* ===== v4: skiny, typy produktów, nowe teksty ===== */
@@ -2518,7 +2860,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     { q: ['Czy skiny dają przewagę?', 'Do skins give an advantage?', 'Geben Skins einen Vorteil?'], a: ['Nie. Skiny zmieniają tylko wygląd broni. Rangi mają bonusy opisane w sklepie przy każdej z nich.', 'No. Skins only change how a weapon looks. Ranks have the bonuses listed in the store next to each one.', 'Nein. Skins verändern nur das Aussehen der Waffe. Ränge haben die im Shop angegebenen Boni.'] },
     { q: ['Jak działa Wager?', 'How does Wager work?', 'Wie funktioniert Wager?'], a: ['Wyzywasz gracza albo cały skład, ustalacie stawkę i rozstrzyga lepszy. Bez czekania na camp.', 'You challenge a player or a whole squad, agree on a stake and the better one takes it. No waiting for a camp.', 'Du forderst einen Spieler oder ein ganzes Team heraus, ihr legt den Einsatz fest und der Bessere gewinnt. Ohne auf ein Camp zu warten.'] },
     { q: ['Kiedy aktywuje się zakup?', 'When does a purchase activate?', 'Wann wird ein Kauf aktiviert?'], a: ['Zaraz po płatności. Płatności obsługuje SellAuth, a zakupy są ostateczne, bez zwrotów.', 'Right after payment. Payments are handled by SellAuth and purchases are final, with no refunds.', 'Direkt nach der Zahlung. Zahlungen laufen über SellAuth, Käufe sind endgültig und ohne Rückerstattung.'] },
-    { q: ['Jak dołączyć?', 'How do I join?', 'Wie trete ich bei?'], a: ['Wejdź na Discord, zapisz się i połącz się z serwerem komendą connect 83.168.107.4 w konsoli F8.', 'Join Discord, sign up and connect to the server with connect 83.168.107.4 in the F8 console.', 'Tritt dem Discord bei, melde dich an und verbinde dich mit connect 83.168.107.4 in der F8-Konsole.'] }
+    { q: ['Jak dołączyć?', 'How do I join?', 'Wie trete ich bei?'], a: ['Wejdź na Discord, zapisz się i połącz się z serwerem komendą connect vkcup.pl w konsoli F8.', 'Join Discord, sign up and connect to the server with connect vkcup.pl in the F8 console.', 'Tritt dem Discord bei, melde dich an und verbinde dich mit connect vkcup.pl in der F8-Konsole.'] }
   ];
   var X9 = {
     hn_more: ['Zobacz, jak to działa', 'See how it works', 'So funktioniert es'], hn_scroll: ['Przewiń', 'Scroll', 'Scrollen'], hn_from: ['od {p}', 'from {p}', 'ab {p}'],
@@ -2919,7 +3261,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     var feat = p.f ? '<ul class="feat">' + L(p.f).map(function (f) { return '<li>' + ico('i-check') + '<span>' + f + '</span></li>'; }).join('') + '</ul>' : '';
     var per = p.coins ? '<span class="fine">' + t('per100', { p: money(p.price / p.coins * 100) }) + '</span>' : '';
     $('#qvPanel').innerHTML = (rr ? '<span class="rar ' + p.rar + ' qv-rar" style="justify-self:start">' + L(rr.l) + '</span>' : '') + '<span class="label"><b>' + L(SHOP_CATS.filter(function (c) { return c.id === p.cat; })[0].n) + '</b> · ' + L(p.s) + '</span><h2 id="qvName">' + L(p.n) + '</h2>' +
-      (p.f ? '' : '<p class="desc">' + L(CATDESC[p.cat]) + '</p>') + (ss ? sevHtml(p) : '') + '<div class="opts"><span class="label">' + L(OPTLBL[p.cat]) + '</span><div class="pills">' + pills + '</div></div>' + feat +
+      (p.f ? '' : '<p class="desc">' + L(p.d || CATDESC[p.cat]) + '</p>') + (ss ? sevHtml(p) : '') + '<div class="opts"><span class="label">' + L(OPTLBL[p.cat]) + '</span><div class="pills">' + pills + '</div></div>' + feat +
       '<div class="lb-price"><b>' + money(p.price) + '</b><span>/ ' + punit(p) + '</span></div>' + per +
       '<button class="btn btn-or btn-lg btn-block" type="button" data-add="' + p.id + '"><span>' + t('add_cart') + '</span></button><p class="fine">' + t('fine_buy') + '</p>';
   }
@@ -3041,12 +3383,12 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
   function member(m) {
     var av = m.avatar ? '<span class="mc-av"><img src="' + m.avatar + '" alt="" loading="lazy" width="92" height="92"></span>' : '<span class="mc-av">' + initials(m.name) + '</span>';
     var dc = m.id ? '<a class="mc-dc" href="https://discord.com/users/' + m.id + '" target="_blank" rel="noopener">' + ico('b-discord') + '<span>Discord</span></a>' : '';
-    return '<article class="mc g-' + m.grp + ' reveal">' + av + '<b class="mc-n">' + m.name + '</b><span class="mc-role">' + m.role + '</span>' + (m.user ? '<span class="mc-h">@' + m.user + '</span>' : '') + dc + '</article>';
+    return '<article class="mc g-' + m.grp + ' reveal">' + av + '<b class="mc-n">' + m.name + '</b><span class="mc-role">' + m.role + '</span>' + (m.user ? '<span class="mc-h">@' + m.user + '</span>' : '') + (m.bio ? '<p class="mc-bio">' + t(m.bio) + '</p>' : '') + dc + '</article>';
   }
   function renderTeam() {
     $('#teamGroups').innerHTML = GROUPS.map(function (g) {
       var list = TEAM.filter(function (m) { return m.grp === g.id; });
-      return '<section class="tgroup"><span class="label"><b>' + L(g.n) + '</b> · ' + list.length + '</span><div class="tgrid">' + list.map(member).join('') + '</div></section>';
+      return '<section class="tgroup"><span class="label"><b>' + L(g.n) + '</b> · ' + list.length + '</span><div class="tgrid tl2">' + list.map(member).join('') + '</div></section>';
     }).join('');
     $('#homeTeam').innerHTML = TEAM.slice(0, 4).map(member).join('');
     $('#tmN').textContent = TEAM.length; $('#tmG').textContent = GROUPS.length;
@@ -3091,7 +3433,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
   function renderHome() {
     if ($('#news')) $('#news').innerHTML = '<span class="t"><span class="label"><b>' + t('news_label') + '</b></span>' + ico('i-arrow-up-right') + '</span><b>' + L(LOG[0].title) + '</b>';
     renderSteps();
-    renderFaq();
+    renderFaq6();
     renderSx(); renderShowcase();
     $('#footLinks').innerHTML = VIEWS.filter(function (v) { return v !== 'profil' && v !== 'aktualizacje'; }).map(function (v) { return '<li><a href="#' + v + '">' + t(NAVKEY[v]) + '</a></li>'; }).join('');
   }
@@ -3329,7 +3671,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     var tb = ev.target.closest('[data-sctab]'); if (tb) { scTab = tb.getAttribute('data-sctab'); renderShowcase(); }
   });
   function renderShowcase() {
-    var cats = ['wejsciowki', 'coinsy', 'skiny', 'rangi'], tabs = $('#scTabs'), grid = $('#scGrid'); if (!tabs) return;
+    var cats = ['wejsciowki', 'coinsy', 'skiny'], tabs = $('#scTabs'), grid = $('#scGrid'); if (!tabs) return;
     tabs.innerHTML = cats.map(function (c) {
       var n = PRODUCTS.filter(function (p) { return p.cat === c; }).length, nm = L(SHOP_CATS.filter(function (x) { return x.id === c; })[0].n);
       return '<button type="button" role="tab" data-sctab="' + c + '" class="' + (c === scTab ? 'on' : '') + '">' + nm + '<small>' + n + '</small></button>';
@@ -3486,6 +3828,264 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 
   var X13 = { an_a: ['Edycja III · styczeń 2027', 'Edition III · January 2027', 'Edition III · Januar 2027'], an_b: ['Do wygrania łącznie 10 000 zł', 'Up to 10,000 PLN to win in total', 'Insgesamt 10.000 PLN zu gewinnen'], an_c: ['Zapisz skład na Discordzie →', 'Register your squad on Discord →', 'Team auf Discord anmelden →'] };
   Object.keys(X13).forEach(function (k) { T[k] = X13[k]; });
+
+  var X14 = {
+    h6_eyebrow: ['Edycja III · styczeń 2027', 'Edition III · January 2027', 'Edition III · Januar 2027'],
+    h6_h: ['Największy serwer Camp w Polsce.', 'The biggest Camp server in Poland.', 'Der größte Camp-Server Polens.'],
+    h6_lead: ['Campy z pulą <b>10 000 zł</b>, system Wager i mapy treningowe otwarte całą dobę.', 'Camps with a <b>10,000 PLN</b> prize pool, a Wager system and training maps open around the clock.', 'Camps mit <b>10.000 PLN</b> Preisgeld, ein Wager-System und rund um die Uhr offene Trainingsmaps.'],
+    h6_buy: ['Kup wejściówkę', 'Buy a ticket', 'Ticket kaufen'], h6_dc: ['Dołącz na Discord', 'Join Discord', 'Discord beitreten'],
+    st_a: ['Slotów w campie', 'Camp slots', 'Camp-Slots'], st_b: ['Edycje turnieju', 'Tournament editions', 'Turnier-Editionen'], st_c: ['Trening i wagery', 'Training and wagers', 'Training und Wager'], st_d: ['Pula nagród Edycji III', 'Edition III prize pool', 'Preisgeld Edition III'],
+    why_label: ['Serwer', 'Server', 'Server'], why_h: ['Gramy o wygraną. Cały czas.', 'We play to win. All the time.', 'Wir spielen um den Sieg. Immer.'],
+    why_lead: ['Poprzednia edycja uczyniła z nas największy serwer Camp w Polsce. Poza campami gramy dalej.', 'The previous edition made us the biggest Camp server in Poland. Between camps we keep playing.', 'Die vorherige Edition machte uns zum größten Camp-Server Polens. Zwischen den Camps spielen wir weiter.'],
+    w1_h: ['Campy', 'Camps', 'Camps'], w1_p: ['Składy po 3–5 osób, jedna strefa, jeden zwycięzca. Zapisy przez Discord, wejściówka przy starcie.', 'Squads of 3–5, one zone, one winner. Sign-ups through Discord, a ticket at the start.', 'Teams aus 3–5 Spielern, eine Zone, ein Sieger. Anmeldung über Discord, Ticket zum Start.'],
+    w2_h: ['System Wager', 'Wager system', 'Wager-System'], w2_p: ['Wyzywasz gracza lub skład i ustalacie stawkę. Rozstrzyga lepszy, bez czekania na camp.', 'You challenge a player or a squad and agree on a stake. The better one takes it, no waiting for a camp.', 'Du forderst einen Spieler oder ein Team heraus und ihr legt den Einsatz fest. Der Bessere gewinnt, ohne auf ein Camp zu warten.'],
+    w3_h: ['Mapy treningowe', 'Training maps', 'Trainingsmaps'], w3_p: ['Własne areny pod 1v1, 2v2 i pełny skład. Wbijasz o każdej porze i szlifujesz mechanikę.', 'Custom arenas for 1v1, 2v2 and full squads. Drop in any time and sharpen your mechanics.', 'Eigene Arenen für 1v1, 2v2 und volle Teams. Spring jederzeit rein und schleife deine Mechanik.'],
+    s6_label: ['Sklep', 'Store', 'Shop'], s6_h: ['Wejściówki, coinsy, skiny.', 'Tickets, coins, skins.', 'Tickets, Coins, Skins.'],
+    s6_lead: ['Aktywacja zaraz po płatności. Skiny zmieniają wyłącznie wygląd broni.', 'Activation right after payment. Skins only change how a weapon looks.', 'Aktivierung direkt nach der Zahlung. Skins verändern nur das Aussehen der Waffe.'],
+    how_label2: ['Jak dołączyć', 'How to join', 'So trittst du bei'], how_h2: ['Cztery kroki do pierwszego campu.', 'Four steps to your first camp.', 'Vier Schritte zu deinem ersten Camp.'],
+    tm6_label: ['Zespół', 'Team', 'Team'], tm6_h: ['Ludzie za VKCup.', 'The people behind VKCup.', 'Die Menschen hinter VKCup.'],
+    faq6_h: ['Najczęstsze pytania.', 'Frequently asked questions.', 'Häufige Fragen.'],
+    c6_h: ['Edycja III startuje w styczniu 2027.', 'Edition III starts in January 2027.', 'Edition III startet im Januar 2027.'], c6_p: ['Zapisz skład na Discordzie.', 'Register your squad on Discord.', 'Melde dein Team auf Discord an.'],
+    tm_lead: ['Liderzy projektu i programiści. Profile i awatary pochodzą z Discorda.', 'Project leaders and developers. Profiles and avatars come from Discord.', 'Projektleiter und Entwickler. Profile und Avatare stammen von Discord.']
+  };
+  Object.keys(X14).forEach(function (k) { T[k] = X14[k]; });
+
+
+  /* ===== v15: dane sklepu, opisy, pakiety, perki ===== */
+  RAR.rare.l = ['RZADKI', 'RARE', 'SELTEN']; RAR.epic.l = ['EPICKI', 'EPIC', 'EPISCH']; RAR.legendary.l = ['LEGENDARNY', 'LEGENDARY', 'LEGENDÄR'];
+  RAR.common = { c: '#8b93a1', l: ['ZWYKŁY', 'COMMON', 'GEWÖHNLICH'] };
+  PRODUCTS.push(
+    { id: 'b1', cat: 'pakiety', n: ['Pakiet Startowy', 'Starter Bundle', 'Starter-Paket'], s: ['Wejściówka i coinsy', 'Ticket and coins', 'Ticket und Coins'], price: 12.99, unit: 0, short: 'Startowy', items: ['t2', 'c500'], rar: 'rare' },
+    { id: 'b2', cat: 'pakiety', n: ['Pakiet Campowy', 'Camp Bundle', 'Camp-Paket'], s: ['Wejściówka, coinsy i skin', 'Ticket, coins and a skin', 'Ticket, Coins und Skin'], price: 42.99, unit: 0, short: 'Campowy', items: ['t2', 'c1200', 's1'], rar: 'epic', top: 1 },
+    { id: 'b3', cat: 'pakiety', n: ['Pakiet Mistrzowski', 'Champion Bundle', 'Champion-Paket'], s: ['Premium+ , coinsy i skin legendarny', 'Premium+, coins and a legendary skin', 'Premium+, Coins und legendärer Skin'], price: 109.99, unit: 0, short: 'Mistrzowski', items: ['t3', 'c2500', 's3'], rar: 'legendary' }
+  );
+  IMG.b1 = 'bundle1'; IMG.b2 = 'bundle2'; IMG.b3 = 'bundle3';
+  SHOP_CATS.splice(2, 0, { id: 'pakiety', n: ['Pakiety', 'Bundles', 'Pakete'] });
+  OPTLBL.pakiety = ['Pakiet', 'Bundle', 'Paket'];
+  CATDESC.pakiety = ['Wejściówka, coinsy i skiny w jednym zestawie. Taniej niż kupowane osobno.', 'Ticket, coins and skins in one set. Cheaper than buying them separately.', 'Ticket, Coins und Skins in einem Set. Günstiger als einzeln.'];
+  THEME.pakiety = '#0b0d12'; KIND.pakiety = 'bundle';
+  var DESC = {
+    c500: ['Na start. Pokrywa wpisowe i podstawowe dodatki.', 'A starting pack. Covers entry fees and the basics.', 'Zum Einstieg. Deckt Startgeld und Basics ab.'],
+    c1200: ['Najczęściej wybierany pakiet. 20% więcej coinsów niż w Starterze.', 'The most popular pack. 20% more coins than the Starter.', 'Das beliebteste Paket. 20 % mehr Coins als im Starter.'],
+    c2500: ['25% więcej coinsów niż w Starterze. Starcza na kilka campów.', '25% more coins than the Starter. Lasts for several camps.', '25 % mehr Coins als im Starter. Reicht für mehrere Camps.'],
+    c6000: ['50% więcej coinsów niż w Starterze. Najniższa cena za 100 coinsów.', '50% more coins than the Starter. The lowest price per 100 coins.', '50 % mehr Coins als im Starter. Der niedrigste Preis pro 100 Coins.'],
+    t1: ['Jedno wejście na najbliższy camp.', 'One entry to the next camp.', 'Ein Eintritt zum nächsten Camp.'],
+    t2: ['Jedno wejście na najbliższy camp w wersji Premium.', 'One entry to the next camp, Premium version.', 'Ein Eintritt zum nächsten Camp, Premium-Version.'],
+    t3: ['Wejście na camp i priorytet przy zapisie. Pewne miejsce w składzie.', 'Camp entry plus registration priority. A secured spot for your squad.', 'Camp-Eintritt plus Anmelde-Priorität. Ein sicherer Platz für dein Team.'],
+    p1: ['Darmowe wejścia na 2 campy i 10% bonusu do coinsów przy zakupie.', 'Free entry to 2 camps and a 10% coin bonus on purchase.', 'Freier Eintritt zu 2 Camps und 10 % Coin-Bonus beim Kauf.'],
+    p2: ['Wejścia na każdy camp, 20% bonusu do coinsów i epicki skin do wyboru.', 'Entry to every camp, a 20% coin bonus and an epic skin of your choice.', 'Eintritt zu jedem Camp, 20 % Coin-Bonus und ein epischer Skin nach Wahl.'],
+    u1: ['Zdejmuje ban na 3 dni. Wracasz do gry przed kolejnym campem.', 'Lifts a 3-day ban. You are back before the next camp.', 'Hebt einen 3-Tage-Ban auf. Du bist vor dem nächsten Camp zurück.'],
+    u2: ['Zdejmuje ban za cheating.', 'Lifts a cheating ban.', 'Hebt einen Cheating-Ban auf.'],
+    u3: ['Pełne, trwałe zdjęcie bana.', 'Full, permanent ban removal.', 'Vollständige, dauerhafte Aufhebung des Bans.'],
+    s1: ['Lodowy błękit i jasny akcent. Zmienia tylko wygląd broni.', 'Ice blue with a bright accent. Only changes how the weapon looks.', 'Eisblau mit hellem Akzent. Verändert nur das Aussehen der Waffe.'],
+    s2: ['Arktyczny kamuflaż na lufie i komorze. Czysta kosmetyka.', 'Arctic camo on barrel and receiver. Pure cosmetics.', 'Arktische Tarnung auf Lauf und Gehäuse. Reine Kosmetik.'],
+    s3: ['Lodowy chrom z poświatą. Legendarny wygląd, zero przewagi.', 'Icy chrome with a glow. A legendary look, no advantage.', 'Eisiges Chrom mit Leuchten. Legendärer Look, kein Vorteil.'],
+    s4: ['Biała skorupa z błękitnymi detalami. Tylko kosmetyka.', 'White shell with blue details. Cosmetics only.', 'Weiße Schale mit blauen Details. Nur Kosmetik.'],
+    b1: ['Wejściówka Premium i 500 coinsów. Start bez zastanawiania się.', 'A Premium ticket and 500 coins. A no-brainer start.', 'Ein Premium-Ticket und 500 Coins. Ein Start ohne Nachdenken.'],
+    b2: ['Wejściówka, 1 200 coinsów i skin Frostbite. Taniej niż osobno.', 'A ticket, 1,200 coins and the Frostbite skin. Cheaper than separately.', 'Ein Ticket, 1.200 Coins und der Frostbite-Skin. Günstiger als einzeln.'],
+    b3: ['Wejściówka Premium+, 2 500 coinsów i skin Absolute Zero. Pełny zestaw na camp.', 'A Premium+ ticket, 2,500 coins and the Absolute Zero skin. A full camp kit.', 'Ein Premium+-Ticket, 2.500 Coins und der Absolute-Zero-Skin. Das volle Camp-Set.'],
+    r1: ['Priorytet w kolejce i +10% coinsów z nagród.', 'Queue priority and +10% coins from rewards.', 'Warteschlangen-Priorität und +10 % Coins aus Belohnungen.'],
+    r2: ['Wszystko z VIP, kolorowy nick i wejściówka co miesiąc.', 'Everything from VIP, a coloured nickname and a ticket every month.', 'Alles aus VIP, farbiger Name und jeden Monat ein Ticket.'],
+    r3: ['Wszystko z VIP+, testy nowych trybów i ramka w rankingu.', 'Everything from VIP+, new mode tests and a ranking frame.', 'Alles aus VIP+, Tests neuer Modi und ein Rahmen in der Rangliste.'],
+    r4: ['Ranga na stałe, legendarny skin do wyboru i +50% coinsów.', 'A permanent rank, a legendary skin of your choice and +50% coins.', 'Ein dauerhafter Rang, ein legendärer Skin nach Wahl und +50 % Coins.']
+  };
+  PRODUCTS.forEach(function (p) { if (DESC[p.id]) p.d = DESC[p.id]; });
+  var PR = { t1: 'common', t2: 'rare', t3: 'epic', p1: 'rare', p2: 'legendary', b1: 'rare', b2: 'epic', b3: 'legendary' };
+  var IR = { t1: 'common', t2: 'rare', t3: 'epic', c500: 'common', c1200: 'rare', c2500: 'epic', c6000: 'legendary', s1: 'rare', s2: 'epic', s3: 'legendary', s4: 'rare' };
+  var PERKS = {
+    t1: [[['Wejście na najbliższy camp', 'Entry to the next camp', 'Eintritt zum nächsten Camp'], 'common'], [['Aktywacja zaraz po płatności', 'Activation right after payment', 'Aktivierung direkt nach der Zahlung'], 'common']],
+    t2: [[['Wejście na najbliższy camp', 'Entry to the next camp', 'Eintritt zum nächsten Camp'], 'rare'], [['Aktywacja zaraz po płatności', 'Activation right after payment', 'Aktivierung direkt nach der Zahlung'], 'common']],
+    t3: [[['Wejście na najbliższy camp', 'Entry to the next camp', 'Eintritt zum nächsten Camp'], 'rare'], [['Priorytet przy zapisie na camp', 'Priority at camp registration', 'Priorität bei der Camp-Anmeldung'], 'epic'], [['Aktywacja zaraz po płatności', 'Activation right after payment', 'Aktivierung direkt nach der Zahlung'], 'common']],
+    p1: [[['Darmowe wejścia na 2 campy', 'Free entry to 2 camps', 'Freier Eintritt zu 2 Camps'], 'epic'], [['+10% bonusu do coinsów przy zakupie', '+10% coin bonus on purchase', '+10 % Coin-Bonus beim Kauf'], 'rare'], [['Abonament miesięczny', 'Monthly subscription', 'Monatsabo'], 'common']],
+    p2: [[['Darmowe wejścia na każdy camp', 'Free entry to every camp', 'Freier Eintritt zu jedem Camp'], 'legendary'], [['Wybór 1 epickiego skina do broni', 'Choice of 1 epic weapon skin', 'Wahl von 1 epischen Waffen-Skin'], 'epic'], [['Wczesny dostęp do limitowanych skinów', 'Early access to limited skins', 'Früher Zugang zu limitierten Skins'], 'epic'], [['+20% bonusu do coinsów przy zakupie', '+20% coin bonus on purchase', '+20 % Coin-Bonus beim Kauf'], 'rare'], [['Abonament miesięczny', 'Monthly subscription', 'Monatsabo'], 'common']]
+  };
+  PRODUCTS.filter(function (p) { return p.items; }).forEach(function (p) {
+    PERKS[p.id] = p.items.map(function (id) { var q = prod(id); return [q.n, IR[id] || 'rare']; }).concat([[['Aktywacja zaraz po płatności', 'Activation right after payment', 'Aktivierung direkt nach der Zahlung'], 'common']]);
+    p.f = [0, 1, 2].map(function (i) { return PERKS[p.id].map(function (x) { return x[0][i]; }); });
+  });
+  [['p1'], ['p2'], ['t3']].forEach(function (a) { var p = prod(a[0]); if (p && PERKS[a[0]]) { p.f = [0, 1, 2].map(function (i) { return PERKS[a[0]].map(function (x) { return x[0][i]; }); }); } });
+  function bundleSave(p) { var sum = p.items.reduce(function (a, id) { return a + prod(id).price; }, 0); return { sum: sum, save: sum - p.price, pct: Math.round((1 - p.price / sum) * 100) }; }
+  function coinBonus(p) { var b0 = prod('c500'), r0 = b0.price / b0.coins, rate = p.price / p.coins; return Math.round((r0 / rate - 1) * 100); }
+
+  var X15 = {
+    pz_l: ['Pula nagród', 'Prize pool', 'Preisgeld'], pz_s: ['Do wygrania w Edycji III', 'Up for grabs in Edition III', 'Zu gewinnen in Edition III'],
+    cp_label: ['Edycja III', 'Edition III', 'Edition III'], cp_h: ['Camp o pulę 10 000 zł.', 'A camp for a 10,000 PLN pool.', 'Ein Camp um 10.000 PLN.'],
+    cp_lead: ['Trzecia edycja VK Cup startuje w styczniu 2027. Składy walczą o największą pulę w historii serwera.', 'The third VK Cup edition starts in January 2027. Squads fight for the biggest pool in the history of the server.', 'Die dritte VK-Cup-Edition startet im Januar 2027. Teams kämpfen um das größte Preisgeld der Serverhistorie.'],
+    cp_note: ['Podział nagród i wpisowe ogłosimy na Discordzie.', 'The prize split and entry fee will be announced on Discord.', 'Preisverteilung und Startgeld geben wir auf Discord bekannt.'],
+    cp_f1: ['Termin', 'Date', 'Termin'], cp_v1: ['Styczeń 2027', 'January 2027', 'Januar 2027'], cp_f2: ['Format', 'Format', 'Format'], cp_v2: ['Składy po 3–5 osób', 'Squads of 3–5', 'Teams aus 3–5 Spielern'],
+    cp_f3: ['Sloty', 'Slots', 'Slots'], cp_v3: ['128', '128', '128'], cp_f4: ['Zapisy', 'Sign-ups', 'Anmeldung'], cp_v4: ['Discord, wejściówka przy starcie', 'Discord, ticket at the start', 'Discord, Ticket zum Start'], cp_f5: ['Nagrody', 'Prizes', 'Preise'], cp_v5: ['10 000 zł', '10,000 PLN', '10.000 PLN'],
+    hist_story: ['Historia', 'Story', 'Geschichte'], hist_story_h: ['Od RP do największego Cupa w Polsce.', 'From RP to the biggest Cup in Poland.', 'Von RP zum größten Cup Polens.'],
+    hs_lead: ['Cztery etapy: od wspólnej gry na serwerach RP do największego serwera Cup w Polsce.', 'Four stages: from playing together on RP servers to the biggest Cup server in Poland.', 'Vier Etappen: vom gemeinsamen Spielen auf RP-Servern zum größten Cup-Server Polens.'],
+    why_label2: ['Dlaczego VK Cup', 'Why VK Cup', 'Warum VK Cup'],
+    stg_perks: ['Co dostajesz', 'What you get', 'Was du bekommst'], stg_buy: ['Kup teraz', 'Buy now', 'Jetzt kaufen'], stg_view: ['Szczegóły', 'Details', 'Details'], stg_top: ['Najczęściej wybierany', 'Most popular', 'Am beliebtesten'],
+    stg_save: ['Oszczędzasz {s}', 'You save {s}', 'Du sparst {s}'], tab_pass: ['Wejściówki i karnety', 'Tickets and passes', 'Tickets und Pässe'], tab_bund: ['Pakiety', 'Bundles', 'Pakete'],
+    tg_bonus: ['+{n}% bonus', '+{n}% bonus', '+{n} % Bonus'], tg_bestp: ['Najlepsza cena', 'Best value', 'Bester Preis'], tg_pop: ['Najczęściej wybierane', 'Most popular', 'Am beliebtesten'], tg_new: ['Nowość', 'New', 'Neu'],
+    faq_l_p: ['Nie ma tu odpowiedzi? Zapytaj na Discordzie.', 'Not here? Ask on Discord.', 'Nicht hier? Frag auf Discord.'], faq_l_b: ['Napisz na Discordzie', 'Ask on Discord', 'Auf Discord fragen'],
+    mc_bio_sz: ['Razem z Batmanem zorganizował i poprowadził dwie poprzednie edycje VK Cup. Ma za sobą budowę serwerów FiveM RP razem z Kamilosee, więc łączy kompetencje techniczne z prowadzeniem projektu.', 'Together with Batman he organised and ran the two previous VK Cup editions. He has built FiveM RP servers alongside Kamilosee, so he combines technical skill with running a project.', 'Gemeinsam mit Batman organisierte und leitete er die zwei vorherigen VK-Cup-Editionen. Er hat zusammen mit Kamilosee FiveM-RP-Server gebaut und verbindet so Technik mit Projektleitung.'],
+    mc_bio_bt: ['Współtwórca i organizator dwóch poprzednich edycji VK Cup. Odpowiada za strukturę turniejów, balans rywalizacji i prowadzenie społeczności.', 'Co-creator and organiser of the two previous VK Cup editions. He is responsible for tournament structure, competitive balance and community leadership.', 'Mitgründer und Organisator der zwei vorherigen VK-Cup-Editionen. Er verantwortet Turnierstruktur, kompetitive Balance und die Führung der Community.'],
+    mc_bio_km: ['Doświadczony deweloper FiveM. Razem z Szumim zbudował duże serwery RP i PvP. Odpowiada za infrastrukturę, autorskie skrypty i optymalizację FPS.', 'An experienced FiveM developer. Together with Szumi he built large RP and PvP servers. He is responsible for infrastructure, custom scripts and FPS optimisation.', 'Erfahrener FiveM-Entwickler. Gemeinsam mit Szumi baute er große RP- und PvP-Server. Er verantwortet Infrastruktur, eigene Skripte und FPS-Optimierung.']
+  };
+  Object.keys(X15).forEach(function (k) { T[k] = X15[k]; });
+  var TL = [
+    { n: '01', w: ['Początki', 'The beginning', 'Die Anfänge'], h: ['Początki na scenie RP', 'Early days on the RP scene', 'Die Anfänge in der RP-Szene'], p: ['Wszystko zaczęło się od wspólnej gry na serwerach RolePlay. Tam się poznaliśmy, złapaliśmy wspólny vibe i zobaczyliśmy, czego brakuje graczom szukającym czystej rywalizacji PvP.', 'It all started with playing together on RolePlay servers. That is where we met, found the same vibe and saw what players looking for pure PvP competition were missing.', 'Alles begann mit dem gemeinsamen Spielen auf RolePlay-Servern. Dort lernten wir uns kennen, fanden denselben Vibe und sahen, was Spielern fehlt, die reine PvP-Konkurrenz suchen.'] },
+    { n: '02', w: ['Lipiec 2025', 'July 2025', 'Juli 2025'], h: ['Pierwsza edycja VK Cup', 'The first VK Cup', 'Der erste VK Cup'], p: ['Postanowiliśmy stworzyć coś własnego. Tak powstał pierwszy serwer VK Cup, który od razu przyciągnął graczy głodnych rywalizacji.', 'We decided to build something of our own. That is how the first VK Cup server was born, and it immediately drew players hungry for competition.', 'Wir beschlossen, etwas Eigenes zu bauen. So entstand der erste VK-Cup-Server, der sofort wettbewerbshungrige Spieler anzog.'] },
+    { n: '03', w: ['Wakacje 2026', 'Summer 2026', 'Sommer 2026'], h: ['Największy serwer Cup w Polsce', 'The biggest Cup server in Poland', 'Der größte Cup-Server Polens'], p: ['Rok później wróciliśmy ze zdwojoną siłą. Uruchomiliśmy największy serwer Cup w Polsce i przez całe wakacje nieprzerwanie prowadziliśmy campy na najwyższym poziomie.', 'A year later we came back twice as strong. We launched the biggest Cup server in Poland and ran camps at the highest level non-stop all summer.', 'Ein Jahr später kamen wir doppelt so stark zurück. Wir starteten den größten Cup-Server Polens und führten den ganzen Sommer über Camps auf höchstem Niveau.'] },
+    { n: '04', now: 1, w: ['Styczeń 2027', 'January 2027', 'Januar 2027'], h: ['Nowa edycja i pula 10 000 zł', 'A new edition and a 10,000 PLN pool', 'Neue Edition und 10.000 PLN Preisgeld'], p: ['Wchodzimy na wyższy poziom: pula nagród 10 000 zł, autorskie mapy treningowe 24/7 i system Wager.', 'We are stepping up: a 10,000 PLN prize pool, custom training maps 24/7 and a Wager system.', 'Wir gehen auf das nächste Level: 10.000 PLN Preisgeld, eigene Trainingsmaps rund um die Uhr und ein Wager-System.'] }
+  ];
+  function tlHtml() { return '<div class="tml">' + TL.map(function (e) { return '<article class="tml-i' + (e.now ? ' now' : '') + '"><span class="tml-n">' + e.n + '</span><div class="tml-c"><span class="tml-w">' + L(e.w) + '</span><h3>' + L(e.h) + '</h3><p>' + L(e.p) + '</p></div></article>'; }).join('') + '</div>'; }
+  function renderHistory() { var a = $('#history'), b = $('#homeTl'); if (a) a.innerHTML = tlHtml(); if (b) b.innerHTML = tlHtml(); }
+
+
+  var X15b = { st_e: ['Osób w składzie', 'Players per squad', 'Spieler pro Team'] };
+  Object.keys(X15b).forEach(function (k) { T[k] = X15b[k]; });
+  /* karty produktów */
+  function pcard(p) {
+    var kind = KIND[p.cat], cat = L(SHOP_CATS.filter(function (c) { return c.id === p.cat; })[0].n), rr = p.rar ? RAR[p.rar] : null, rcol = rr ? rr.c : '#8b93a1', st, tagL = '', tagR = '', meta = '', extra = '', wm = L(p.short || p.n), pr = '', old = '';
+    if (kind === 'rank') {
+      return '<article class="pcard rank" style="--rc:' + RK[p.id].c + '" data-id="' + p.id + '"><div class="pc-art" style="--cb:' + THEME[p.cat] + '">' + (p.isnew ? '<span class="tg l hot">' + t('tg_new') + '</span>' : '') + '<img src="' + pimg(p) + '" alt="' + L(p.n) + '" loading="lazy" width="1000" height="750"></div>' +
+        '<div class="pc-body"><span class="label">' + cat + '</span><h3>' + L(p.n) + '</h3><p class="pc-desc">' + L(p.d || p.s) + '</p><ul class="perks">' + L(p.f).slice(0, 3).map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><div class="pc-price"><b>' + money(p.price) + '</b><small>/ ' + punit(p) + '</small></div>' +
+        '<div class="pc-btns"><button class="btn" type="button" data-add="' + p.id + '"><span>' + t('add_cart') + '</span></button><button class="btn btn-dim" type="button" data-pview="' + p.id + '">' + t('view') + '</button></div></div></article>';
+    }
+    if (kind === 'coin') {
+      var bn = coinBonus(p); wm = L(p.short); if (bn > 0) tagR = '<span class="tg r bonus">' + t('tg_bonus', { n: bn }) + '</span>';
+      if (p.best) tagL = '<span class="tg l hot">' + t('tg_bestp') + '</span>'; else if (p.top) tagL = '<span class="tg l hot">' + t('tg_pop') + '</span>';
+      meta = '<div class="pc2-meta"><span>' + money(p.price / p.coins * 100) + ' / 100 coins</span></div>';
+    } else if (kind === 'skin') {
+      tagL = '<span class="tg l rar">' + L(rr.l) + '</span>'; tagR = '<span class="tg r mut">' + p.weapon + '</span>'; if (p.isnew) meta = '<div class="pc2-meta"><span>' + t('tg_new') + '</span></div>';
+    } else if (kind === 'ban') {
+      tagL = '<span class="tg l mut">' + L(SEV[p.sev].l) + '</span>'; rcol = SEV[p.sev].c;
+    } else if (kind === 'bundle') {
+      var bs = bundleSave(p); tagL = '<span class="tg l rar">' + L(rr.l) + '</span>'; if (p.top) tagR = '<span class="tg r hot">' + t('tg_pop') + '</span>';
+      meta = '<div class="pc2-meta">' + p.items.map(function (id) { return '<span>' + L(prod(id).n) + '</span>'; }).join('') + '</div>'; old = '<s>' + money(bs.sum) + '</s>';
+      extra = '<div class="pc2-meta"><span>' + t('stg_save', { s: money(bs.save) }) + '</span></div>';
+    } else {
+      rcol = RAR[PR[p.id] || 'rare'].c; tagL = '<span class="tg l rar" style="--rc:' + rcol + '">' + L(RAR[PR[p.id] || 'rare'].l) + '</span>'; if (p.top) tagR = '<span class="tg r hot">' + t('tg_pop') + '</span>';
+    }
+    return '<article class="pc2 pcard-x" data-id="' + p.id + '" style="--rc:' + rcol + '"><div class="pc-art pc2-stage" style="--rc:' + rcol + '"><span class="wm">' + wm + '</span><i class="flr"></i>' + tagL + tagR + '<img src="' + pimg(p) + '" alt="' + L(p.n) + '" loading="lazy" width="1000" height="750"></div>' +
+      '<div class="pc2-body"><h3>' + L(p.n) + '</h3><p class="d">' + L(p.d || p.s) + '</p>' + meta + extra + '<div class="pc2-price"><span><b>' + money(p.price) + '</b>' + old + '</span><small>' + punit(p) + '</small></div><button class="btn pc2-buy" type="button" data-add="' + p.id + '"><span>' + t('add_cart') + '</span></button></div></article>';
+  }
+
+  /* scena karnetów i pakietów */
+  var stgSel = { pass: 'p2', bund: 'b2' };
+  function stageHtml(key, ids) {
+    var sel = stgSel[key], p = prod(sel), rk = PR[sel] || 'rare', rc = RAR[rk] ? RAR[rk].c : '#4aa8ff', pk = PERKS[sel] || [];
+    var pills = ids.map(function (id) { var q = prod(id); return '<button type="button" data-stg="' + key + ':' + id + '" aria-pressed="' + (id === sel) + '">' + L(q.n) + '<small>' + money(q.price) + '</small></button>'; }).join('');
+    var perks = pk.map(function (x) { var r = RAR[x[1]]; return '<div class="pk" style="--rc:' + r.c + '"><span class="rt"><i></i>' + L(r.l) + '</span><span class="t">' + L(x[0]) + '</span></div>'; }).join('');
+    var tags = '<span class="tg rar" style="--rc:' + rc + '">' + L(RAR[rk].l) + '</span>' + (p.top ? '<span class="tg hot">' + t('stg_top') + '</span>' : ''), old = '', save = '';
+    if (p.items) { var bs = bundleSave(p); old = '<s>' + money(bs.sum) + '</s>'; save = '<span class="stg-save">' + t('stg_save', { s: money(bs.save) + ' (−' + bs.pct + '%)' }) + '</span>'; }
+    return '<div class="stg" style="--rc:' + rc + '"><div class="stg-pills">' + pills + '</div><div class="stg-main">' +
+      '<div class="stg-perks"><span class="label">' + t('stg_perks') + '</span>' + perks + '</div>' +
+      '<div class="stg-vis"><span class="wm">' + L(p.short) + '</span><i class="flr"></i><img src="' + pimg(p) + '" alt="' + L(p.n) + '" width="1000" height="750"></div>' +
+      '<div class="stg-buy"><div><div class="tags">' + tags + '</div><h3>' + L(p.n) + '</h3><p class="d">' + L(p.d || p.s) + '</p></div>' +
+      '<div class="stg-price"><b>' + money(p.price) + '</b>' + old + '<small>' + punit(p) + '</small>' + save + '</div>' +
+      '<div class="stg-cta"><button class="btn btn-or btn-lg" type="button" data-buy="' + p.id + '"><span>' + t('stg_buy') + '</span></button><button class="btn btn-line" type="button" data-pview="' + p.id + '"><span>' + t('stg_view') + '</span></button></div></div></div></div>';
+  }
+  var PASS_IDS = ['t1', 't2', 't3', 'p1', 'p2'], BUND_IDS = ['b1', 'b2', 'b3'];
+  function renderShopStage() {
+    var box = $('#shopStage'); if (!box) return;
+    var key = shop.cat === 'pakiety' ? 'bund' : (shop.cat === 'all' || shop.cat === 'karnety' || shop.cat === 'wejsciowki') ? 'pass' : null;
+    if (!key || shop.q) { box.innerHTML = ''; return; }
+    if (shop.cat === 'all') { box.innerHTML = '<div class="pcat-h"><h2>' + t('tab_pass') + '</h2></div>' + stageHtml('pass', PASS_IDS) + '<div class="pcat-h" style="margin-top:40px"><h2>' + t('tab_bund') + '</h2></div>' + stageHtml('bund', BUND_IDS); return; }
+    box.innerHTML = stageHtml(key, key === 'bund' ? BUND_IDS : PASS_IDS);
+  }
+  var _renderShop = renderShop; renderShop = function () { _renderShop(); renderShopStage(); };
+  document.addEventListener('click', function (ev) {
+    var s = ev.target.closest('[data-stg]'); if (s) { var kv = s.getAttribute('data-stg').split(':'); stgSel[kv[0]] = kv[1]; renderShopStage(); renderShowcase(); return; }
+    var b = ev.target.closest('[data-buy]'); if (b) { var id = b.getAttribute('data-buy'); cart[id] = (cart[id] || 0) + 1; store('vkcup.cart', cart); renderCart(); var co = $('#cartOpen'); if (co) co.click(); }
+  });
+  function renderShowcase() {
+    var tabs = $('#scTabs'), grid = $('#scGrid'); if (!tabs) return;
+    var T6 = [['pass', t('tab_pass')], ['bund', t('tab_bund')], ['coinsy', L(SHOP_CATS.filter(function (x) { return x.id === 'coinsy'; })[0].n)], ['skiny', L(SHOP_CATS.filter(function (x) { return x.id === 'skiny'; })[0].n)]];
+    if (['pass', 'bund', 'coinsy', 'skiny'].indexOf(scTab) < 0) scTab = 'pass';
+    tabs.innerHTML = T6.map(function (x) { return '<button type="button" role="tab" data-sctab="' + x[0] + '" class="' + (x[0] === scTab ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+    if (scTab === 'pass' || scTab === 'bund') { grid.className = ''; grid.innerHTML = stageHtml(scTab, scTab === 'bund' ? BUND_IDS : PASS_IDS); return; }
+    var items = PRODUCTS.filter(function (p) { return p.cat === scTab; });
+    grid.className = 'pgrid' + (items.length === 4 ? ' g4' : ''); grid.innerHTML = items.map(pcard).join('');
+  }
+  /* FAQ */
+  var FAQ6 = [
+    { q: ['Jak dołączyć do serwera?', 'How do I join the server?', 'Wie trete ich dem Server bei?'], a: ['Wejdź na Discorda, zapisz się na camp i połącz się z serwerem komendą connect vkcup.pl w konsoli F8. Składy liczą od 3 do 5 osób, a wejściówkę kupujesz w sklepie przed startem.', 'Join Discord, sign up for the camp and connect with connect vkcup.pl in the F8 console. Squads have 3 to 5 players and you buy your ticket in the store before the start.', 'Tritt dem Discord bei, melde dich für das Camp an und verbinde dich mit connect vkcup.pl in der F8-Konsole. Teams bestehen aus 3 bis 5 Spielern und das Ticket kaufst du vor dem Start im Shop.'] },
+    { q: ['Jak działają mapy treningowe i Wager?', 'How do the training maps and Wager work?', 'Wie funktionieren Trainingsmaps und Wager?'], a: ['Oba systemy działają cały czas, nie tylko podczas campów. Na własnych mapach treningowych ćwiczysz celowanie, rotacje i grę w składzie. W systemie Wager wyzywasz gracza albo skład, ustalacie stawkę i rozstrzygacie to w pojedynku. Tak szlifujesz formę między campami.', 'Both run all the time, not only during camps. On our custom training maps you practise aim, rotations and squad play. In the Wager system you challenge a player or a squad, agree on a stake and settle it in a duel. That is how you sharpen your form between camps.', 'Beides läuft ständig, nicht nur während der Camps. Auf unseren eigenen Trainingsmaps übst du Aim, Rotationen und Teamplay. Im Wager-System forderst du einen Spieler oder ein Team heraus, legst den Einsatz fest und entscheidest es im Duell. So schleifst du deine Form zwischen den Camps.'] },
+    { q: ['Czy skiny dają przewagę w grze?', 'Do skins give an advantage?', 'Geben Skins einen Vorteil?'], a: ['Nie. Skiny są w 100% kosmetyczne i zmieniają wyłącznie wygląd broni. Rywalizacja na campach pozostaje uczciwa dla wszystkich.', 'No. Skins are 100% cosmetic and only change how a weapon looks. Competition at camps stays fair for everyone.', 'Nein. Skins sind zu 100 % kosmetisch und verändern nur das Aussehen der Waffe. Der Wettbewerb in den Camps bleibt für alle fair.'] },
+    { q: ['Kiedy dostanę to, co kupiłem?', 'When do I get what I bought?', 'Wann bekomme ich meinen Kauf?'], a: ['Od razu. Płatności obsługuje SellAuth, a zakup aktywuje się automatycznie zaraz po zaksięgowaniu płatności. Zakupy są ostateczne i nie podlegają zwrotom.', 'Right away. Payments are handled by SellAuth and the purchase activates automatically once the payment is booked. Purchases are final and non-refundable.', 'Sofort. Zahlungen laufen über SellAuth und der Kauf wird nach Zahlungseingang automatisch aktiviert. Käufe sind endgültig und nicht erstattbar.'] },
+    { q: ['Wejściówka, karnet czy pakiet?', 'Ticket, pass or bundle?', 'Ticket, Pass oder Paket?'], a: ['Wejściówka to jednorazowe wejście na najbliższy camp. Karnet sezonowy to abonament miesięczny: Basic daje wejścia na 2 campy, Premium na każdy, a oba dodają bonus do coinsów. Pakiet łączy wejściówkę, coinsy i skiny w cenie niższej niż osobno.', 'A ticket is a one-off entry to the next camp. A season pass is a monthly subscription: Basic gives entry to 2 camps, Premium to every camp, and both add a coin bonus. A bundle combines a ticket, coins and skins for less than buying them separately.', 'Ein Ticket ist ein einmaliger Eintritt zum nächsten Camp. Ein Saisonpass ist ein Monatsabo: Basic bietet Eintritt zu 2 Camps, Premium zu jedem, beide geben einen Coin-Bonus. Ein Paket kombiniert Ticket, Coins und Skins günstiger als einzeln.'] },
+    { q: ['Jak wygląda pula 10 000 zł?', 'How does the 10,000 PLN pool work?', 'Wie funktioniert das Preisgeld von 10.000 PLN?'], a: ['Łączna pula nagród Edycji III to 10 000 zł. Zasady podziału oraz wpisowe ogłosimy na Discordzie, zanim ruszą zapisy.', 'The total prize pool of Edition III is 10,000 PLN. The split rules and entry fee will be announced on Discord before sign-ups open.', 'Das gesamte Preisgeld der Edition III beträgt 10.000 PLN. Verteilung und Startgeld geben wir auf Discord bekannt, bevor die Anmeldung startet.'] }
+  ];
+  function renderFaq6() {
+    var f = $('#faq3'); if (!f) return;
+    f.innerHTML = FAQ6.map(function (x, i) { return '<div class="fq' + (i === 0 ? ' open' : '') + '"><button type="button" aria-expanded="' + (i === 0) + '"><span>' + L(x.q) + '</span><i class="pm" aria-hidden="true"></i></button><div class="fq-p"><div><p>' + L(x.a) + '</p></div></div></div>'; }).join('');
+  }
+  document.addEventListener('click', function (ev) { var b = ev.target.closest('.fq > button'); if (!b) return; var it = b.parentNode, open = !it.classList.contains('open'); it.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); });
+
+
+  /* ===== v18: rowne karty, rowne siatki ===== */
+  var X17 = {
+    st_b: ['Edycja VK Cup', 'VK Cup edition', 'VK-Cup-Edition'],
+    pz_k: ['Do wygrania łącznie', 'Up for grabs in total', 'Insgesamt zu gewinnen'],
+    pz_s2: ['w III edycji VK Cup · styczeń 2027', 'in the 3rd VK Cup · January 2027', 'im 3. VK Cup · Januar 2027'],
+    cr_coin: ['Wpisowe na campy i dodatki', 'Camp entry and extras', 'Camp-Startgeld und Extras'],
+    cr_cos: ['Wyłącznie kosmetyczny', 'Cosmetic only', 'Nur kosmetisch'],
+    cr_ban: ['Zdjęcie bana z serwera', 'Ban removal from the server', 'Aufhebung des Server-Bans'],
+    cr_act: ['Aktywacja zaraz po płatności', 'Activation right after payment', 'Aktivierung direkt nach der Zahlung']
+  };
+  Object.keys(X17).forEach(function (k) { T[k] = X17[k]; });
+  function gcls(n) { return 'pgrid n' + (n === 2 || n === 4 ? n : 3); }
+  function cardRows(p, rcol) {
+    var kind = KIND[p.cat], rows = [], bn;
+    if (PERKS[p.id]) rows = PERKS[p.id].map(function (x) { return [L(x[0]), RAR[x[1]] ? RAR[x[1]].c : rcol]; });
+    else if (kind === 'coin') { rows.push([money(p.price / p.coins * 100) + ' / 100 coins', rcol]); bn = coinBonus(p); if (bn > 0) rows.push([t('tg_bonus', { n: bn }), rcol]); rows.push([t('cr_coin'), rcol]); }
+    else if (kind === 'skin') rows = [[p.weapon, rcol], [t('cr_cos'), rcol], [t('cr_act'), rcol]];
+    else if (kind === 'ban') rows = [[t('cr_ban'), rcol], [t('cr_act'), rcol]];
+    else if (p.f) rows = L(p.f).map(function (x) { return [x, rcol]; });
+    return rows.slice(0, 3).map(function (r) { return '<li style="--rc:' + r[1] + '"><i></i><span title="' + r[0] + '">' + r[0] + '</span></li>'; }).join('');
+  }
+  function pcard(p) {
+    var kind = KIND[p.cat], rr = p.rar ? RAR[p.rar] : null, rcol = rr ? rr.c : '#8b93a1', tagL = '', tagR = '', wm = L(p.short || p.n), old = '', note = '';
+    if (kind === 'rank') {
+      rcol = RK[p.id].c; if (p.isnew) tagL = '<span class="tg l hot">' + t('tg_new') + '</span>';
+    } else if (kind === 'coin') {
+      wm = L(p.short);
+      if (p.best) tagL = '<span class="tg l hot">' + t('tg_bestp') + '</span>'; else if (p.top) tagL = '<span class="tg l hot">' + t('tg_pop') + '</span>';
+    } else if (kind === 'skin') {
+      tagL = '<span class="tg l rar">' + L(rr.l) + '</span>'; tagR = '<span class="tg r mut">' + p.weapon + '</span>';
+    } else if (kind === 'ban') {
+      tagL = '<span class="tg l mut">' + L(SEV[p.sev].l) + '</span>'; rcol = SEV[p.sev].c;
+    } else if (kind === 'bundle') {
+      var bs = bundleSave(p); tagL = '<span class="tg l rar">' + L(rr.l) + '</span>'; if (p.top) tagR = '<span class="tg r hot">' + t('tg_pop') + '</span>';
+      old = '<s>' + money(bs.sum) + '</s>'; note = '<div class="pc2-note">' + t('stg_save', { s: '<b>' + money(bs.save) + '</b>' }) + '</div>';
+    } else {
+      rcol = RAR[PR[p.id] || 'rare'].c; tagL = '<span class="tg l rar" style="--rc:' + rcol + '">' + L(RAR[PR[p.id] || 'rare'].l) + '</span>'; if (p.top) tagR = '<span class="tg r hot">' + t('tg_pop') + '</span>';
+    }
+    return '<article class="pc2 pcard-x" data-id="' + p.id + '" style="--rc:' + rcol + '"><div class="pc-art pc2-stage" style="--rc:' + rcol + '"><span class="wm">' + wm + '</span><i class="flr"></i>' + tagL + tagR + '<img src="' + pimg(p) + '" alt="' + L(p.n) + '" loading="lazy" width="1000" height="750"></div>' +
+      '<div class="pc2-body"><h3>' + L(p.n) + '</h3><p class="d">' + L(p.d || p.s) + '</p><ul class="pc2-inc">' + cardRows(p, rcol) + '</ul>' +
+      '<div class="pc2-foot">' + note + '<div class="pc2-price"><span class="pp"><b>' + money(p.price) + '</b>' + old + '</span><small>' + punit(p) + '</small></div><button class="btn pc2-buy" type="button" data-add="' + p.id + '"><span>' + t('add_cart') + '</span></button></div></div></article>';
+  }
+  function shopHtml(list) {
+    if (shop.cat === 'all' && !shop.q && shop.sort === 'rec') {
+      return SHOP_CATS.filter(function (c) { return c.id !== 'all'; }).map(function (c) {
+        var items = list.filter(function (p) { return p.cat === c.id; }).sort(function (a, b) { return PRODUCTS.indexOf(a) - PRODUCTS.indexOf(b); });
+        if (!items.length) return '';
+        return '<section class="pcat"><div class="pcat-h"><h2>' + L(c.n) + '</h2><p>' + L(CATDESC[c.id]) + '</p></div><div class="' + gcls(items.length) + '">' + items.map(pcard).join('') + '</div></section>';
+      }).join('');
+    }
+    return '<div class="' + gcls(list.length) + '">' + list.map(pcard).join('') + '</div>';
+  }
+  function renderShopStage() {
+    var box = $('#shopStage'), g = $('#pgrid'); if (!box) return;
+    var key = shop.cat === 'pakiety' ? 'bund' : (shop.cat === 'karnety' || shop.cat === 'wejsciowki') ? 'pass' : null;
+    if (!key || shop.q) { box.innerHTML = ''; return; }
+    box.innerHTML = stageHtml(key, key === 'bund' ? BUND_IDS : PASS_IDS);
+    if (g) g.innerHTML = '';
+  }
+  function renderShowcase() {
+    var tabs = $('#scTabs'), grid = $('#scGrid'); if (!tabs) return;
+    var T6 = [['pass', t('tab_pass')], ['bund', t('tab_bund')], ['coinsy', L(SHOP_CATS.filter(function (x) { return x.id === 'coinsy'; })[0].n)], ['skiny', L(SHOP_CATS.filter(function (x) { return x.id === 'skiny'; })[0].n)]];
+    if (['pass', 'bund', 'coinsy', 'skiny'].indexOf(scTab) < 0) scTab = 'pass';
+    tabs.innerHTML = T6.map(function (x) { return '<button type="button" role="tab" data-sctab="' + x[0] + '" class="' + (x[0] === scTab ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+    if (scTab === 'pass' || scTab === 'bund') { grid.className = ''; grid.innerHTML = stageHtml(scTab, scTab === 'bund' ? BUND_IDS : PASS_IDS); return; }
+    var items = PRODUCTS.filter(function (p) { return p.cat === scTab; });
+    grid.className = gcls(items.length); grid.innerHTML = items.map(pcard).join('');
+  }
 
   /* ================= START APLIKACJI ================= */
   $('#stV').textContent = LOG.length;
