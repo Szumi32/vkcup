@@ -19,3 +19,6 @@ Skrzynka dnia i ranking pokazują dane przykładowe, dopóki nie podepniesz wła
 - `assets/`: grafiki i rendery z Blendera.
 - `stats-api/`: przykładowe API statystyk (Node 18+, bez zależności).
 - `discord-team.mjs`: pobieranie awatarów zespołu przez bota Discord (wymaga własnego `DISCORD_BOT_TOKEN`).
+
+## Rekrutacja
+Zakładka z dwoma podaniami (Media i VK Team). Bez `CONFIG.applyEndpoint` formularz generuje tekst podania do wklejenia w tickecie na Discordzie. Żeby podania trafiały same na kanał, uruchom `apply-api/server.mjs` z `DISCORD_WEBHOOK_URL` w zmiennej środowiskowej i wpisz jego adres w `applyEndpoint`. Adresu webhooka nie wpisuj do `index.html`, bo repo jest publiczne.

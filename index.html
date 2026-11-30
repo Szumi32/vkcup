@@ -1545,6 +1545,43 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 .prize-c { display: grid; gap: 16px; justify-items: start; }
 .prize-c p { color: var(--fg-2); max-width: 46ch; }
 @media (max-width: 800px) { .prize { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== v12: rekrutacja ===== */
+.rc { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(24px, 4vw, 60px); align-items: start; margin-top: clamp(28px, 4vw, 48px); }
+.rc-side { position: sticky; top: calc(var(--nav-h) + 24px); display: grid; gap: 12px; }
+.rc-tab { display: grid; gap: 8px; text-align: left; padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); transition: border-color .2s, background .2s; }
+.rc-tab b { font: 700 1.25rem/1.1 var(--disp); text-transform: uppercase; }
+.rc-tab span { color: var(--fg-2); font-size: .92rem; }
+.rc-tab:hover { border-color: var(--line-2); }
+.rc-tab[aria-pressed="true"] { border-color: var(--or); background: rgba(var(--or-rgb), .08); }
+.rc-note { padding: 16px 18px; border: 1px dashed var(--line-2); border-radius: 10px; color: var(--fg-3); font-size: .86rem; }
+.rc-form { display: grid; gap: 18px; padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line-2); border-radius: 14px; background: var(--bg-2); }
+.rc-form h2 { font: 700 clamp(1.5rem, 2.6vw, 2.1rem)/1.05 var(--disp); text-transform: uppercase; }
+.rc-form .intro { color: var(--fg-2); max-width: 58ch; margin-top: -6px; }
+.fld { display: grid; gap: 8px; }
+.fld > label, .fld > .lb { font: 500 .72rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-3); }
+.fld > label i, .fld > .lb i { color: var(--or); font-style: normal; }
+.fld input[type=text], .fld input[type=url], .fld input[type=number], .fld select, .fld textarea { width: 100%; padding: .85em 1em; border: 1px solid var(--line-2); border-radius: 8px; background: #080c13; color: var(--fg); font: inherit; outline: none; transition: border-color .2s; }
+.fld textarea { min-height: 120px; resize: vertical; line-height: 1.5; }
+.fld input:focus, .fld select:focus, .fld textarea:focus { border-color: var(--or); }
+.fld.bad input, .fld.bad select, .fld.bad textarea { border-color: #ff6b6b; }
+.fld .err { color: #ff8a8a; font-size: .8rem; }
+.fld select option { background: #0c1119; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px; }
+.checks label { position: relative; }
+.checks input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.checks span { display: inline-block; padding: .6em 1em; border: 1px solid var(--line-2); border-radius: 8px; font-size: .88rem; color: var(--fg-2); transition: all .2s; }
+.checks input:checked + span { background: rgba(var(--or-rgb), .16); border-color: var(--or); color: #fff; }
+.checks input:focus-visible + span { outline: 2px solid var(--or-l); outline-offset: 2px; }
+.agree { display: flex; gap: 12px; align-items: flex-start; color: var(--fg-2); font-size: .9rem; cursor: pointer; }
+.agree input { margin-top: 4px; accent-color: #5cc8ff; width: 16px; height: 16px; flex: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.rc-out { display: grid; gap: 14px; padding: 22px; border: 1px solid rgba(var(--or-rgb), .4); border-radius: 12px; background: rgba(var(--or-rgb), .06); }
+.rc-out textarea { width: 100%; min-height: 220px; padding: 1em; border: 1px solid var(--line-2); border-radius: 8px; background: #080c13; color: var(--fg); font: .84rem/1.5 var(--mono); }
+.rc-out .acts { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) { .rc { grid-template-columns: minmax(0, 1fr); } .rc-side { position: static; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rc-note { grid-column: 1 / -1; } .row2 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .rc-side { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
 <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
@@ -1567,6 +1604,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
       <a href="#team" data-view-link="team" data-i18n="n_team">Team</a>
       <a href="#regulamin" data-view-link="regulamin" data-i18n="n_rules">Regulamin</a>
       <a href="#historia" data-view-link="historia" data-i18n="n_history">Historia</a>
+      <a href="#rekrutacja" data-view-link="rekrutacja" data-i18n="n_recruit">Rekrutacja</a>
     </nav>
     <div class="nav-end">
       <button class="rw-btn" id="wheelOpen" type="button"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg><span data-i18n="rw_btn">Nagroda dnia</span></button>
@@ -1752,6 +1790,17 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
           <div id="pgrid"></div>
           <div class="empty" id="shopEmpty" hidden><h2 class="h3" data-i18n="sh_none">Brak produktów</h2></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REKRUTACJA ============ -->
+  <section class="view" id="view-rekrutacja" data-view="rekrutacja" aria-labelledby="rcH" hidden>
+    <div class="wrap page">
+      <div class="ph"><div class="copy"><span class="label"><b data-i18n="rc_label">Rekrutacja</b></span><h1 class="h1" id="rcH" data-i18n="rc_h">Dołącz do ekipy.</h1><p class="lead" data-i18n="rc_lead"></p></div></div>
+      <div class="rc">
+        <div class="rc-side" id="rcSide"></div>
+        <div id="rcMain"></div>
       </div>
     </div>
   </section>
@@ -1986,6 +2035,8 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     discordClientId: '',
     /* adres przekierowania OAuth; domyslnie adres tej strony (musi byc dodany w Discord Developer Portal > OAuth2 > Redirects) */
     discordRedirect: '',
+    /* adres API przyjmującego podania (POST JSON), np. apply-api/server.mjs. Puste = podanie do skopiowania i wklejenia w tickecie na Discordzie */
+    applyEndpoint: '',
     /* adres players.json serwera FiveM dla licznika graczy online, np. 'http://83.168.107.4:30120/players.json'
        (przy stronie na https przeglądarka zablokuje http, wtedy wystaw ten adres przez proxy https) */
     liveUrl: '',
@@ -2494,8 +2545,8 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
   function pad2(n) { return ('0' + n).slice(-2); }
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* brak pamięci */ } return null; }
   var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var VIEWS = ['start', 'sklep', 'ranking', 'team', 'regulamin', 'historia', 'aktualizacje', 'poradnik', 'profil'];
-  var NAVKEY = { start: 'n_start', aktualizacje: 'n_updates', sklep: 'n_shop', ranking: 'n_ranking', historia: 'n_history', team: 'n_team', poradnik: 'n_guide', regulamin: 'n_rules', profil: 'n_profile' };
+  var VIEWS = ['start', 'sklep', 'ranking', 'team', 'regulamin', 'historia', 'rekrutacja', 'aktualizacje', 'poradnik', 'profil'];
+  var NAVKEY = { start: 'n_start', aktualizacje: 'n_updates', sklep: 'n_shop', ranking: 'n_ranking', historia: 'n_history', team: 'n_team', poradnik: 'n_guide', regulamin: 'n_rules', rekrutacja: 'n_recruit', profil: 'n_profile' };
 
   var toastEl = $('#toast'), toastT = $('#toastT'), toastTm;
   function toast(msg) { toastT.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastTm); toastTm = setTimeout(function () { toastEl.classList.remove('on'); }, 2600); }
@@ -3083,7 +3134,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     $('#cartOpen').setAttribute('aria-label', t('cart_h')); document.title = t('title_p'); splitHero();
   }
   function renderAll() {
-    renderTabs(); renderLog(); renderShop(); renderRank(); renderHistory(); renderTeam(); renderGuide(); renderHome(); renderCart(); renderAuth(); renderWheel(); renderPromo(); renderProfile();
+    renderTabs(); renderLog(); renderShop(); renderRank(); renderHistory(); renderTeam(); renderGuide(); renderHome(); renderCart(); renderAuth(); renderWheel(); renderPromo(); renderProfile(); renderRecruit();
     armReveal();
   }
   function setLang(l) {
@@ -3356,6 +3407,110 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
   }
   addEventListener('scroll', function () { if (!scrTick) { scrTick = true; requestAnimationFrame(onScr); } }, { passive: true });
   addEventListener('resize', onScr);
+
+
+  /* ================= REKRUTACJA ================= */
+  var RC_TYPES = ['media', 'team'], rcType = 'media', rcOut = null;
+  var RC = {
+    media: {
+      name: ['Media', 'Media', 'Media'], side: ['Streamerzy, twórcy filmów i krótkich form o VKCup.', 'Streamers and creators of videos and short-form content about VKCup.', 'Streamer und Creator von Videos und Kurzformaten über VKCup.'],
+      h: ['Podanie na media', 'Media application', 'Media-Bewerbung'], intro: ['Streamujesz lub robisz materiały o grze? Opisz kanał i pokaż, co już zrobiłeś.', 'Do you stream or make content about the game? Describe your channel and show what you have made.', 'Streamst du oder machst Inhalte über das Spiel? Beschreibe deinen Kanal und zeig, was du gemacht hast.'],
+      fields: [
+        { id: 'nick', t: 'text', req: 1, l: ['Nick w grze', 'In-game nickname', 'Spielername'] }, { id: 'discord', t: 'text', req: 1, l: ['Discord (login lub ID)', 'Discord (username or ID)', 'Discord (Name oder ID)'] },
+        { id: 'age', t: 'number', req: 1, l: ['Wiek', 'Age', 'Alter'], half: 1 }, { id: 'platform', t: 'select', req: 1, opts: ['YouTube', 'Twitch', 'Kick', 'TikTok', 'Instagram', 'Inne'], l: ['Główna platforma', 'Main platform', 'Hauptplattform'], half: 1 },
+        { id: 'channel', t: 'url', req: 1, l: ['Link do kanału', 'Channel link', 'Kanal-Link'] },
+        { id: 'followers', t: 'text', l: ['Liczba obserwujących', 'Followers', 'Follower'], half: 1 }, { id: 'reach', t: 'text', l: ['Średnia oglądalność / zasięg', 'Average viewers / reach', 'Durchschnittliche Zuschauer / Reichweite'], half: 1 },
+        { id: 'samples', t: 'textarea', req: 1, l: ['Linki do 2–3 materiałów', 'Links to 2–3 pieces of content', 'Links zu 2–3 Inhalten'] },
+        { id: 'offer', t: 'checks', l: ['Co możesz robić', 'What you can do', 'Was du machen kannst'], opts: [['Streamy z campów', 'Camp streams', 'Camp-Streams'], ['Filmy na YouTube', 'YouTube videos', 'YouTube-Videos'], ['Shorty / TikTok', 'Shorts / TikTok', 'Shorts / TikTok'], ['Montaże i klipy', 'Montages and clips', 'Montagen und Clips'], ['Poradniki', 'Guides', 'Anleitungen']] },
+        { id: 'why', t: 'textarea', req: 1, min: 40, l: ['Dlaczego chcesz robić media o VKCup?', 'Why do you want to make content about VKCup?', 'Warum willst du Inhalte über VKCup machen?'] }
+      ]
+    },
+    team: {
+      name: ['VK Team', 'VK Team', 'VK Team'], side: ['Administracja, support, deweloperzy i managerowie serwera.', 'Server administration, support, developers and managers.', 'Administration, Support, Entwickler und Manager des Servers.'],
+      h: ['Podanie do VK Teamu', 'VK Team application', 'Bewerbung für das VK Team'], intro: ['Opisz, kim jesteś i co możesz wnieść. Odpowiadamy na Discordzie.', 'Tell us who you are and what you can bring. We reply on Discord.', 'Erzähl uns, wer du bist und was du einbringen kannst. Wir antworten auf Discord.'],
+      fields: [
+        { id: 'nick', t: 'text', req: 1, l: ['Nick w grze', 'In-game nickname', 'Spielername'] }, { id: 'discord', t: 'text', req: 1, l: ['Discord (login lub ID)', 'Discord (username or ID)', 'Discord (Name oder ID)'] },
+        { id: 'age', t: 'number', req: 1, l: ['Wiek', 'Age', 'Alter'], half: 1 }, { id: 'role', t: 'select', req: 1, opts: ['Support', 'Admin', 'Developer', 'Manager', 'Inne'], l: ['Stanowisko', 'Position', 'Position'], half: 1 },
+        { id: 'hours', t: 'text', req: 1, l: ['Godziny tygodniowo, które możesz poświęcić', 'Hours per week you can give', 'Stunden pro Woche, die du geben kannst'], half: 1 }, { id: 'playtime', t: 'text', l: ['Ile grasz na VKCup', 'How long you have played on VKCup', 'Wie lange du auf VKCup spielst'], half: 1 },
+        { id: 'exp', t: 'textarea', l: ['Doświadczenie (inne serwery, funkcje w teamie)', 'Experience (other servers, team roles)', 'Erfahrung (andere Server, Team-Rollen)'] },
+        { id: 'skills', t: 'textarea', l: ['Umiejętności (np. Lua, JS, moderacja, grafika)', 'Skills (e.g. Lua, JS, moderation, graphics)', 'Fähigkeiten (z. B. Lua, JS, Moderation, Grafik)'] },
+        { id: 'why', t: 'textarea', req: 1, min: 40, l: ['Dlaczego Ty?', 'Why you?', 'Warum du?'] }
+      ]
+    }
+  };
+  function rcField(f) {
+    var id = 'rc_' + f.id, lab = L(f.l) + (f.req ? ' <i>*</i>' : ''), h = '';
+    if (f.t === 'select') h = '<label for="' + id + '">' + lab + '</label><select id="' + id + '" name="' + f.id + '"><option value="">—</option>' + f.opts.map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>';
+    else if (f.t === 'textarea') h = '<label for="' + id + '">' + lab + '</label><textarea id="' + id + '" name="' + f.id + '" maxlength="1200"></textarea>';
+    else if (f.t === 'checks') h = '<span class="lb">' + lab + '</span><div class="checks">' + f.opts.map(function (o, i) { return '<label><input type="checkbox" name="' + f.id + '" value="' + o[0] + '"><span>' + L(o) + '</span></label>'; }).join('') + '</div>';
+    else h = '<label for="' + id + '">' + lab + '</label><input id="' + id + '" name="' + f.id + '" type="' + f.t + '"' + (f.t === 'number' ? ' min="13" max="99"' : ' maxlength="200"') + (f.t === 'url' ? ' placeholder="https://"' : '') + ' autocomplete="off">';
+    return '<div class="fld' + '" data-f="' + f.id + '">' + h + '</div>';
+  }
+  function renderRecruit() {
+    var side = $('#rcSide'), main = $('#rcMain'); if (!side) return;
+    side.innerHTML = RC_TYPES.map(function (k) { return '<button type="button" class="rc-tab" data-rc="' + k + '" aria-pressed="' + (k === rcType) + '"><b>' + L(RC[k].name) + '</b><span>' + L(RC[k].side) + '</span></button>'; }).join('') + '<p class="rc-note">' + t('rc_note') + '</p>';
+    if (rcOut) { main.innerHTML = rcOut; return; }
+    var d = RC[rcType], fs = d.fields, h = '', i = 0;
+    while (i < fs.length) { if (fs[i].half && fs[i + 1] && fs[i + 1].half) { h += '<div class="row2">' + rcField(fs[i]) + rcField(fs[i + 1]) + '</div>'; i += 2; } else { h += rcField(fs[i]); i++; } }
+    main.innerHTML = '<form class="rc-form" id="rcForm" novalidate><h2>' + L(d.h) + '</h2><p class="intro">' + L(d.intro) + '</p>' + h +
+      '<label class="agree"><input type="checkbox" name="agree"><span>' + t('rc_agree') + '</span></label><div class="fld" data-f="agree"></div><div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>' +
+      '<div><button class="btn btn-or btn-lg" type="submit"><span>' + t('rc_send') + '</span></button></div></form>';
+    if (USER && !USER.demo) { var dc = $('#rc_discord'); if (dc) dc.value = USER.name + ' (' + USER.id + ')'; }
+  }
+  function rcMessage(type, data) {
+    var d = RC[type], lines = ['**Podanie: ' + d.name[0] + '**'];
+    d.fields.forEach(function (f) { var v = data[f.id]; if (v && v.length) lines.push('**' + f.l[0] + ':** ' + (Array.isArray(v) ? v.join(', ') : v)); });
+    return lines.join('\n');
+  }
+  function rcSubmit(form) {
+    var d = RC[rcType], data = {}, ok = true, first = null;
+    $$('.fld', form).forEach(function (el) { el.classList.remove('bad'); var e = $('.err', el); if (e) e.remove(); });
+    function bad(id, msg) { var el = $('[data-f="' + id + '"]', form); if (!el) return; el.classList.add('bad'); var s = document.createElement('span'); s.className = 'err'; s.textContent = msg; el.appendChild(s); ok = false; if (!first) first = el; }
+    d.fields.forEach(function (f) {
+      var v;
+      if (f.t === 'checks') v = $$('input[name="' + f.id + '"]:checked', form).map(function (x) { return x.value; });
+      else v = (form.elements[f.id].value || '').trim();
+      data[f.id] = v;
+      if (f.req && (!v || !v.length)) return bad(f.id, t('rc_req'));
+      if (f.t === 'url' && v && !/^https?:\/\/\S+\.\S+/.test(v)) bad(f.id, t('rc_url'));
+      if (f.t === 'number' && v && (+v < 13 || +v > 99)) bad(f.id, t('rc_age'));
+      if (f.min && v && v.length < f.min) bad(f.id, t('rc_min', { n: f.min }));
+    });
+    if (!form.elements.agree.checked) bad('agree', t('rc_req'));
+    if (form.elements.website.value) return;
+    if (!ok) { if (first) first.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' }); return; }
+    var last = store('vkcup.apply') || 0; if (Date.now() - last < 60000) { toast(t('rc_wait')); return; }
+    var msg = rcMessage(rcType, data), btn = $('button[type=submit]', form); btn.disabled = true;
+    function done(sent) {
+      store('vkcup.apply', Date.now());
+      rcOut = sent ? '<div class="rc-out"><h2 class="h3">' + t('rc_ok_h') + '</h2><p>' + t('rc_ok_p') + '</p><div class="acts"><button class="btn btn-line" type="button" data-rcnew>' + t('rc_new') + '</button></div></div>'
+        : '<div class="rc-out"><h2 class="h3">' + t('rc_manual_h') + '</h2><p>' + t('rc_manual_p') + '</p><textarea id="rcText" readonly>' + msg.replace(/</g, '&lt;') + '</textarea><div class="acts"><button class="btn btn-or" type="button" data-rccopy>' + t('copy') + '</button><a class="btn btn-line" data-href="discord" href="' + CONFIG.links.discord + '" target="_blank" rel="noopener">Discord</a><button class="btn btn-line" type="button" data-rcnew>' + t('rc_new') + '</button></div></div>';
+      renderRecruit();
+    }
+    if (CONFIG.applyEndpoint) {
+      fetch(CONFIG.applyEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: rcType, data: data, message: msg, discordId: USER && !USER.demo ? USER.id : null }) })
+        .then(function (r) { if (!r.ok) throw new Error('http'); done(true); }).catch(function () { btn.disabled = false; toast(t('rc_fail')); });
+    } else done(false);
+  }
+  document.addEventListener('click', function (ev) {
+    var tb = ev.target.closest('[data-rc]'); if (tb) { rcType = tb.getAttribute('data-rc'); rcOut = null; renderRecruit(); return; }
+    if (ev.target.closest('[data-rcnew]')) { rcOut = null; renderRecruit(); return; }
+    if (ev.target.closest('[data-rccopy]')) { var ta = $('#rcText'); copyText(ta.value, t('copied'), ta); }
+  });
+  document.addEventListener('submit', function (ev) { if (ev.target.id === 'rcForm') { ev.preventDefault(); rcSubmit(ev.target); } });
+  var X12 = {
+    n_recruit: ['Rekrutacja', 'Recruitment', 'Rekrutierung'], rc_label: ['Rekrutacja', 'Recruitment', 'Rekrutierung'], rc_h: ['Dołącz do ekipy.', 'Join the crew.', 'Werde Teil der Crew.'],
+    rc_lead: ['Dwa podania: na media (streamerzy i twórcy) oraz do VK Teamu (administracja, support, developerzy, managerowie). Wybierz właściwe i wypełnij formularz.', 'Two applications: for media (streamers and creators) and for the VK Team (administration, support, developers, managers). Pick the right one and fill in the form.', 'Zwei Bewerbungen: für Media (Streamer und Creator) und für das VK Team (Administration, Support, Entwickler, Manager). Wähle die passende und fülle das Formular aus.'],
+    rc_note: ['Pola oznaczone gwiazdką są wymagane. Podanie sprawdza zespół, a odpowiedź dostajesz na Discordzie.', 'Fields marked with an asterisk are required. The team reviews your application and you get a reply on Discord.', 'Mit Sternchen markierte Felder sind Pflicht. Das Team prüft deine Bewerbung und du bekommst eine Antwort auf Discord.'],
+    rc_agree: ['Potwierdzam, że dane są prawdziwe i zgadzam się na ich przetworzenie na potrzeby rekrutacji.', 'I confirm the data is true and I agree to it being processed for recruitment.', 'Ich bestätige, dass die Angaben stimmen, und stimme der Verarbeitung für die Rekrutierung zu.'],
+    rc_send: ['Wyślij podanie', 'Send application', 'Bewerbung senden'], rc_req: ['To pole jest wymagane.', 'This field is required.', 'Dieses Feld ist erforderlich.'], rc_url: ['Podaj poprawny link zaczynający się od https://.', 'Enter a valid link starting with https://.', 'Gib einen gültigen Link mit https:// an.'],
+    rc_age: ['Podaj wiek od 13 do 99 lat.', 'Enter an age between 13 and 99.', 'Gib ein Alter zwischen 13 und 99 an.'], rc_min: ['Napisz co najmniej {n} znaków.', 'Write at least {n} characters.', 'Schreibe mindestens {n} Zeichen.'],
+    rc_wait: ['Poczekaj chwilę przed wysłaniem kolejnego podania.', 'Wait a moment before sending another application.', 'Warte kurz, bevor du eine weitere Bewerbung sendest.'], rc_fail: ['Nie udało się wysłać. Spróbuj ponownie.', 'Could not send. Please try again.', 'Senden fehlgeschlagen. Bitte versuche es erneut.'],
+    rc_ok_h: ['Podanie wysłane', 'Application sent', 'Bewerbung gesendet'], rc_ok_p: ['Dziękujemy. Odezwiemy się do Ciebie na Discordzie.', 'Thank you. We will contact you on Discord.', 'Danke. Wir melden uns auf Discord bei dir.'],
+    rc_manual_h: ['Podanie gotowe do wysłania', 'Application ready to send', 'Bewerbung zum Senden bereit'], rc_manual_p: ['Skopiuj poniższy tekst i wklej go w tickecie na naszym Discordzie. Automatyczna wysyłka zostanie podpięta wkrótce.', 'Copy the text below and paste it into a ticket on our Discord. Automatic sending will be connected soon.', 'Kopiere den Text unten und füge ihn in ein Ticket auf unserem Discord ein. Der automatische Versand wird bald angebunden.'],
+    rc_new: ['Nowe podanie', 'New application', 'Neue Bewerbung']
+  };
+  Object.keys(X12).forEach(function (k) { T[k] = X12[k]; });
 
   /* ================= START APLIKACJI ================= */
   $('#stV').textContent = LOG.length;
