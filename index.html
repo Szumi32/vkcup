@@ -1582,6 +1582,45 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 .rc-out .acts { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 900px) { .rc { grid-template-columns: minmax(0, 1fr); } .rc-side { position: static; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .rc-note { grid-column: 1 / -1; } .row2 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .rc-side { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== v13: nowy nagłówek, karty teamu ===== */
+.annc { position: relative; z-index: 61; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 9px 16px; background: linear-gradient(90deg, #0a1a2b, #0d2c46 50%, #0a1a2b); border-bottom: 1px solid rgba(var(--or-rgb), .25); font: 500 .72rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--fg-2); text-align: center; }
+.annc b { color: #fff; font-weight: 500; }
+.annc .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 4px rgba(var(--or-rgb), .2); animation: pulse 2s infinite; }
+.annc .sep { width: 1px; height: 12px; background: var(--line-2); }
+.annc a { color: var(--or-l); text-decoration: none; font-weight: 500; } .annc a:hover { color: #fff; }
+.nav { background: rgba(7, 10, 16, .8); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--or-rgb), .55), transparent); pointer-events: none; }
+.nav-in { min-height: 74px; }
+.brand { height: 74px; } .brand img { height: 54px; } .brand::after { top: 10px; bottom: 10px; }
+.links { gap: 2px; }
+.links a { position: relative; padding: .95em 1.05em; font: 600 .74rem/1 var(--sans); letter-spacing: .15em; color: var(--fg-2); }
+.links a::after { content: ""; position: absolute; left: 1.05em; right: 1.05em; bottom: .5em; height: 2px; border-radius: 2px; background: var(--or); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.links a:hover { color: #fff; }
+.links a:hover::after, .links a[aria-current="page"]::after { transform: scaleX(1); }
+.links a[aria-current="page"] { color: #fff; }
+.nav-end { gap: 10px; }
+.nav-end .ctl { height: 42px; border-radius: 10px; }
+.nav-cta { height: 42px; border-radius: 10px; padding: 0 1.2em; font-weight: 700; }
+@media (max-width: 1180px) { .nav-cta { display: none; } }
+@media (max-width: 700px) { .annc { font-size: .64rem; gap: 8px; padding: 8px 12px; } .annc .sep, .annc a { display: none; } .brand img { height: 44px; } .brand { height: 62px; } .nav-in { min-height: 62px; } }
+
+/* karty teamu */
+.tgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.tgroup .tgrid { margin-top: 18px; }
+.mc { --gc: #5cc8ff; position: relative; display: grid; justify-items: center; gap: 6px; padding: 0 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); overflow: hidden; text-align: center; transition: border-color .25s, transform .35s var(--ease); }
+.mc::before { content: ""; width: calc(100% + 40px); height: 88px; margin: 0 -20px; background: radial-gradient(80% 140% at 50% 0, color-mix(in srgb, var(--gc) 38%, transparent), transparent 75%), linear-gradient(180deg, color-mix(in srgb, var(--gc) 14%, transparent), transparent); border-bottom: 1px solid color-mix(in srgb, var(--gc) 25%, transparent); }
+.mc:hover { border-color: color-mix(in srgb, var(--gc) 60%, transparent); transform: translateY(-4px); }
+.mc-av { display: grid; place-items: center; width: 92px; height: 92px; margin-top: -50px; border-radius: 50%; overflow: hidden; background: #0e1b2b; color: var(--gc); font: 700 1.7rem/1 var(--disp); box-shadow: 0 0 0 4px var(--bg-2), 0 0 0 6px color-mix(in srgb, var(--gc) 70%, transparent), 0 14px 30px -10px color-mix(in srgb, var(--gc) 60%, transparent); position: relative; z-index: 1; }
+.mc-av img { width: 100%; height: 100%; object-fit: cover; }
+.mc-n { margin-top: 8px; font: 700 1.3rem/1.1 var(--disp); text-transform: uppercase; letter-spacing: .01em; overflow-wrap: anywhere; }
+.mc-role { display: inline-block; padding: .4em .85em; border-radius: 6px; background: color-mix(in srgb, var(--gc) 16%, transparent); color: var(--gc); font: 500 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.mc-h { max-width: 100%; color: var(--fg-3); font: 400 .78rem/1.3 var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mc-dc { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: .6em 1.1em; border: 1px solid var(--line-2); border-radius: 8px; color: var(--fg); font-size: .84rem; font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
+.mc-dc:hover { background: #5865f2; border-color: #5865f2; color: #fff; }
+.mc-dc .ico { font-size: 1rem; }
+.mc.g-zarzad { --gc: #ffc24a; } .mc.g-dev { --gc: #5cc8ff; } .mc.g-admin { --gc: #a98bff; } .mc.g-staff { --gc: #4be0b0; }
+@media (max-width: 960px) { .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 520px) { .tgrid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
 <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
@@ -1594,9 +1633,10 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 </div>
 <div class="topbar" id="topbar" aria-hidden="true"></div>
 
+<div class="annc"><i class="dot"></i><b data-i18n="an_a">Edycja III · styczeń 2027</b><i class="sep"></i><span data-i18n="an_b">Do wygrania łącznie 10 000 zł</span><i class="sep"></i><a data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener" data-i18n="an_c">Zapisz skład na Discordzie →</a></div>
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#start" aria-label="VKCup"><img src="assets/ice-logo.webp" width="79" height="48" alt="VKCup"></a>
+    <a class="brand" href="#start" aria-label="VKCup"><img src="assets/ice-logo.webp" width="88" height="54" alt="VKCup"></a>
     <nav class="links" id="links" aria-label="Main">
       <a href="#start" data-view-link="start" data-i18n="n_start">Start</a>
       <a href="#sklep" data-view-link="sklep" data-i18n="n_shop">Sklep</a>
@@ -1607,7 +1647,6 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
       <a href="#rekrutacja" data-view-link="rekrutacja" data-i18n="n_recruit">Rekrutacja</a>
     </nav>
     <div class="nav-end">
-      <button class="rw-btn" id="wheelOpen" type="button"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg><span data-i18n="rw_btn">Nagroda dnia</span></button>
       <div class="menu-wrap">
         <button class="ctl" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span id="langCur">PL</span></button>
         <div class="menu" id="langMenu" role="menu" hidden>
@@ -1617,6 +1656,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
         </div>
       </div>
       <div class="menu-wrap" id="authWrap"></div>
+      <a class="btn btn-or btn-sm nav-cta" href="#sklep"><span data-i18n="h2_buy">Kup wejściówkę</span></a>
       <button class="ctl cart-link" id="cartOpen" type="button" aria-label="Cart"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span class="n" id="cartN">0</span></button>
     </div>
   </div>
@@ -1691,19 +1731,6 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
         <div class="sc-tabs" id="scTabs" role="tablist"></div>
         <div class="pgrid" id="scGrid"></div>
         <p class="fine reveal" style="text-align:center;margin-top:28px" data-i18n="plans_note"></p>
-      </div>
-
-      <div class="sec4">
-        <div class="rw-promo reveal">
-          <div class="wp-copy"><span class="label"><b data-i18n="wp_label">Codzienna nagroda</b></span><h2 class="h2" data-i18n="wp_h">Skrzynka dnia.</h2><p class="lead" data-i18n="wp_p"></p>
-            <button class="btn btn-or btn-lg" type="button" id="wheelOpen2"><span data-i18n="wp_btn">Otwórz skrzynkę</span></button></div>
-          <div class="mq" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
-        </div>
-      </div>
-
-      <div class="sec4">
-        <div class="head4 reveal"><div class="copy"><span class="label"><b data-i18n="upd_label">Aktualizacje</b></span><h2 class="h2" data-i18n="upd_h">Najnowsze zmiany.</h2></div><a class="tlink" href="#aktualizacje"><span data-i18n="upd_all">Wszystkie aktualizacje</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
-        <div class="gridc" id="homeLatest"></div>
       </div>
 
       <div class="sec4">
@@ -1981,16 +2008,6 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 </dialog>
 
 <!-- koło fortuny -->
-<dialog class="wheel-dlg reel-dlg" id="wheelDlg" aria-labelledby="whH">
-  <button class="n-close" id="whClose" type="button" aria-label="Close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
-  <span class="label"><b data-i18n="wp_label">Codzienna nagroda</b></span>
-  <h2 class="h2" id="whH" data-i18n="wh_h">Nagroda dnia</h2>
-  <p class="lead" data-i18n="wh_sub"></p>
-  <div class="reel" id="reel"><div class="reel-track" id="reelTrack"></div><i class="reel-mark"></i><i class="reel-fade l"></i><i class="reel-fade r"></i></div>
-  <div class="wh-ctl"><button class="btn btn-or btn-lg" type="button" id="spinBtn"><span data-i18n="wh_spin">Otwórz skrzynkę</span></button><p class="fine" id="whMsg" aria-live="polite"></p></div>
-  <div class="prz"><span class="label" data-i18n="prz_h">Możliwe nagrody</span><div class="prz-l" id="przList"></div></div>
-  <p class="fine" data-i18n="wh_demo"></p>
-</dialog>
 
 <!-- logowanie Discord -->
 <dialog class="auth-dlg" id="authDlg" aria-labelledby="auH">
@@ -2324,10 +2341,10 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 
   /* VK Team. Pole id to Discord ID. Awatary i nazwy można odświeżyć skryptem discord-team.mjs (team.json). */
   var TEAM = [
-    { name: 'szumi', role: 'Project Leader', grp: 'zarzad', id: '445252605178806302', avatar: 'assets/team/445252605178806302.png' },
-    { name: 'batman', role: 'Project Leader', grp: 'zarzad', id: '1122117670884605952', avatar: 'assets/team/1122117670884605952.webp' },
-    { name: 'kamilose', role: 'Developer', grp: 'dev', id: '1258367648643940454' },
-    { name: 'squizi', role: 'Developer', grp: 'dev', id: '517055479608770560' },
+    { name: 'Szumi', role: 'Project Leader', grp: 'zarzad', id: '445252605178806302', user: 'szumi3', avatar: 'assets/team/445252605178806302.png' },
+    { name: 'Batman', role: 'Project Leader', grp: 'zarzad', id: '1122117670884605952', user: 'batmanbatmanbatmanbatmanbatman', avatar: 'assets/team/1122117670884605952.webp' },
+    { name: 'Kamilose', role: 'Developer', grp: 'dev', id: '1258367648643940454', user: 'kamilosee.', avatar: 'assets/team/1258367648643940454.webp' },
+    { name: 'Squizi', role: 'Developer', grp: 'dev', id: '517055479608770560', user: 'squizi', avatar: 'assets/team/517055479608770560.webp' },
     { name: 'xeii', role: 'Head Admin', grp: 'admin' },
     { name: 'brzoza', role: 'Head Admin', grp: 'admin' },
     { name: 'tomeczek', role: 'Admin', grp: 'admin' },
@@ -2637,7 +2654,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     var bal = wallet().coins;
     w.innerHTML = '<button class="ctl user-btn" id="userBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="av-s">' + av + '</span><span class="nm">' + userName() + '</span></button>' +
       '<div class="menu" id="userMenu" hidden><div class="who-n"><b>' + userName() + '</b><span>' + (USER.demo ? 'DEMO' : 'Discord ID ' + USER.id) + '</span></div><div class="sep"></div>' +
-      '<button type="button" id="statsBtn"><b>' + ico('i-target') + '</b>' + t('pf_open') + '</button><button type="button" id="coinsBtn"><b>VK</b>' + t('coins_bal', { n: bal }) + '</button><button type="button" id="logoutBtn">' + t('logout') + '</button></div>';
+      '<button type="button" id="statsBtn"><b>' + ico('i-target') + '</b>' + t('pf_open') + '</button><button type="button" id="logoutBtn">' + t('logout') + '</button></div>';
   }
   document.addEventListener('error', function (e) { var im = e.target; if (im && im.tagName === 'IMG' && im.closest('.av-s')) { var p = im.parentNode; im.remove(); p.textContent = initials(userName()); } }, true);
   var auDlg = $('#authDlg');
@@ -2661,54 +2678,10 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     if (!ev.target.closest('.menu')) closeMenus();
   });
 
-  /* ================= NAGRODA DNIA (skrzynka z paskiem) ================= */
-  function wallet() { return store('vkcup.wallet') || { coins: 0, last: 0, tickets: 0 }; }
-  var wDlg = $('#wheelDlg'), reelBox = $('#reel'), reelTrack = $('#reelTrack'), spinBtn = $('#spinBtn'), whMsg = $('#whMsg'), rwBtn = $('#wheelOpen'), wTick = null, spinning = false;
-  var RW = 132, RG = 10, WIN_I = 56, STRIP = 70;
-  function fmtLeft(ms) { var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return pad2(h) + ':' + pad2(m) + ':' + pad2(s % 60); }
-  function prizeName(p) { return p.k === 'c' ? p.v + ' coins' : '1× ' + t('wh_tk'); }
-  function itemHtml(p) { return '<div class="ri r-' + p.r + '"><img src="assets/shop/' + p.img + '.webp" alt="" width="1000" height="750"><b>' + (p.k === 'c' ? p.v : '1×') + '</b><small>' + (p.k === 'c' ? 'COINS' : t('wh_tk')) + '</small></div>'; }
-  function pickPrize() { var sum = PRIZES.reduce(function (a, p) { return a + p.w; }, 0), r = Math.random() * sum, i; for (i = 0; i < PRIZES.length; i++) { r -= PRIZES[i].w; if (r <= 0) return PRIZES[i]; } return PRIZES[0]; }
-  function offsetFor(i, jit) { return -(i * (RW + RG) + RW / 2 - reelBox.clientWidth / 2 + (jit || 0)); }
-  function buildReel(win) { var h = '', i; for (i = 0; i < STRIP; i++) h += itemHtml(i === WIN_I && win ? win : pickPrize()); reelTrack.innerHTML = h; }
-  function parkReel() { reelTrack.style.transition = 'none'; reelTrack.style.transform = 'translate3d(' + offsetFor(3, 0) + 'px,0,0)'; void reelTrack.offsetWidth; }
-  function renderWheel() {
-    var w = wallet(), left = w.last + 864e5 - Date.now();
-    if (rwBtn) rwBtn.classList.toggle('cd', !!USER && left > 0);
-    if (!spinBtn || spinning) return;
-    if (!USER) { spinBtn.disabled = false; spinBtn.firstElementChild.textContent = t('wh_login'); whMsg.textContent = ''; return; }
-    spinBtn.firstElementChild.textContent = t('wh_spin');
-    if (left > 0) { spinBtn.disabled = true; whMsg.textContent = t('wh_wait', { t: fmtLeft(left) }); } else { spinBtn.disabled = false; whMsg.textContent = t('coins_bal', { n: w.coins }); }
-  }
-  function renderPromo() {
-    var mq = $('#mqTrack'); if (mq) { var items = PRIZES.concat(PRIZES.slice().reverse()).concat(PRIZES), h = items.map(itemHtml).join(''); mq.innerHTML = h + h; }
-    var pl = $('#przList'); if (pl) pl.innerHTML = PRIZES.map(function (p) { return '<span style="--rc:' + RARC[p.r] + '"><i></i>' + prizeName(p) + '</span>'; }).join('');
-  }
-  function openWheel() {
-    if (!wDlg.open) { if (wDlg.showModal) wDlg.showModal(); else wDlg.setAttribute('open', ''); }
-    if (!spinning) { buildReel(null); parkReel(); }
-    renderWheel(); clearInterval(wTick); wTick = setInterval(renderWheel, 1000);
-  }
-  $('#wheelOpen').addEventListener('click', openWheel); $('#wheelOpen2').addEventListener('click', openWheel);
-  $('#whClose').addEventListener('click', function () { wDlg.close(); });
-  wDlg.addEventListener('close', function () { clearInterval(wTick); });
-  wDlg.addEventListener('click', function (ev) { if (ev.target === wDlg) wDlg.close(); });
-  spinBtn.addEventListener('click', function () {
-    if (!USER) { wDlg.close(); openAuth(); return; }
-    var w = wallet(); if (w.last + 864e5 > Date.now() || spinning) return;
-    var win = pickPrize(); buildReel(win); parkReel();
-    var target = offsetFor(WIN_I, (Math.random() - .5) * RW * .7);
-    spinning = true; spinBtn.disabled = true; whMsg.textContent = '';
-    reelTrack.style.transition = REDUCED ? 'none' : 'transform 6.4s cubic-bezier(.08,.62,.08,1)';
-    reelTrack.style.transform = 'translate3d(' + target + 'px,0,0)';
-    setTimeout(function () {
-      var el = reelTrack.children[WIN_I]; if (el) el.classList.add('win');
-      w.last = Date.now(); if (win.k === 'c') w.coins += win.v; else w.tickets = (w.tickets || 0) + 1;
-      store('vkcup.wallet', w); spinning = false;
-      var msg = t('wh_won', { n: prizeName(win) }); toast(msg); renderWheel(); whMsg.textContent = msg; renderAuth(); renderProfile();
-    }, REDUCED ? 120 : 6700);
-  });
-
+  /* nagroda dnia usunięta; zostają puste funkcje, bo wołają je inne części strony */
+  function wallet() { return { coins: 0, last: 0, tickets: 0 }; }
+  function renderWheel() {}
+  function renderPromo() {}
 
   /* ================= PROFIL I STATYSTYKI ================= */
   /* Oczekiwany format odpowiedzi API (CONFIG.statsApi, GET z nagłówkiem Authorization: Bearer <token Discord>):
@@ -2757,7 +2730,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     }
     var av = USER.avatar ? '<img src="https://cdn.discordapp.com/avatars/' + USER.id + '/' + USER.avatar + '.png?size=128" alt="">' : initials(userName()), w = wallet();
     var head = '<div class="pf-head"><span class="pf-av">' + av + '</span><div class="pf-id"><span class="pf-tag' + (USER.demo ? ' demo' : '') + '"><i></i>' + (USER.demo ? t('pf_demo_tag') : t('pf_conn')) + '</span><h2>' + userName() + '</h2><p>' + (USER.demo ? 'DEMO' : 'Discord ID ' + USER.id) + '</p></div>' +
-      '<div class="pf-act"><div class="pf-wal"><span><b>VK</b> ' + t('coins_bal', { n: w.coins }) + '</span>' + (w.tickets ? '<span>' + w.tickets + '× ' + t('wh_tk') + '</span>' : '') + '</div><button class="btn btn-line btn-sm" type="button" id="pfRefresh">' + t('pf_refresh') + '</button></div></div>';
+      '<div class="pf-act"><button class="btn btn-line btn-sm" type="button" id="pfRefresh">' + t('pf_refresh') + '</button></div></div>';
     if (statsLoading) { box.innerHTML = head + '<div class="pf-kpi">' + new Array(9).join('<div class="sk"></div>') + '</div>'; return; }
     if (statsErr) {
       box.innerHTML = head + '<div class="pf-note">' + (statsErr === 'expired' ? t('pf_expired') : t('pf_err')) + '</div><div class="pf-act" style="justify-content:flex-start">' + (statsErr === 'expired' ? '<button class="btn btn-or" type="button" id="pfLogin">' + ico('b-discord') + '<span>' + t('au_go') + '</span></button>' : '<button class="btn btn-or" type="button" id="pfRetry"><span>' + t('pf_retry') + '</span></button>') + '</div>';
@@ -3066,9 +3039,9 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
 
   /* ================= TEAM ================= */
   function member(m) {
-    var av = m.avatar ? '<span class="av"><img src="' + m.avatar + '" alt="" loading="lazy" width="88" height="88"></span>' : '<span class="av">' + initials(m.name) + '</span>';
-    var dc = m.id ? '<a href="https://discord.com/users/' + m.id + '" target="_blank" rel="noopener">' + t('profile') + ' ↗</a>' : '';
-    return '<article class="member">' + av + '<b>' + m.name + '</b><span class="rl">' + m.role + '</span>' + dc + '</article>';
+    var av = m.avatar ? '<span class="mc-av"><img src="' + m.avatar + '" alt="" loading="lazy" width="92" height="92"></span>' : '<span class="mc-av">' + initials(m.name) + '</span>';
+    var dc = m.id ? '<a class="mc-dc" href="https://discord.com/users/' + m.id + '" target="_blank" rel="noopener">' + ico('b-discord') + '<span>Discord</span></a>' : '';
+    return '<article class="mc g-' + m.grp + ' reveal">' + av + '<b class="mc-n">' + m.name + '</b><span class="mc-role">' + m.role + '</span>' + (m.user ? '<span class="mc-h">@' + m.user + '</span>' : '') + dc + '</article>';
   }
   function renderTeam() {
     $('#teamGroups').innerHTML = GROUPS.map(function (g) {
@@ -3081,7 +3054,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
   try {
     fetch('team.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
       if (!Array.isArray(list) || !list.length) return;
-      list.forEach(function (u) { var m = TEAM.filter(function (x) { return x.id === String(u.id); })[0]; if (m) { if (u.name) m.name = u.name; if (u.avatar) m.avatar = u.avatar; } });
+      list.forEach(function (u) { var m = TEAM.filter(function (x) { return x.id === String(u.id); })[0]; if (m) { if (u.avatar) m.avatar = u.avatar; } });
       renderTeam();
     }).catch(function () { /* brak team.json */ });
   } catch (e) { /* fetch niedostępny */ }
@@ -3120,8 +3093,7 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     renderSteps();
     renderFaq();
     renderSx(); renderShowcase();
-    $('#homeLatest').innerHTML = LOG.slice(0, 3).map(function (e) { return card({ e: e, ch: e.changes }, false); }).join('');
-    $('#footLinks').innerHTML = VIEWS.filter(function (v) { return v !== 'profil'; }).map(function (v) { return '<li><a href="#' + v + '">' + t(NAVKEY[v]) + '</a></li>'; }).join('');
+    $('#footLinks').innerHTML = VIEWS.filter(function (v) { return v !== 'profil' && v !== 'aktualizacje'; }).map(function (v) { return '<li><a href="#' + v + '">' + t(NAVKEY[v]) + '</a></li>'; }).join('');
   }
 
   /* ================= JĘZYK ================= */
@@ -3511,6 +3483,9 @@ button.chip code { font: inherit; color: #fff; text-transform: none; letter-spac
     rc_new: ['Nowe podanie', 'New application', 'Neue Bewerbung']
   };
   Object.keys(X12).forEach(function (k) { T[k] = X12[k]; });
+
+  var X13 = { an_a: ['Edycja III · styczeń 2027', 'Edition III · January 2027', 'Edition III · Januar 2027'], an_b: ['Do wygrania łącznie 10 000 zł', 'Up to 10,000 PLN to win in total', 'Insgesamt 10.000 PLN zu gewinnen'], an_c: ['Zapisz skład na Discordzie →', 'Register your squad on Discord →', 'Team auf Discord anmelden →'] };
+  Object.keys(X13).forEach(function (k) { T[k] = X13[k]; });
 
   /* ================= START APLIKACJI ================= */
   $('#stV').textContent = LOG.length;
