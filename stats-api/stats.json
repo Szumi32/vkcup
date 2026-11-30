@@ -1,0 +1,13 @@
+{
+  "123456789012345678": {
+    "modes": {
+      "br":   { "games": 120, "wins": 9,  "kills": 410, "deaths": 150, "hours": 64, "headshots": 120, "streak": 7, "place": 6.2 },
+      "team": { "games": 48,  "wins": 6,  "kills": 160, "deaths": 71,  "hours": 25, "headshots": 49,  "streak": 5, "place": 4.8 },
+      "solo": { "games": 30,  "wins": 2,  "kills": 66,  "deaths": 40,  "hours": 11, "headshots": 20,  "streak": 4, "place": 9.1 }
+    },
+    "recent": [
+      { "t": 1767225600000, "mode": "br", "place": 1, "kills": 8 },
+      { "t": 1767139200000, "mode": "team", "place": 3, "kills": 5 }
+    ]
+  }
+}
