@@ -2274,6 +2274,29 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
   .rkh-div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .dv { padding: 12px; } .dv em { font-size: .62rem; }
 }
+
+/* ===== v25: odznaki tarczowe, sekcja Rangi pod "Cztery kroki" ===== */
+.rkb { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)); }
+.rkb.rt8 { filter: drop-shadow(0 0 14px rgba(255, 50, 40, .65)) drop-shadow(0 8px 10px rgba(0, 0, 0, .5)); }
+.rkl-b { width: clamp(50px, 6vw, 84px); aspect-ratio: auto; }
+.rkl-i { padding: 18px 4px 14px; }
+.rkh-stage { grid-template-columns: minmax(0, .78fr) minmax(0, 1.6fr); align-items: stretch; background: radial-gradient(60% 80% at 72% 55%, color-mix(in srgb, var(--tc) 20%, transparent), transparent 72%), repeating-linear-gradient(115deg, rgba(125, 211, 255, .04) 0 1px, transparent 1px 30px), #0a1119; }
+.rkh-info { align-content: center; padding-right: 0; }
+.rkh-info h3 { font-size: clamp(1.9rem, 3.6vw, 3.1rem); overflow-wrap: anywhere; }
+.rkh-set { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 22px); align-items: end; padding: clamp(20px, 3vw, 36px) clamp(16px, 3vw, 40px) clamp(20px, 3vw, 36px) 0; }
+.rkh-set.one { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.rkd { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.rkd-b { display: block; width: min(100%, 200px); transition: transform .35s var(--ease); }
+.rkd:hover .rkd-b { transform: translateY(-6px) scale(1.04); }
+.rkd.one .rkd-b { width: min(100%, 230px); }
+.rkd b { margin-top: 6px; font: 900 clamp(.8rem, 1.5vw, 1.05rem)/1.1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--tc); }
+.rkd em { font: 600 .72rem/1.2 var(--sans); font-style: normal; color: var(--fg-3); letter-spacing: .04em; }
+@media (max-width: 860px) {
+  .rkh-stage { grid-template-columns: minmax(0, 1fr); }
+  .rkh-set { padding: 0 14px 24px; }
+  .rkd b { font-size: .72rem; }
+  .rkd em { font-size: .6rem; }
+}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
 <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
@@ -2346,6 +2369,12 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
         <div class="st4" id="homeSteps"></div>
       </div>
 
+      <div class="s6" id="rangi">
+        <div class="s6-head"><span class="label" data-i18n="rkh_label">Rangi</span><h2 class="h2" data-i18n="rkh_h">Każda ranga ma trzy stopnie.</h2><p class="lead" data-i18n="rkh_lead"></p></div>
+        <div class="rkh" id="rkHome"></div>
+        <div class="rkh-cta"><a class="btn btn-or" href="#ranking" data-view-link="ranking"><span data-i18n="rkh_go">Zobacz ranking</span></a></div>
+      </div>
+
       <div id="homeTeam" hidden></div>
 
       <div class="s6">
@@ -2355,12 +2384,6 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
           <div><span class="n">02</span><h3 data-i18n="w2_h">System Wager</h3><p data-i18n="w2_p"></p></div>
           <div><span class="n">03</span><h3 data-i18n="w3_h">Mapy treningowe</h3><p data-i18n="w3_p"></p></div>
         </div>
-      </div>
-
-      <div class="s6" id="rangi">
-        <div class="s6-head"><span class="label" data-i18n="rkh_label">Rangi</span><h2 class="h2" data-i18n="rkh_h">Każda ranga ma trzy stopnie.</h2><p class="lead" data-i18n="rkh_lead"></p></div>
-        <div class="rkh" id="rkHome"></div>
-        <div class="rkh-cta"><a class="btn btn-or" href="#ranking" data-view-link="ranking"><span data-i18n="rkh_go">Zobacz ranking</span></a></div>
       </div>
 
       <div class="s6">
@@ -2500,11 +2523,6 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
           <div class="stat"><b id="rkK">0</b><span class="label" data-i18n="rk_kills">Zabójstw</span></div>
           <div class="stat"><b id="rkW">0</b><span class="label" data-i18n="rk_wins">Wygranych campów</span></div>
         </dl>
-      </div>
-      <div class="rkl">
-        <div class="rkl-head"><span class="label"><b data-i18n="rkl_label">Rangi</b></span><h2 class="rkl-h" data-i18n="rkl_h">Od Żelaza do Legendy.</h2><p class="rkl-p" data-i18n="rkl_p"></p></div>
-        <div class="rkl-track" id="rkLadder"></div>
-        <p class="fine rkl-hint" data-i18n="rkl_hint"></p>
       </div>
       <div class="rk-tools">
         <div class="rk-modes" id="rkModes" role="tablist"></div>
@@ -4586,7 +4604,7 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
     $('#podium').innerHTML = [1, 0, 2].map(function (ix) {
       var p = top[ix], k = ix + 1;
       return '<article class="pod p' + k + '" style="--pc:' + pcol[ix] + ';--tc:' + p.rk.c + '"><span class="no">' + k + '</span><img src="assets/shop/pod_' + k + '.webp" alt="" width="600" height="720" loading="lazy"><h3>' + p.name + '</h3>' +
-        '<div class="pod-rk"><span class="rkb-w">' + rkBadge(p.rk.i) + '</span><span><b>' + L(p.rk.t.n) + '</b><small>' + rkSub(p) + '</small></span></div>' +
+        '<div class="pod-rk"><span class="rkb-w">' + rkBadge(p.rk.i, p.rk.div) + '</span><span><b>' + L(p.rk.t.n) + '</b><small>' + rkSub(p) + '</small></span></div>' +
         '<div class="pst"><span><b>' + p.kills + '</b>' + t('th_kills') + '</span><span><b>' + p.kd.toFixed(2) + '</b>K/D</span><span><b>' + p.wins + '</b>' + t('pf_wins') + '</span></div></article>';
     }).join('');
 
@@ -4598,7 +4616,7 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
     $('#rkList').innerHTML = shown.map(function (p) {
       return '<div class="rk-row rt' + p.rk.i + (p.pos <= 3 ? ' top' : '') + '" style="--tc:' + p.rk.c + '"><span class="rk-pos">' + pad2(p.pos) + '</span>' +
         '<span class="rk-pl"><span class="rk-av" style="--h:' + avHue(p.name) + '">' + p.name.slice(0, 2).toUpperCase() + '</span><span class="rk-nm"><b>' + p.name + '</b></span></span>' +
-        '<span class="rk-rank"><span class="rkb-w">' + rkBadge(p.rk.i) + '</span><span class="rk-rt"><b>' + L(p.rk.t.n) + (p.rk.div ? rkPips(p.rk.div) : '') + '</b><small>' + rkSub(p) + '</small></span></span>' +
+        '<span class="rk-rank"><span class="rkb-w">' + rkBadge(p.rk.i, p.rk.div) + '</span><span class="rk-rt"><b>' + L(p.rk.t.n) + '' + '</b><small>' + rkSub(p) + '</small></span></span>' +
         '<span class="rk-n k">' + p.kd.toFixed(2) + '</span><span class="rk-n">' + p.kills + '</span><span class="rk-n w">' + p.wins + '</span><span class="rk-n w">' + p.wr.toFixed(1) + '%</span><span class="rk-n h">' + p.hours.toLocaleString(LANG) + ' h</span></div>';
     }).join('') || '<p class="fine" style="padding:30px 0">' + t('pf_none') + '</p>';
     $('#rkMore').hidden = rows.length <= rkMore;
@@ -4651,6 +4669,115 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
     var b = ev.target.closest('[data-rksel]'); if (!b) return;
     rkSel = +b.getAttribute('data-rksel'); rkHome();
   });
+
+
+  /* ===== v25: odznaki jak w grach (tarcza + paski stopni, unikalny wyglad kazdej rangi) ===== */
+  var RKP = [ /* jasny, glowny, ciemny, twarz-gora, twarz-dol */
+    ['#e6ebf1', '#8f99a6', '#363e48', '#4c5560', '#1a1f25'],
+    ['#ffd5aa', '#ea8230', '#7d3409', '#74300c', '#2b1105'],
+    ['#ffffff', '#cbd2dc', '#616b7b', '#4a5970', '#192130'],
+    ['#fff6ae', '#f8bf2a', '#8c5400', '#7c5300', '#2e1d00'],
+    ['#d9feff', '#2fd6ea', '#06707f', '#0a5663', '#03292f'],
+    ['#d6e7ff', '#3a8aff', '#0f309e', '#1a40ab', '#07164f'],
+    ['#d8ffde', '#33dc5e', '#0a6a24', '#0e6b2b', '#041f0d'],
+    ['#ffd8f7', '#cf4dff', '#6b1498', '#5b1d8c', '#1c0637'],
+    ['#ffd9d2', '#ff382c', '#6a0a07', '#8b1410', '#2a0403']
+  ];
+  function rkSprite() {
+    if (document.getElementById('rkSprite2')) return;
+    var o = document.getElementById('rkSprite'); if (o) o.remove();
+    var s = '<svg id="rkSprite2" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>';
+    RKP.forEach(function (p, i) {
+      s += '<linearGradient id="rkf' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[0] + '"/><stop offset=".48" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + p[2] + '"/></linearGradient>' +
+        '<linearGradient id="rkw' + i + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + p[0] + '"/><stop offset=".5" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + p[2] + '"/></linearGradient>' +
+        '<linearGradient id="rkr' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[1] + '"/><stop offset="1" stop-color="' + p[2] + '"/></linearGradient>' +
+        '<linearGradient id="rkc' + i + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[3] + '"/><stop offset="1" stop-color="' + p[4] + '"/></linearGradient>';
+    });
+    s += '<linearGradient id="rkgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1a0"/><stop offset=".5" stop-color="#ffc83a"/><stop offset="1" stop-color="#9a5e00"/></linearGradient>' +
+      '<radialGradient id="rkglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>';
+    document.body.insertAdjacentHTML('afterbegin', s);
+  }
+  function rkStar(cx, cy, R, r) {
+    var p = [], k, a, rr;
+    for (k = 0; k < 10; k++) { a = -Math.PI / 2 + k * Math.PI / 5; rr = k % 2 ? r : R; p.push((cx + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1)); }
+    return p.join(' ');
+  }
+  var RKCFG = [
+    { rivets: 1 }, { spikes: 2, star: 1 }, { wing: 1, star: 1 }, { wing: 2, star: 1, gem: 1 }, { wing: 2, star: 1, blades: 1 },
+    { wing: 3, shards: 1, facet: 1, gem: 1 }, { laurel: 1, star: 1, gem: 1 }, { wing: 3, star: 1, blades: 1, gem: 1, ribbon: 1 }, { wing: 4, star: 1, crown: 1, ribbon: 1, big: 1 }
+  ];
+  function rkBadge(i, d) {
+    var P = RKP[i], C = RKCFG[i], F = 'url(#rkf' + i + ')', W = 'url(#rkw' + i + ')', R = 'url(#rkr' + i + ')', K = 'url(#rkc' + i + ')',
+      S = 'stroke="' + P[2] + '" stroke-width="1.3" stroke-linejoin="round"', o = '', n, j, y, L, k;
+    d = i === 8 ? 0 : (d || 3);
+    function wings(count, spiky) {
+      var w = '';
+      for (j = 0; j < count; j++) {
+        y = 52 + j * 14 + (spiky ? 0 : 2); L = 20 + j * 8 + count * 4;
+        w += spiky ? '<path d="M44 ' + (y + 8) + 'L' + (44 - L - 10) + ' ' + (y - 14) + 'L' + (44 - L + 2) + ' ' + (y + 1) + 'L44 ' + (y + 17) + 'Z" fill="' + W + '" ' + S + '/>'
+          : '<path d="M44 ' + (y + 6) + 'L' + (44 - L) + ' ' + (y - 9) + 'L' + (44 - L) + ' ' + (y + 2) + 'L44 ' + (y + 15) + 'Z" fill="' + W + '" ' + S + '/><path d="M44 ' + (y + 6) + 'L' + (44 - L) + ' ' + (y - 9) + '" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" fill="none"/>';
+      }
+      return '<g>' + w + '</g><g transform="translate(160 0) scale(-1 1)">' + w + '</g>';
+    }
+    /* za tarcza */
+    if (C.ribbon) {
+      var rs = i === 8 ? ' stroke="#ffd34a" stroke-width="2"' : ' ' + S;
+      o += '<path id="" d="M52 100L52 166L66 157L80 170L80 100Z" fill="' + R + '"' + rs + '/><path d="M108 100L108 166L94 157L80 170L80 100Z" fill="' + R + '"' + rs + '/>';
+    }
+    if (C.wing) o += wings(C.wing, i === 8);
+    if (C.blades) o += '<path d="M64 30L64 8L67 2L70 8L70 30Z" fill="' + F + '" ' + S + '/><path d="M90 30L90 8L93 2L96 8L96 30Z" fill="' + F + '" ' + S + '/>';
+    if (C.shards) { for (k = 0; k < 3; k++) { y = 48 + k * 18; o += '<path d="M40 ' + (y - 8) + 'L' + (12 + k * 3) + ' ' + (y - 14) + 'L40 ' + (y + 8) + 'Z" fill="' + W + '" ' + S + '/><path d="M120 ' + (y - 8) + 'L' + (148 - k * 3) + ' ' + (y - 14) + 'L120 ' + (y + 8) + 'Z" fill="' + W + '" ' + S + '/>'; } }
+    if (C.spikes) { for (k = 0; k < 2; k++) { y = 52 + k * 26; o += '<path d="M40 ' + (y - 9) + 'L20 ' + (y + 4) + 'L40 ' + (y + 12) + 'Z" fill="' + W + '" ' + S + '/><path d="M120 ' + (y - 9) + 'L140 ' + (y + 4) + 'L120 ' + (y + 12) + 'Z" fill="' + W + '" ' + S + '/>'; } }
+    if (C.laurel) {
+      for (k = 0; k < 6; k++) {
+        var lx = 32 - Math.sin(k * .34) * 6 + k * .6, ly = 108 - k * 13;
+        o += '<ellipse cx="' + lx.toFixed(1) + '" cy="' + ly + '" rx="12" ry="5.2" transform="rotate(' + (-62 + k * 6) + ' ' + lx.toFixed(1) + ' ' + ly + ')" fill="' + W + '" ' + S + '/>' +
+          '<ellipse cx="' + (160 - lx).toFixed(1) + '" cy="' + ly + '" rx="12" ry="5.2" transform="rotate(' + (62 - k * 6) + ' ' + (160 - lx).toFixed(1) + ' ' + ly + ')" fill="' + W + '" ' + S + '/>';
+      }
+    }
+    /* tarcza: grubosc, rama, twarz */
+    o += '<path d="M38 90L80 114L122 90L122 99L80 124L38 99Z" fill="' + P[2] + '" ' + S + '/>';
+    o += '<path d="M80 12L122 37L122 90L80 114L38 90L38 37Z" fill="' + F + '" ' + S + '/>';
+    o += '<path d="M80 22L113 42L113 85L80 104L47 85L47 42Z" fill="' + K + '" stroke="' + P[2] + '" stroke-width="1.2"/>';
+    o += '<path d="M47 85L47 42L80 22L113 42" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.6" stroke-linejoin="round"/>';
+    o += '<path d="M113 42L113 85L80 104L47 85" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="1.6" stroke-linejoin="round"/>';
+    o += '<path d="M52 44L80 28L96 37L58 62Z" fill="#fff" opacity=".13"/>';
+    if (C.rivets) {
+      [[80, 17], [118, 39], [118, 88], [80, 109], [42, 88], [42, 39]].forEach(function (q) { o += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="2.8" fill="' + P[0] + '" stroke="' + P[2] + '" stroke-width="1"/>'; });
+      o += '<circle cx="80" cy="64" r="14" fill="none" stroke="' + P[1] + '" stroke-width="3"/><circle cx="80" cy="64" r="6" fill="' + P[1] + '" stroke="' + P[2] + '" stroke-width="1.2"/>';
+    }
+    if (C.glow || C.big) o += '<circle cx="80" cy="64" r="34" fill="url(#rkglow)"/>';
+    if (C.star) { var Rr = C.big ? 24 : (i === 4 ? 20 : 17); o += '<polygon points="' + rkStar(80, 64, Rr, Rr * .44) + '" fill="' + (i === 8 ? 'url(#rkgold)' : F) + '" stroke="' + P[2] + '" stroke-width="1.4" stroke-linejoin="round"/><polygon points="' + rkStar(80, 62.5, Rr * .55, Rr * .24) + '" fill="#fff" opacity=".35"/>'; }
+    if (C.facet) o += '<path d="M80 40L99 64L80 90L61 64Z" fill="' + F + '" ' + S + '/><path d="M80 40L99 64L80 64Z" fill="#fff" opacity=".4"/><path d="M80 40L61 64L80 64Z" fill="#fff" opacity=".15"/><path d="M80 90L99 64L80 64Z" fill="#000" opacity=".25"/><path d="M61 64L99 64" stroke="' + P[2] + '" stroke-width=".9" opacity=".6"/>';
+    if (C.gem) o += '<path d="M80 3L91 14L80 28L69 14Z" fill="' + (i === 7 || i === 8 ? 'url(#rkgold)' : K) + '" stroke="' + (i === 7 || i === 8 ? '#7a4a00' : P[0]) + '" stroke-width="1.6" stroke-linejoin="round"/><path d="M80 5L87 13L80 14Z" fill="#fff" opacity=".6"/>';
+    if (C.crown) o += '<path d="M54 26L57 6L68 17L80 -2L92 17L103 6L106 26Z" fill="url(#rkgold)" stroke="#7a4a00" stroke-width="1.4" stroke-linejoin="round"/><circle cx="80" cy="12" r="3.4" fill="#ff3a2e" stroke="#7a4a00" stroke-width="1"/>';
+    /* paski stopni (I = 1, II = 2, III = 3) */
+    for (k = 0; k < d; k++) {
+      y = 94 + k * 15;
+      o += '<path d="M35 ' + y + 'L80 ' + (y + 26) + 'L125 ' + y + 'L125 ' + (y + 9) + 'L80 ' + (y + 35) + 'L35 ' + (y + 9) + 'Z" fill="' + F + '" ' + S + '/><path d="M35 ' + y + 'L80 ' + (y + 26) + 'L125 ' + y + '" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linejoin="round"/>';
+    }
+    return '<svg class="rkb rt' + i + '" viewBox="0 0 160 180" aria-hidden="true" focusable="false">' + o + '</svg>';
+  }
+
+  /* kafelek (pasek 9 rang) */
+  function rkTile(i, attr, on) {
+    var r = RKT[i];
+    return '<button type="button" class="rkl-i' + (on ? ' on' : '') + '" ' + attr + '="' + i + '" style="--tc:' + r.c[1] + '"><span class="rkl-b">' + rkBadge(i, 3) + '</span><b>' + L(r.n) + '</b>' +
+      '<small>' + (i < 8 ? 'I · II · III' : t('rkl_max')) + '</small><em>' + rkRange(i) + '</em></button>';
+  }
+  /* sekcja na stronie glownej: wybrana ranga i jej trzy stopnie */
+  function rkHome() {
+    var el = $('#rkHome'); if (!el) return;
+    var i = rkSel, r = RKT[i], set = '', d;
+    if (i < 8) {
+      for (d = 1; d <= 3; d++) set += '<div class="rkd"><span class="rkd-b">' + rkBadge(i, d) + '</span><b>' + r.n[0] + ' ' + ROM[d] + '</b><em>' + (i * 300 + (d - 1) * 100).toLocaleString(LANG) + ' – ' + (i * 300 + d * 100 - 1).toLocaleString(LANG) + ' ELO</em></div>';
+    } else set = '<div class="rkd one"><span class="rkd-b">' + rkBadge(8) + '</span><b>' + r.n[0] + '</b><em>' + rkRange(8) + '</em></div>';
+    el.innerHTML = '<div class="rkh-stage" style="--tc:' + r.c[1] + '"><div class="rkh-info"><span class="rkh-no">' + pad2(i + 1) + ' / 09</span><h3>' + L(r.n) + '</h3><p>' + t(i < 8 ? 'rkh_each' : 'rkh_legend') + '</p></div>' +
+      '<div class="rkh-set' + (i < 8 ? '' : ' one') + '">' + set + '</div></div>' +
+      '<div class="rkl-track">' + RKT.map(function (x, k) { return rkTile(k, 'data-rksel', rkSel === k); }).join('') + '</div>';
+  }
+  RKT[1].c = ['#ffd5aa', '#ea8230', '#7d3409']; RKT[7].c = ['#ffd8f7', '#cf4dff', '#6b1498']; RKT[5].c = ['#d6e7ff', '#3a8aff', '#0f309e'];
+  rkSel = 5;
 
 
   /* ================= START APLIKACJI ================= */
