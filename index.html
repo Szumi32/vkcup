@@ -2187,7 +2187,7 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
 
 /* ===== v23: rangi i odznaki ===== */
 .rkb { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .55)); }
-.rkb.t8 { filter: drop-shadow(0 0 10px rgba(255, 40, 40, .75)) drop-shadow(0 5px 8px rgba(0, 0, 0, .55)); }
+.rkb.rt8 { filter: drop-shadow(0 0 10px rgba(255, 40, 40, .75)) drop-shadow(0 5px 8px rgba(0, 0, 0, .55)); }
 .rkl { position: relative; margin-top: clamp(26px, 4vw, 44px); padding: clamp(20px, 3vw, 34px) clamp(12px, 2.2vw, 28px) 20px; border: 1px solid var(--line); border-radius: 16px; background: #0a1119; overflow: hidden; }
 .rkl::before { content: ""; position: absolute; left: 0; top: 0; width: 38%; height: 2px; background: linear-gradient(90deg, var(--ice1), transparent); }
 .rkl-head { display: grid; gap: 10px; margin: 0 clamp(4px, 1vw, 12px) clamp(20px, 3vw, 34px); }
@@ -2215,8 +2215,8 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
 .rk-sort .l { text-align: left; }
 .rk-row { min-height: 70px; }
 .rk-row::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tc); box-shadow: 0 0 14px var(--tc); }
-.rk-row.t8 { border-color: rgba(255, 60, 60, .38); background: linear-gradient(90deg, rgba(255, 43, 43, .14), rgba(8, 16, 28, .66) 55%); }
-.rk-row.t8 .rk-pos { color: #ff6a5e; }
+.rk-row.rt8 { border-color: rgba(255, 60, 60, .38); background: linear-gradient(90deg, rgba(255, 43, 43, .14), rgba(8, 16, 28, .66) 55%); }
+.rk-row.rt8 .rk-pos { color: #ff6a5e; }
 .rk-rank { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .rk-rank .rkb-w { flex: none; width: 44px; }
 .rk-rt { display: grid; gap: 5px; min-width: 0; }
@@ -2235,6 +2235,44 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
   .rk-sort, .rk-row { grid-template-columns: 34px minmax(0, 1fr) 48px 48px; }
   .rk-rt { display: none; }
   .rk-rank .rkb-w { width: 40px; }
+}
+
+/* ===== v24: nowy wyglad rang, stopnie, sekcja na stronie glownej ===== */
+.rkl-track { gap: 10px; }
+.rkl-track::before { display: none; }
+.rkl-i { padding: 16px 4px 14px; gap: 8px; border: 1px solid var(--line); border-radius: 14px; background: radial-gradient(90% 56% at 50% 24%, color-mix(in srgb, var(--tc) 22%, transparent), transparent 72%), #080d14; }
+.rkl-i:hover { border-color: color-mix(in srgb, var(--tc) 65%, transparent); box-shadow: 0 26px 40px -28px var(--tc); }
+.rkl-i.on { border-color: var(--tc); box-shadow: inset 0 0 0 1px var(--tc), 0 26px 40px -28px var(--tc); background: radial-gradient(90% 60% at 50% 24%, color-mix(in srgb, var(--tc) 32%, transparent), transparent 74%), #080d14; }
+.rkl-i b { margin-top: 4px; }
+.pips { display: inline-flex; gap: 4px; }
+.pips i { width: 14px; height: 5px; border-radius: 2px; background: rgba(255, 255, 255, .15); transform: skewX(-24deg); }
+.pips i.on { background: var(--tc); box-shadow: 0 0 8px var(--tc); }
+.pip-max { display: inline-block; padding: .4em .8em; border-radius: 4px; background: var(--tc); box-shadow: 0 0 16px var(--tc); font: 900 .6rem/1 var(--sans); letter-spacing: .2em; color: #fff; }
+.rk-rt b { display: flex; align-items: center; gap: 8px; }
+.rk-rt .pips i { width: 9px; height: 4px; }
+
+.rkh { display: grid; gap: 14px; }
+.rkh-stage { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border: 1px solid var(--line); border-radius: 16px; background: #0a1119; overflow: hidden; }
+.rkh-stage::before { content: ""; position: absolute; left: 0; top: 0; z-index: 2; width: 38%; height: 2px; background: linear-gradient(90deg, var(--tc), transparent); }
+.rkh-art { position: relative; display: grid; place-items: center; min-height: 360px; border-right: 1px solid var(--line); background: radial-gradient(50% 50% at 50% 54%, color-mix(in srgb, var(--tc) 34%, transparent), transparent 74%), repeating-linear-gradient(115deg, rgba(125, 211, 255, .05) 0 1px, transparent 1px 30px), #070d15; }
+.rkh-big { display: block; width: clamp(190px, 22vw, 290px); animation: crFloat 6.5s ease-in-out infinite; }
+.rkh-big .rkb { filter: drop-shadow(0 26px 30px rgba(0, 0, 0, .6)) drop-shadow(0 0 26px color-mix(in srgb, var(--tc) 45%, transparent)); }
+.rkh-info { display: grid; gap: 16px; align-content: center; padding: clamp(22px, 3vw, 44px); }
+.rkh-no { font: 700 .72rem/1 var(--sans); letter-spacing: .22em; color: var(--fg-3); }
+.rkh-info h3 { font: 900 clamp(2.4rem, 5.4vw, 4.4rem)/.95 var(--sans); letter-spacing: -.02em; text-transform: uppercase; color: var(--tc); text-shadow: 0 0 44px color-mix(in srgb, var(--tc) 55%, transparent); }
+.rkh-info p { max-width: 46ch; color: var(--fg-2); line-height: 1.55; }
+.rkh-div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dv { display: grid; gap: 9px; justify-items: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #070d15; }
+.dv-t { font: 700 .58rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-3); }
+.dv-n { font: 900 1.9rem/1 var(--sans); color: #fff; }
+.dv em { font: 600 .72rem/1.2 var(--sans); font-style: normal; color: var(--fg-3); }
+.dv.max { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; align-items: center; gap: 14px; }
+.rkh-cta { margin-top: 22px; }
+@media (max-width: 860px) {
+  .rkh-stage { grid-template-columns: minmax(0, 1fr); }
+  .rkh-art { min-height: 270px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rkh-div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dv { padding: 12px; } .dv em { font-size: .62rem; }
 }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
@@ -2317,6 +2355,12 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
           <div><span class="n">02</span><h3 data-i18n="w2_h">System Wager</h3><p data-i18n="w2_p"></p></div>
           <div><span class="n">03</span><h3 data-i18n="w3_h">Mapy treningowe</h3><p data-i18n="w3_p"></p></div>
         </div>
+      </div>
+
+      <div class="s6" id="rangi">
+        <div class="s6-head"><span class="label" data-i18n="rkh_label">Rangi</span><h2 class="h2" data-i18n="rkh_h">Każda ranga ma trzy stopnie.</h2><p class="lead" data-i18n="rkh_lead"></p></div>
+        <div class="rkh" id="rkHome"></div>
+        <div class="rkh-cta"><a class="btn btn-or" href="#ranking" data-view-link="ranking"><span data-i18n="rkh_go">Zobacz ranking</span></a></div>
       </div>
 
       <div class="s6">
@@ -4520,7 +4564,7 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
         '<circle cx="60" cy="60" r="31" fill="' + g + '"/><circle cx="60" cy="60" r="23" fill="' + D + '" opacity=".6"/><circle cx="60" cy="60" r="20" fill="' + r + '"/><circle cx="60" cy="60" r="13" fill="' + D + '"/>';
     }
     o += '<rect x="50" y="56.5" width="20" height="7" rx="3.5" fill="' + D + '" stroke="' + c[0] + '" stroke-opacity=".8" stroke-width="1.2"/>';
-    return '<svg class="rkb t' + i + '" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + o + '</svg>';
+    return '<svg class="rkb rt' + i + '" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + o + '</svg>';
   }
   function rkInfo(elo) {
     var i = Math.min(8, Math.floor(elo / 300));
@@ -4536,10 +4580,7 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
     all.sort(function (a, b) { return b.elo - a.elo; });
     all.forEach(function (p, ix) { p.pos = ix + 1; });
 
-    $('#rkLadder').innerHTML = RKT.map(function (r, i) {
-      return '<button type="button" class="rkl-i' + (rkTier === i ? ' on' : '') + '" data-rktier="' + i + '" style="--tc:' + r.c[1] + '"><span class="rkl-b">' + rkBadge(i) + '</span><b>' + L(r.n) + '</b>' +
-        '<small>' + (i < 8 ? 'I · II · III' : t('rkl_max')) + '</small><em>' + (i * 300).toLocaleString(LANG) + (i < 8 ? ' – ' + (i * 300 + 299).toLocaleString(LANG) : '+') + ' ELO</em></button>';
-    }).join('');
+    rkLadder(); rkHome();
 
     var top = all.slice(0, 3), pcol = ['244,198,78', '200,215,230', '207,141,90'];
     $('#podium').innerHTML = [1, 0, 2].map(function (ix) {
@@ -4555,9 +4596,9 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
     rows.sort(function (a, b) { return rkSort === 'name' ? a.name.localeCompare(b.name) : (b[rkSort] - a[rkSort]) || (b.elo - a.elo); });
     var shown = rows.slice(0, rkMore);
     $('#rkList').innerHTML = shown.map(function (p) {
-      return '<div class="rk-row t' + p.rk.i + (p.pos <= 3 ? ' top' : '') + '" style="--tc:' + p.rk.c + '"><span class="rk-pos">' + pad2(p.pos) + '</span>' +
+      return '<div class="rk-row rt' + p.rk.i + (p.pos <= 3 ? ' top' : '') + '" style="--tc:' + p.rk.c + '"><span class="rk-pos">' + pad2(p.pos) + '</span>' +
         '<span class="rk-pl"><span class="rk-av" style="--h:' + avHue(p.name) + '">' + p.name.slice(0, 2).toUpperCase() + '</span><span class="rk-nm"><b>' + p.name + '</b></span></span>' +
-        '<span class="rk-rank"><span class="rkb-w">' + rkBadge(p.rk.i) + '</span><span class="rk-rt"><b>' + L(p.rk.t.n) + '</b><small>' + rkSub(p) + '</small></span></span>' +
+        '<span class="rk-rank"><span class="rkb-w">' + rkBadge(p.rk.i) + '</span><span class="rk-rt"><b>' + L(p.rk.t.n) + (p.rk.div ? rkPips(p.rk.div) : '') + '</b><small>' + rkSub(p) + '</small></span></span>' +
         '<span class="rk-n k">' + p.kd.toFixed(2) + '</span><span class="rk-n">' + p.kills + '</span><span class="rk-n w">' + p.wins + '</span><span class="rk-n w">' + p.wr.toFixed(1) + '%</span><span class="rk-n h">' + p.hours.toLocaleString(LANG) + ' h</span></div>';
     }).join('') || '<p class="fine" style="padding:30px 0">' + t('pf_none') + '</p>';
     $('#rkMore').hidden = rows.length <= rkMore;
@@ -4570,6 +4611,45 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-rktier]'); if (!b) return;
     var i = +b.getAttribute('data-rktier'); rkTier = rkTier === i ? -1 : i; rkMore = 12; renderRank();
+  });
+
+
+  /* ===== v24: angielskie nazwy rang, stopnie I-III, sekcja na stronie glownej ===== */
+  Object.assign(T, {
+    rkl_h: ['Od Iron do Legend.', 'From Iron to Legend.', 'Von Iron bis Legend.'],
+    rkl_p: ['Zdobywaj ELO w meczach. Każda ranga poza Legend ma trzy stopnie: I, II i III. Po stopniu III awansujesz do następnej rangi. Najwyższe rangi są na samej górze rankingu.', 'Earn ELO in matches. Every rank except Legend has three tiers: I, II and III. After tier III you move up to the next rank. The highest ranks sit at the very top of the ranking.', 'Sammle ELO in Matches. Jeder Rang außer Legend hat drei Stufen: I, II und III. Nach Stufe III steigst du in den nächsten Rang auf. Die höchsten Ränge stehen ganz oben in der Rangliste.'],
+    rkh_label: ['Rangi', 'Ranks', 'Ränge'],
+    rkh_h: ['Każda ranga ma trzy stopnie.', 'Every rank has three tiers.', 'Jeder Rang hat drei Stufen.'],
+    rkh_lead: ['Zaczynasz w Iron I i wspinasz się przez stopnie I, II i III. Co 100 ELO awansujesz o stopień, a po III trafiasz do kolejnej rangi. Legend to szczyt drabinki bez stopni.', 'You start in Iron I and climb through tiers I, II and III. Every 100 ELO moves you up a tier, and after III you enter the next rank. Legend is the top of the ladder with no tiers.', 'Du startest in Iron I und kletterst durch die Stufen I, II und III. Alle 100 ELO steigst du eine Stufe auf, nach III kommst du in den nächsten Rang. Legend ist die Spitze der Leiter ohne Stufen.'],
+    rkh_each: ['Stopnie I, II i III. Awans co 100 ELO, po III wskakujesz do następnej rangi.', 'Tiers I, II and III. You move up every 100 ELO, and after III you jump to the next rank.', 'Stufen I, II und III. Aufstieg alle 100 ELO, nach III springst du in den nächsten Rang.'],
+    rkh_legend: ['Szczyt drabinki. Bez stopni, liczy się samo ELO. Tu są najlepsi gracze serwera.', 'The top of the ladder. No tiers, only your ELO counts. This is where the server\'s best players are.', 'Die Spitze der Leiter. Keine Stufen, nur dein ELO zählt. Hier stehen die besten Spieler des Servers.'],
+    rkh_go: ['Zobacz ranking', 'See the ranking', 'Zur Rangliste'],
+    rkh_tier: ['Stopień', 'Tier', 'Stufe']
+  });
+  RKT.forEach(function (r) { r.n = [r.n[1], r.n[1], r.n[1]]; });
+  RKT[3].n = ['Gold', 'Gold', 'Gold']; RKT[8].n = ['Legend', 'Legend', 'Legend'];
+
+  var rkSel = 5;
+  function rkPips(n) { return '<span class="pips">' + [1, 2, 3].map(function (k) { return '<i' + (k <= n ? ' class="on"' : '') + '></i>'; }).join('') + '</span>'; }
+  function rkRange(i) { var a = (i * 300).toLocaleString(LANG); return i < 8 ? a + ' – ' + (i * 300 + 299).toLocaleString(LANG) + ' ELO' : a + '+ ELO'; }
+  function rkTile(i, attr, on) {
+    var r = RKT[i];
+    return '<button type="button" class="rkl-i' + (on ? ' on' : '') + '" ' + attr + '="' + i + '" style="--tc:' + r.c[1] + '"><span class="rkl-b">' + rkBadge(i) + '</span><b>' + L(r.n) + '</b>' +
+      (i < 8 ? rkPips(3) + '<small>I · II · III</small>' : '<span class="pip-max">MAX</span><small>' + t('rkl_max') + '</small>') + '<em>' + rkRange(i) + '</em></button>';
+  }
+  function rkLadder() { var el = $('#rkLadder'); if (el) el.innerHTML = RKT.map(function (r, i) { return rkTile(i, 'data-rktier', rkTier === i); }).join(''); }
+  function rkHome() {
+    var el = $('#rkHome'); if (!el) return;
+    var i = rkSel, r = RKT[i], dv = '';
+    if (i < 8) { for (var d = 1; d <= 3; d++) dv += '<div class="dv"><span class="dv-t">' + t('rkh_tier') + '</span><span class="dv-n">' + ROM[d] + '</span>' + rkPips(d) + '<em>' + (i * 300 + (d - 1) * 100).toLocaleString(LANG) + ' – ' + (i * 300 + d * 100 - 1).toLocaleString(LANG) + ' ELO</em></div>'; }
+    else dv = '<div class="dv max"><span class="pip-max">MAX</span><em>' + rkRange(8) + '</em></div>';
+    el.innerHTML = '<div class="rkh-stage" style="--tc:' + r.c[1] + '"><div class="rkh-art"><span class="rkh-big">' + rkBadge(i) + '</span></div>' +
+      '<div class="rkh-info"><span class="rkh-no">' + pad2(i + 1) + ' / 09</span><h3>' + L(r.n) + '</h3><p>' + t(i < 8 ? 'rkh_each' : 'rkh_legend') + '</p><div class="rkh-div">' + dv + '</div></div></div>' +
+      '<div class="rkl-track">' + RKT.map(function (x, k) { return rkTile(k, 'data-rksel', rkSel === k); }).join('') + '</div>';
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-rksel]'); if (!b) return;
+    rkSel = +b.getAttribute('data-rksel'); rkHome();
   });
 
 
