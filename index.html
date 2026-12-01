@@ -2297,6 +2297,49 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
   .rkd b { font-size: .72rem; }
   .rkd em { font-size: .6rem; }
 }
+
+/* ===== v26: odznaki 3D ===== */
+.rkb { width: 100%; height: auto; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .45)); }
+.rkb.rt8 { filter: drop-shadow(0 0 16px rgba(255, 50, 40, .5)) drop-shadow(0 10px 14px rgba(0, 0, 0, .45)); }
+.rkl-b { width: clamp(64px, 7.4vw, 112px); }
+.rkd-b { width: min(100%, 250px); }
+.rkd.one .rkd-b { width: min(100%, 340px); }
+.rk-rank .rkb-w { width: 78px; }
+.pod-rk .rkb-w { width: 64px; }
+.rk-rank { gap: 8px; }
+@media (max-width: 860px) { .rkd-b { width: min(112%, 250px); margin: 0 -6%; } }
+@media (max-width: 520px) { .rk-rank .rkb-w { width: 54px; } }
+
+/* v26b: stage w jednej kolumnie, duze odznaki */
+.rkh-stage { grid-template-columns: minmax(0, 1fr) !important; }
+.rkh-info { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(20px, 4vw, 56px); align-items: end; padding-bottom: 0; }
+.rkh-info .rkh-no { grid-column: 1 / -1; }
+.rkh-info h3 { margin: 0; }
+.rkh-info p { margin: 0; padding-bottom: .5em; }
+.rkh-set { padding: clamp(6px, 2vw, 20px) clamp(14px, 3vw, 40px) clamp(20px, 3vw, 36px); }
+.rkd-b { width: min(108%, 340px); margin: 0 -4% -9%; }
+.rkd.one .rkd-b { width: min(100%, 440px); margin: 0; }
+@media (max-width: 700px) { .rkh-info { grid-template-columns: minmax(0, 1fr); row-gap: 10px; } }
+
+/* ===== v27: zakladki rankingu ===== */
+.rk-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: clamp(26px, 4vw, 40px); border-bottom: 1px solid var(--line); }
+.rk-tabs button { position: relative; padding: 16px clamp(16px, 2.6vw, 30px); border: 0; background: none; font: 800 .8rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--fg-3); transition: color .2s; }
+.rk-tabs button::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -1px; height: 2px; border-radius: 2px; background: var(--ice1); box-shadow: 0 0 14px var(--ice1); transform: scaleX(0); transition: transform .3s var(--ease); }
+.rk-tabs button:hover { color: var(--fg); }
+.rk-tabs button.on { color: #fff; }
+.rk-tabs button.on::after { transform: scaleX(1); }
+.rk-pane[hidden] { display: none; }
+.rk-sort button.on { color: var(--ice2); }
+.rk-av.tag { font-size: .66rem; letter-spacing: .02em; }
+.rk-sub { display: block; font: 700 .62rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fg-3); }
+.pod-mono { position: relative; display: grid; place-items: center; width: min(70%, 220px); aspect-ratio: 5 / 6; margin-bottom: 4px; }
+.pod-mono span { font: 900 clamp(2.6rem, 5.6vw, 4.2rem)/1 var(--sans); letter-spacing: -.04em; background: linear-gradient(180deg, #fff, rgb(var(--pc))); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .5)); }
+.pod-mono.star::before { content: ""; position: absolute; inset: 4% -6% 8%; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: linear-gradient(180deg, #fff, rgb(var(--pc)) 55%, color-mix(in srgb, rgb(var(--pc)) 55%, #000)); filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .5)); }
+.pod-mono.star b { position: relative; margin-top: 8%; font: 900 clamp(2rem, 4vw, 3rem)/1 var(--sans); letter-spacing: -.04em; color: #1a1203; }
+.pod-mono.star small { position: relative; margin-top: -4%; font: 900 .62rem/1 var(--sans); letter-spacing: .22em; color: #1a1203; }
+.rk-n.mvp { display: inline-flex; align-items: center; justify-content: flex-end; gap: 7px; font-weight: 900; font-size: 1.05rem; color: #ffd24a; }
+.rk-n.mvp i { width: 14px; height: 14px; background: #ffd24a; clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+@media (max-width: 520px) { .rk-tabs button { padding: 14px 12px; font-size: .68rem; letter-spacing: .1em; } }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
 <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
@@ -2524,6 +2567,12 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
           <div class="stat"><b id="rkW">0</b><span class="label" data-i18n="rk_wins">Wygranych campów</span></div>
         </dl>
       </div>
+      <div class="rk-tabs" id="rkTabs" role="tablist">
+        <button type="button" role="tab" data-rktab="players" data-i18n="rkt_players">Najlepsi gracze</button>
+        <button type="button" role="tab" data-rktab="teams" data-i18n="rkt_teams">Drużyny</button>
+        <button type="button" role="tab" data-rktab="mvp" data-i18n="rkt_mvp">MVP</button>
+      </div>
+      <div class="rk-pane" id="rkpane-players">
       <div class="rk-tools">
         <div class="rk-modes" id="rkModes" role="tablist"></div>
         <label class="rk-search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="rkQ" type="search" autocomplete="off" data-i18n-attr="placeholder:rk_search,aria-label:rk_search" placeholder="Szukaj gracza"></label>
@@ -2535,7 +2584,24 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
       </div>
       <div class="rk-list" id="rkList"></div>
       <div class="rk-more"><button class="btn btn-line" type="button" id="rkMore"><span data-i18n="rk_more">Pokaż więcej</span></button></div>
-      <p class="fine" style="margin-top:22px" data-i18n="rk_note"></p>
+      </div>
+      <div class="rk-pane" id="rkpane-teams" hidden>
+        <div class="rk-tools">
+          <span></span>
+          <label class="rk-search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input id="rtQ" type="search" autocomplete="off" data-i18n-attr="placeholder:rk_search_team,aria-label:rk_search_team" placeholder="Szukaj drużyny"></label>
+        </div>
+        <div class="podium" id="tmPodium"></div>
+        <div class="rk-sort" id="tmSort"></div>
+        <div class="rk-list" id="tmList"></div>
+        <div class="rk-more"><button class="btn btn-line" type="button" id="tmMore"><span data-i18n="rk_more">Pokaż więcej</span></button></div>
+      </div>
+      <div class="rk-pane" id="rkpane-mvp" hidden>
+        <div class="podium" id="mvPodium" style="margin-top:clamp(26px,4vw,40px)"></div>
+        <div class="rk-sort" id="mvSort"></div>
+        <div class="rk-list" id="mvList"></div>
+        <div class="rk-more"><button class="btn btn-line" type="button" id="mvMore"><span data-i18n="rk_more">Pokaż więcej</span></button></div>
+      </div>
+      <p class="fine" id="rkNote" style="margin-top:22px"></p>
     </div>
   </section>
 
@@ -4778,6 +4844,115 @@ dialog.qv[open] { animation: qvIn .45s var(--ease); }
   }
   RKT[1].c = ['#ffd5aa', '#ea8230', '#7d3409']; RKT[7].c = ['#ffd8f7', '#cf4dff', '#6b1498']; RKT[5].c = ['#d6e7ff', '#3a8aff', '#0f309e'];
   rkSel = 5;
+
+
+  /* ===== v26: odznaki jako grafiki 3D (assets/ranks) ===== */
+  var RKK = ['iron', 'bronze', 'silver', 'gold', 'platinum', 'diamond', 'emerald', 'master', 'legend'];
+  function rkBadge(i, d) {
+    d = i === 8 ? 0 : (d || 3);
+    return '<img class="rkb rt' + i + '" src="assets/ranks/' + RKK[i] + '_' + d + '.webp" alt="" width="440" height="354" loading="lazy" decoding="async">';
+  }
+
+  /* ===== v27: ranking z zakladkami: Najlepsi gracze / Druzyny / MVP ===== */
+  Object.assign(T, {
+    rkt_players: ['Najlepsi gracze', 'Top players', 'Beste Spieler'], rkt_teams: ['Drużyny', 'Teams', 'Teams'], rkt_mvp: ['MVP', 'MVP', 'MVP'],
+    th_team: ['Drużyna', 'Team', 'Team'], th_place: ['Śr. miejsce', 'Avg. place', 'Ø Platz'], th_camps: ['Campy', 'Camps', 'Camps'], th_rating: ['Rating', 'Rating', 'Rating'], th_mvp: ['MVP', 'MVP', 'MVP'],
+    rk_search_team: ['Szukaj drużyny', 'Search team', 'Team suchen'],
+    rk_note_players: ['Ranking graczy sortowany po ELO, więc najwyższe rangi są na górze. Dane przykładowe, prawdziwy ranking pojawi się po podpięciu bazy serwera.', 'The player ranking is sorted by ELO, so the highest ranks sit on top. Sample data, the real ranking appears once the server database is connected.', 'Die Spielerrangliste ist nach ELO sortiert, die höchsten Ränge stehen oben. Beispieldaten, die echte Rangliste erscheint nach Anbindung der Server-Datenbank.'],
+    rk_note_teams: ['Drużyny dostają ELO za wyniki w campach: wygrane, zabójstwa i średnie miejsce. Dane przykładowe.', 'Teams earn ELO from camp results: wins, kills and average placement. Sample data.', 'Teams erhalten ELO für Camp-Ergebnisse: Siege, Kills und durchschnittliche Platzierung. Beispieldaten.'],
+    rk_note_mvp: ['MVP dostaje po każdym campie najlepszy gracz lobby. Liczy się liczba tytułów, a przy remisie rating. Dane przykładowe.', 'The best player of the lobby gets MVP after every camp. Titles count first, rating breaks ties. Sample data.', 'Nach jedem Camp erhält der beste Spieler der Lobby den MVP. Titel zählen zuerst, bei Gleichstand das Rating. Beispieldaten.']
+  });
+  var rkTab = 'players', rtSort = 'elo', mvSort = 'mvp', rtQ = '', rtMore = 12, mvMore = 12;
+  var TEAMS = [['VK Prime', 'VKP'], ['Frostbite', 'FRB'], ['Wilcze Serca', 'WLK'], ['Kobry', 'KBR'], ['Cień', 'CIE'], ['Nocna Zmiana', 'NOC'], ['Szturm', 'SZT'], ['Biały Kruk', 'BKR'], ['Echo', 'ECH'], ['Lawina', 'LAW'], ['Zero Respawn', 'ZRO'], ['Dym', 'DYM']];
+
+  function rkAssign(arr, score) {
+    var n = arr.length;
+    arr.sort(function (a, b) { return score(b) - score(a); });
+    arr.forEach(function (p, ix) { p.elo = Math.round(2950 * Math.pow(1 - ix / (n + 3), 1.35)); p.rk = rkInfo(p.elo); });
+    arr.forEach(function (p, ix) { p.pos = ix + 1; });
+    return arr;
+  }
+  function rkSorted(rows, key, asc) {
+    return rows.sort(function (a, b) { return key === 'name' ? a.name.localeCompare(b.name) : ((asc.indexOf(key) > -1 ? a[key] - b[key] : b[key] - a[key]) || (b.elo - a.elo)); });
+  }
+  function rkRankCell(p) { return '<span class="rk-rank"><span class="rkb-w">' + rkBadge(p.rk.i, p.rk.div) + '</span><span class="rk-rt"><b>' + L(p.rk.t.n) + '</b><small>' + rkSub(p) + '</small></span></span>'; }
+  function rkPodChip(p) { return '<div class="pod-rk"><span class="rkb-w">' + rkBadge(p.rk.i, p.rk.div) + '</span><span><b>' + L(p.rk.t.n) + '</b><small>' + rkSub(p) + '</small></span></div>'; }
+  function rkSortHead(attr, cols, cur) {
+    return cols.map(function (c) { var cl = ((c[2] || '') + (cur === c[0] && c[1] !== '#' ? ' on' : '')).trim(); return '<button type="button"' + (cl ? ' class="' + cl + '"' : '') + ' ' + attr + '="' + c[0] + '">' + c[1] + '</button>'; }).join('');
+  }
+  var POD_COL = ['244,198,78', '200,215,230', '207,141,90'];
+
+  /* ---- druzyny ---- */
+  function rtRows() {
+    var rows = TEAMS.map(function (tm) {
+      var r = rng('team' + tm[0]), camps = 22 + Math.round(r() * 16), w = Math.max(1, Math.round(camps * (.06 + r() * .42))), k = Math.round(camps * (12 + r() * 9));
+      return { name: tm[0], tag: tm[1], camps: camps, wins: w, kills: k, wr: w / camps * 100, place: 2 + r() * 7, size: 4 + Math.floor(r() * 2) };
+    });
+    return rkAssign(rows, function (p) { return p.wins * 12 + p.kills / 4 - p.place * 4; });
+  }
+  function rtRender() {
+    var all = rtRows(), top = all.slice(0, 3);
+    $('#tmPodium').innerHTML = [1, 0, 2].map(function (ix) {
+      var p = top[ix], k = ix + 1;
+      return '<article class="pod p' + k + '" style="--pc:' + POD_COL[ix] + ';--tc:' + p.rk.c + '"><span class="no">' + k + '</span><div class="pod-mono"><span>' + p.tag + '</span></div><h3>' + p.name + '</h3>' + rkPodChip(p) +
+        '<div class="pst"><span><b>' + p.wins + '</b>' + t('pf_wins') + '</span><span><b>' + p.wr.toFixed(0) + '%</b>WR</span><span><b>' + p.kills + '</b>' + t('th_kills') + '</span></div></article>';
+    }).join('');
+    $('#tmSort').innerHTML = rkSortHead('data-rtsort', [['elo', '#'], ['name', t('th_team'), 'l'], ['elo', t('th_rank'), 'l'], ['place', t('th_place'), 'k'], ['kills', t('th_kills')], ['wins', t('pf_wins'), 'w'], ['wr', 'WR', 'w'], ['camps', t('th_camps'), 'h']], rtSort);
+    var rows = all.slice(), q = rtQ.toLowerCase();
+    if (q) rows = rows.filter(function (p) { return p.name.toLowerCase().indexOf(q) > -1 || p.tag.toLowerCase().indexOf(q) > -1; });
+    rkSorted(rows, rtSort, ['place']);
+    $('#tmList').innerHTML = rows.slice(0, rtMore).map(function (p) {
+      return '<div class="rk-row rt' + p.rk.i + (p.pos <= 3 ? ' top' : '') + '" style="--tc:' + p.rk.c + '"><span class="rk-pos">' + pad2(p.pos) + '</span>' +
+        '<span class="rk-pl"><span class="rk-av tag" style="--h:' + avHue(p.name) + '">' + p.tag + '</span><span class="rk-nm"><b>' + p.name + '</b><small class="rk-sub">' + p.size + ' ' + (LANG === 'pl' ? 'graczy' : LANG === 'de' ? 'Spieler' : 'players') + '</small></span></span>' + rkRankCell(p) +
+        '<span class="rk-n k">' + p.place.toFixed(1) + '</span><span class="rk-n">' + p.kills + '</span><span class="rk-n w">' + p.wins + '</span><span class="rk-n w">' + p.wr.toFixed(1) + '%</span><span class="rk-n h">' + p.camps + '</span></div>';
+    }).join('') || '<p class="fine" style="padding:30px 0">' + t('pf_none') + '</p>';
+    $('#tmMore').hidden = rows.length <= rtMore;
+  }
+
+  /* ---- MVP ---- */
+  function mvRows() {
+    var save = RKM; RKM = 'br'; var base = rkRows(); RKM = save;
+    var rows = base.map(function (p) {
+      var r = rng('mvp' + p.name);
+      return { name: p.name, kills: p.kills, wins: p.wins, kd: p.kd, wr: p.wr, mvp: Math.max(1, Math.round(p.wins * .38 + p.kd * 1.6 + r() * 2.2)), rating: Math.min(9.9, 4.6 + p.kd * 1.05 + p.wr / 7 + r() * .4) };
+    });
+    return rkAssign(rows, function (p) { return p.mvp * 100 + p.rating; });
+  }
+  function mvRender() {
+    var all = mvRows(), top = all.slice().sort(function (a, b) { return (b.mvp - a.mvp) || (b.rating - a.rating); }).slice(0, 3);
+    $('#mvPodium').innerHTML = [1, 0, 2].map(function (ix) {
+      var p = top[ix], k = ix + 1;
+      return '<article class="pod p' + k + '" style="--pc:' + POD_COL[ix] + ';--tc:' + p.rk.c + '"><span class="no">' + k + '</span><div class="pod-mono star"><b>' + p.mvp + '</b><small>MVP</small></div><h3>' + p.name + '</h3>' + rkPodChip(p) +
+        '<div class="pst"><span><b>' + p.rating.toFixed(1) + '</b>Rating</span><span><b>' + p.kd.toFixed(2) + '</b>K/D</span><span><b>' + p.wins + '</b>' + t('pf_wins') + '</span></div></article>';
+    }).join('');
+    $('#mvSort').innerHTML = rkSortHead('data-mvsort', [['mvp', '#'], ['name', t('th_player'), 'l'], ['elo', t('th_rank'), 'l'], ['rating', t('th_rating'), 'k'], ['mvp', t('th_mvp')], ['kills', t('th_kills'), 'w'], ['kd', 'K/D', 'w'], ['wins', t('pf_wins'), 'h']], mvSort);
+    var rows = all.slice(); rkSorted(rows, mvSort, []);
+    if (mvSort === 'mvp') rows.sort(function (a, b) { return (b.mvp - a.mvp) || (b.rating - a.rating); });
+    rows.forEach(function (p, ix) { p.mpos = ix + 1; });
+    $('#mvList').innerHTML = rows.slice(0, mvMore).map(function (p) {
+      return '<div class="rk-row rt' + p.rk.i + (p.mpos <= 3 ? ' top' : '') + '" style="--tc:' + p.rk.c + '"><span class="rk-pos">' + pad2(p.mpos) + '</span>' +
+        '<span class="rk-pl"><span class="rk-av" style="--h:' + avHue(p.name) + '">' + p.name.slice(0, 2).toUpperCase() + '</span><span class="rk-nm"><b>' + p.name + '</b></span></span>' + rkRankCell(p) +
+        '<span class="rk-n k">' + p.rating.toFixed(1) + '</span><span class="rk-n mvp"><i></i>' + p.mvp + '</span><span class="rk-n w">' + p.kills + '</span><span class="rk-n w">' + p.kd.toFixed(2) + '</span><span class="rk-n h">' + p.wins + '</span></div>';
+    }).join('');
+    $('#mvMore').hidden = rows.length <= mvMore;
+  }
+
+  /* ---- zakladki ---- */
+  function rkPane() {
+    $$('[data-rktab]').forEach(function (b) { var on = b.getAttribute('data-rktab') === rkTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    ['players', 'teams', 'mvp'].forEach(function (k) { var el = document.getElementById('rkpane-' + k); if (el) el.hidden = k !== rkTab; });
+    var n = $('#rkNote'); if (n) n.textContent = t('rk_note_' + rkTab);
+  }
+  var _rkPlayers = renderRank;
+  renderRank = function () { _rkPlayers(); rtRender(); mvRender(); rkPane(); };
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-rktab]'); if (b) { rkTab = b.getAttribute('data-rktab'); rkPane(); return; }
+    var s = ev.target.closest('[data-rtsort]'); if (s) { rtSort = s.getAttribute('data-rtsort'); rtRender(); return; }
+    s = ev.target.closest('[data-mvsort]'); if (s) { mvSort = s.getAttribute('data-mvsort'); mvRender(); return; }
+    if (ev.target.closest('#tmMore')) { rtMore += 12; rtRender(); }
+    if (ev.target.closest('#mvMore')) { mvMore += 12; mvRender(); }
+  });
+  $('#rtQ').addEventListener('input', function () { rtQ = this.value.trim(); rtMore = 12; rtRender(); });
 
 
   /* ================= START APLIKACJI ================= */
