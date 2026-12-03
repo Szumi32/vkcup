@@ -5057,7 +5057,7 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
   var PACK3D = { k1: 'frost', p2: 'basic', p3: 'anime', p4: 'gp', p5: 'legend' };
   function mvHtml(id, cls) {
     var k = PACK3D[id], poster = 'assets/shop/pack_' + k + '.webp';
-    return '<model-viewer class="' + cls + '" data-pack="' + k + '" poster="' + poster + '" alt="' + L(prod(id).n) + '" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" interaction-prompt="none" disable-zoom disable-pan camera-orbit="-28deg 82deg 105%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 140deg auto" field-of-view="26deg" exposure="1" shadow-intensity="1" shadow-softness="1" environment-image="neutral" tone-mapping="aces">' +
+    return '<model-viewer class="' + cls + '" data-pack="' + k + '" poster="' + poster + '" alt="' + L(prod(id).n) + '" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="22deg" interaction-prompt="none" disable-zoom disable-pan camera-orbit="-28deg 82deg 105%" min-camera-orbit="auto 40deg auto" max-camera-orbit="auto 140deg auto" field-of-view="26deg" exposure="1.1" shadow-intensity="1" shadow-softness=".9" environment-image="assets/packs/studio.jpg" tone-mapping="neutral">' +
       '<img slot="poster" class="mv-poster" src="' + poster + '" alt=""></model-viewer>';
   }
   function crateHtml() {
