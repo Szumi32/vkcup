@@ -8,7 +8,7 @@
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
 /* Układ: czarne studio jak w Nocte (duże nagłówki, cienkie linie zamiast ramek, mono-etykiety, pigułki),
    struktura strony startowej jak w Goat (hero, statystyki, kroki, plany), sklep jako lookbook, w którym tło zmienia się z produktem. */
@@ -2374,8 +2374,117 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
 #view-start #skrzynka { content-visibility: visible; }
 .pod::before { animation: none !important; }
 #bgfx { image-rendering: auto; }
+/* ===== v30: granatowy styl PvP — menu z ikonami, hero z miastem, karty statystyk ===== */
+:root {
+  --bg: #040b15; --bg-2: #081220; --bg-pop: #0a1626; --theme: #040b15;
+  --line: rgba(120, 180, 255, .09); --line-2: rgba(120, 180, 255, .18);
+  --or: #0a84ec; --ac: #0a84ec; --or-rgb: 10, 132, 236; --on-or: #fff; --or-ink: #2f9dff;
+  --sans: 'Sora', 'Inter', 'Segoe UI', system-ui, sans-serif; --disp: var(--sans);
+}
+html, body { background: #040b15; }
+.btn-or { background: #0a84ec; color: #fff; box-shadow: 0 8px 26px rgba(10, 132, 236, .28); }
+.btn-or:hover { background: #2496fb; color: #fff; }
+
+.nav { background: rgba(5, 12, 23, .94); border-bottom: 1px solid var(--line); }
+.nav > .wrap { max-width: none; padding-inline: 16px; }
+.nav-in { min-height: 64px; gap: 24px; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand links end"; }
+.g-brand { grid-area: brand; display: flex; align-items: center; gap: 18px; }
+.brand { height: 64px; } .brand img { height: 46px; } .brand::after { display: none; }
+.g-live-nav { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid rgba(10, 132, 236, .4); border-radius: 8px; font-size: .8rem; color: var(--fg-2); }
+.g-live-nav[hidden] { display: none; }
+.g-live-nav i, .g-online i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+.g-live-nav b { color: #34d27b; }
+.links { gap: 0; align-self: stretch; justify-content: center; margin: 0; padding: 0; }
+.links a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 84px; padding: 8px 10px; border-radius: 0;
+  font: 700 .62rem/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; color: #d5e2f2; }
+.links a .ico { font-size: 1.15rem; }
+.links a::after { display: none; }
+.links a:hover { background: rgba(10, 132, 236, .08); color: #fff; }
+.links a[aria-current="page"] { background: rgba(10, 132, 236, .13); color: #2f9dff; box-shadow: none; }
+.nav-end .ctl { height: 40px; border-radius: 8px; }
+.nav-end .dc-btn { background: #0a84ec; border-color: #0a84ec; color: #fff; padding-inline: 20px; box-shadow: 0 6px 22px rgba(10, 132, 236, .3); }
+.nav-end .dc-btn:hover { background: #2496fb; border-color: #2496fb; }
+@media (max-width: 1240px) {
+  .nav-in { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand end" "links links"; gap: 0 12px; }
+  .links { justify-content: safe center; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
+  .links a { flex: 0 0 auto; min-height: 56px; }
+}
+@media (max-width: 700px) { .nav > .wrap { padding-inline: 12px; } .brand { height: 56px; } .brand img { height: 38px; } .nav-end .dc-btn { padding-inline: 12px; } .g-live-nav { display: none; } }
+
+.g-hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: max(620px, calc(100svh - 64px)); overflow: hidden; }
+.g-hero-bg { position: absolute; inset: 0; z-index: -1; background: url(assets/hero/lobby.webp) center bottom / cover no-repeat;
+  transform: translate3d(0, calc(var(--hp, 0) * 60px), 0) scale(1.04); }
+.g-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(180deg, rgba(4, 11, 21, .15) 0%, rgba(4, 11, 21, .2) 35%, rgba(4, 11, 21, .78) 68%, #040b15 100%),
+  radial-gradient(60% 40% at 50% 70%, rgba(4, 11, 21, .55), transparent 70%); }
+.g-hero-in { display: grid; justify-items: center; gap: 18px; text-align: center; padding-block: 120px 36px; }
+.g-badge { display: inline-flex; align-items: center; gap: 12px; padding: 9px 18px; border-radius: 999px; background: rgba(6, 17, 33, .82); border: 1px solid var(--line);
+  font: 700 .68rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #5cb2ff; }
+.g-badge b { color: #fff; } .g-badge i { width: 1px; height: 13px; background: var(--line-2); }
+.g-title { margin: 0; font: 800 clamp(2.5rem, 7vw, 6rem)/1 var(--sans); letter-spacing: -.045em; text-transform: uppercase; color: #fff; text-wrap: balance; text-shadow: 0 10px 40px rgba(0, 0, 0, .55); }
+.g-title em { font-style: normal; color: #0a84ec; }
+.g-sub { margin: 0; font: 700 clamp(.82rem, 1.3vw, 1.05rem)/1.4 var(--sans); text-transform: uppercase; color: #dbe7f6; }
+.g-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+.g-play, .g-second { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 34px; border-radius: 8px; font: 700 .95rem/1 var(--sans); text-transform: uppercase; text-decoration: none; }
+.g-play { background: #0a84ec; color: #fff; box-shadow: 0 10px 34px rgba(10, 132, 236, .42); }
+.g-play:hover { background: #2496fb; color: #fff; transform: translateY(-1px); }
+.g-play .ico { fill: currentColor; font-size: .85rem; }
+.g-second { color: #fff; border: 1px solid var(--line-2); background: rgba(8, 20, 38, .7); }
+.g-second:hover { color: #fff; border-color: rgba(10, 132, 236, .7); }
+.g-online { display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; padding: 9px 18px; border-radius: 999px; background: rgba(8, 20, 38, .75);
+  font: 600 .72rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+.g-how { font-size: .8rem; color: var(--fg-2); }
+.g-legal { max-width: 70ch; margin: 4px 0 0; font-size: .7rem; line-height: 1.6; color: var(--fg-3); }
+
+.g-about { display: grid; justify-items: center; gap: 22px; text-align: center; padding-block: clamp(72px, 10vw, 128px) 40px; }
+.g-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: #0a1829; font: 700 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: #5cb2ff; }
+.g-eyebrow::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #0a84ec; }
+.g-h2 { margin: 0; font: 800 clamp(2rem, 4.4vw, 3.2rem)/1.05 var(--sans); letter-spacing: -.035em; text-transform: uppercase; color: #fff; }
+.g-text { width: 100%; margin: 6px 0 0; padding: clamp(22px, 3vw, 34px) clamp(20px, 3.4vw, 40px); border: 1px solid var(--line); border-radius: 12px; background: #07121f; line-height: 1.7; color: #cdd9e8; }
+.g-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; width: 100%; margin: 10px 0 0; }
+.g-card { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 196px; padding: 22px 12px; border: 1px solid var(--line); border-radius: 12px; background: #07121f; transition: border-color .25s, transform .25s; }
+.g-card:hover { border-color: rgba(10, 132, 236, .55); transform: translateY(-3px); }
+.g-ico { display: inline-grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(10, 132, 236, .45); border-radius: 9px; background: rgba(10, 132, 236, .08); color: #2f9dff; font-size: 1.15rem; }
+.g-card dt { font: 800 clamp(1.35rem, 2.2vw, 1.9rem)/1 var(--sans); color: #0a84ec; white-space: nowrap; }
+.g-card dd { margin: 0; font: 600 .68rem/1.5 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); }
+.g-more { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 12px 24px; border: 1px solid var(--line-2); border-radius: 8px; background: #0b1523; font: 600 .85rem/1 var(--sans); color: #dbe7f6; text-decoration: none; }
+.g-more:hover { color: #fff; border-color: rgba(10, 132, 236, .7); }
+@media (max-width: 1000px) { .g-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 620px) { .g-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g-card:last-child { grid-column: 1 / -1; } .g-card { min-height: 160px; } .g-play, .g-second { width: 100%; } .g-acts { width: 100%; } }
+
+.g-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: none; align-items: center; gap: 14px; padding: 13px 20px 13px 13px;
+  border: 1px solid rgba(10, 132, 236, .38); border-radius: 12px; background: #081a30; text-decoration: none; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
+.g-float b { display: block; font: 700 .9rem/1.3 var(--sans); color: #fff; }
+.g-float small { display: block; font-size: .78rem; color: var(--fg-2); }
+.g-float:hover { border-color: #0a84ec; }
+body:has(#view-start:not([hidden])) .g-float { display: flex; }
+@media (max-width: 700px) { body:has(#view-start:not([hidden])) .g-float { display: none; } }
+@media (prefers-reduced-motion: reduce) { .g-hero-bg { transform: none; } .g-card, .g-play { transition: none; } }
+
+/* ===== v33: hero — grafika u góry, zwarty blok na dole, płynne przejście w tło ===== */
+.g-hero { align-items: flex-end; min-height: max(660px, calc(100svh - 64px)); }
+.g-hero-bg { background-size: auto 140%; background-position: center 129%; }
+.g-hero::after { background:
+  linear-gradient(180deg, rgba(4, 11, 21, 0) 28%, rgba(4, 11, 21, .6) 52%, rgba(4, 11, 21, .92) 70%, #040b15 84%),
+  linear-gradient(90deg, rgba(4, 11, 21, .85), rgba(4, 11, 21, 0) 26%, rgba(4, 11, 21, 0) 74%, rgba(4, 11, 21, .85)); }
+.g-hero-in { gap: 0; padding-block: 0 clamp(40px, 8vh, 84px); }
+.g-title { margin-top: 20px; font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1.05; }
+.g-sub { margin-top: 14px; }
+.g-acts { margin-top: 28px; }
+.g-play { min-width: 240px; }
+.g-online { margin-top: 22px; padding: 0; background: none; }
+.g-legal { max-width: 78ch; margin-top: 16px; font-size: .68rem; color: #71839c; }
+.g-title em { padding: .04em .07em .06em 0; margin-right: -.07em; background: linear-gradient(180deg, #f2fbff 12%, #8fd6ff 44%, #1d95f5 76%, #0a6fd0);
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 0 20px rgba(70, 180, 255, .55)); }
+.g-card { position: relative; cursor: pointer; }
+.g-go { position: absolute; inset: 0; border-radius: inherit; }
+.g-card:focus-within { border-color: #0a84ec; }
+.g-online { text-decoration: none; }
+.g-online:hover { color: #fff; }
+@media (min-aspect-ratio: 2/1) { .g-hero-bg { background-size: 100% auto; background-position: center 55%; } }
+@media (max-width: 620px) { .g-acts .g-play { width: 100%; } }
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/><g transform="rotate(60 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g><g transform="rotate(120 12 12)"><path d="M12 2v20"/><path d="m9.2 4.7 2.8 2.6 2.8-2.6"/><path d="m9.2 19.3 2.8-2.6 2.8 2.6"/></g></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5" /> <path d="M9 8V2" /> <path d="M15 8V2" /> <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z" /></symbol><symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /> <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" /> <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" /> <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3" /></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5" /> <line x1="13" x2="19" y1="19" y2="13" /> <line x1="16" x2="20" y1="16" y2="20" /> <line x1="19" x2="21" y1="21" y2="19" /> <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5" /> <line x1="5" x2="9" y1="14" y2="18" /> <line x1="7" x2="4" y1="17" y2="20" /> <line x1="3" x2="5" y1="19" y2="21" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6" /> <path d="M18.09 10.37A6 6 0 1 1 10.34 18" /> <path d="M7 6h1v4" /> <path d="m16.71 13.88.7.71-2.82 2.82" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /> <path d="M3 6h18" /> <path d="M16 10a4 4 0 0 1-8 0" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="b-discord" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol><symbol id="b-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol></g></svg>
 <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading">
   <div class="ld-a"></div><div class="ld-b"></div>
   <div class="ld-in">
@@ -2385,19 +2494,24 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
   </div>
 </div>
 
+
 <canvas id="snowfx" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#start" aria-label="VKCup"><img src="assets/ice-logo.webp" width="88" height="54" alt="VKCup"></a>
+    <div class="g-brand">
+      <a class="brand" href="#start" aria-label="VKCup"><img src="assets/ice-logo.webp" width="88" height="54" alt="VKCup"></a>
+      <span class="g-live-nav" id="navLive" hidden><i></i><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><b id="navLiveN">0</b></span>
+    </div>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#start" data-view-link="start" data-i18n="n_start">Start</a>
-      <a href="#sklep" data-view-link="sklep" data-i18n="n_shop">Sklep</a>
-      <a href="#ranking" data-view-link="ranking" data-i18n="n_ranking">Ranking</a>
-      <a href="#team" data-view-link="team" data-i18n="n_team">Team</a>
-      <a href="#regulamin" data-view-link="regulamin" data-i18n="n_rules">Regulamin</a>
-      <a href="#historia" data-view-link="historia" data-i18n="n_history">Historia</a>
-      <a href="#rekrutacja" data-view-link="rekrutacja" data-i18n="n_recruit">Rekrutacja</a>
+      <a href="#start" data-view-link="start"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="n_start">Start</span></a>
+      <a href="#sklep" data-view-link="sklep"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span data-i18n="n_shop">Sklep</span></a>
+      <a href="#ranking" data-view-link="ranking"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg><span data-i18n="n_ranking">Ranking</span></a>
+      <a href="#team" data-view-link="team"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="n_team">Team</span></a>
+      <a href="#regulamin" data-view-link="regulamin"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg><span data-i18n="n_rules">Regulamin</span></a>
+      <a href="#historia" data-view-link="historia"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg><span data-i18n="n_history">Historia</span></a>
+      <a href="#rekrutacja" data-view-link="rekrutacja"><svg class="ico" aria-hidden="true"><use href="#i-key-round"/></svg><span data-i18n="n_recruit">Rekrutacja</span></a>
+      <a href="#poradnik" data-view-link="poradnik"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="n_how">Jak grać</span></a>
     </nav>
     <div class="nav-end">
       <div class="menu-wrap">
@@ -2417,26 +2531,35 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
 <main>
   <!-- ============ START ============ -->
   <section class="view" id="view-start" data-view="start" aria-labelledby="stH">
-    <div class="hero6" id="hero">
-      <div class="wrap hero6-in">
-        <h1 class="h6" id="stH" data-i18n="h6_h">Największy serwer <span class="ice" data-t="Camp">Camp</span> w Polsce.</h1>
-        <p class="lead6" data-i18n="h6_lead"></p>
-        <div class="acts6">
-          <a class="btn btn-or btn-lg" href="#sklep"><span data-i18n="h6_buy">Kup wejściówkę</span></a>
-          <a class="btn btn-line btn-lg" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><span data-i18n="h6_dc">Dołącz na Discord</span></a>
+    <div class="g-hero" id="hero">
+      <div class="g-hero-bg" aria-hidden="true"></div>
+      <div class="wrap g-hero-in">
+        <span class="g-badge"><b>VKCUP</b><i></i><span data-i18n="g_badge">Graj o wygraną</span></span>
+        <h1 class="g-title" id="stH" data-i18n="g_title">Największy camp <em>w Polsce</em></h1>
+        <p class="g-sub" data-i18n="g_sub">Pula 10 000 zł · Edycja III · styczeń 2027</p>
+        <div class="g-acts">
+          <a class="g-play" id="playNow" href="#poradnik"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span data-i18n="g_play">Graj teraz</span></a>
         </div>
-      </div>
-      <div class="wrap">
-        <dl class="fact6">
-          <div><dt>10 000 zł</dt><dd data-i18n="pz_l">Pula nagród</dd></div>
-          <div><dt>128</dt><dd data-i18n="st_a">Slotów w campie</dd></div>
-          <div><dt>III</dt><dd data-i18n="st_b">Edycja VK Cup</dd></div>
-          <div><dt>24/7</dt><dd data-i18n="st_c">Trening i wagery</dd></div>
-        </dl>
+        <a class="g-online" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener"><i></i><span id="liveN" data-i18n="live_idle">Zapisy otwarte</span></a>
+        <p class="g-legal" data-i18n="g_legal">VKCup nie jest powiązany z Rockstar Games ani Take-Two Interactive i nie jest przez te firmy wspierany. Nazwy i znaki towarowe należą do ich właścicieli.</p>
       </div>
     </div>
 
-    <div class="mq" id="mq" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="g-about">
+        <span class="g-eyebrow" data-i18n="g_ab_eye">Nasz serwer</span>
+        <h2 class="g-h2" data-i18n="g_ab_h">Czym jest VKCup?</h2>
+        <p class="g-text" data-i18n="g_ab_p">VKCup to największy camp w Polsce, serwer FiveM zbudowany pod rywalizację: campy z pulą nagród, system Wager do pojedynków i mapy treningowe otwarte całą dobę. Składy trenują między turniejami, pną się po rangach i walczą o pierwsze miejsce.</p>
+        <dl class="g-stats">
+          <div class="g-card"><span class="g-ico"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span><dt>10 000 zł</dt><dd id="gc_pz_l" data-i18n="pz_l">Pula nagród</dd><a class="g-go" href="#sklep" aria-labelledby="gc_pz_l"></a></div>
+          <div class="g-card"><span class="g-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><dt>128</dt><dd id="gc_st_a" data-i18n="st_a">Slotów w campie</dd><a class="g-go" href="#sklep" aria-labelledby="gc_st_a"></a></div>
+          <div class="g-card"><span class="g-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendar-days"/></svg></span><dt>III</dt><dd id="gc_st_b" data-i18n="st_b">Edycja VK Cup</dd><a class="g-go" href="#historia" aria-labelledby="gc_st_b"></a></div>
+          <div class="g-card"><span class="g-ico"><svg class="ico" aria-hidden="true"><use href="#i-crosshair"/></svg></span><dt>24/7</dt><dd id="gc_st_c" data-i18n="st_c">Trening i wagery</dd><a class="g-go" href="#poradnik" aria-labelledby="gc_st_c"></a></div>
+          <div class="g-card"><span class="g-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield-check"/></svg></span><dt>9</dt><dd id="gc_g_ranks" data-i18n="g_ranks">Rang do zdobycia</dd><a class="g-go" href="#ranking" aria-labelledby="gc_g_ranks"></a></div>
+        </dl>
+        <a class="g-more" href="#historia"><span data-i18n="g_more">Czytaj więcej</span><svg class="ico" aria-hidden="true"><use href="#i-chevron-down"/></svg></a>
+      </div>
+    </div>
 
     <div class="wrap">
       <div class="s6" id="skrzynka">
@@ -2727,6 +2850,11 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
   </section>
 </main>
 
+<a class="g-float" data-href="discord" href="https://discord.gg/vkcup" target="_blank" rel="noopener">
+  <span class="g-ico"><svg class="ico" aria-hidden="true"><use href="#i-ticket"/></svg></span>
+  <span><b data-i18n="g_fl_t">Edycja III</b><small data-i18n="g_fl_s">Zapisy na Discordzie</small></span>
+</a>
+
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
@@ -2836,6 +2964,19 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
 
   /* ================= TŁUMACZENIA INTERFEJSU: [pl, en, de] ================= */
   var T = {
+    g_badge: ['Graj o wygraną', 'Play to win', 'Spiel um den Sieg'],
+    g_title: ['Największy camp <em>w Polsce</em>', 'The biggest camp <em>in Poland</em>', 'Das größte Camp <em>in Polen</em>'],
+    g_sub: ['Pula 10 000 zł · Edycja III · styczeń 2027', '10,000 PLN prize pool · Edition III · January 2027', '10.000 PLN Preisgeld · Edition III · Januar 2027'],
+    g_play: ['Graj teraz', 'Play now', 'Jetzt spielen'],
+    g_how: ['Pierwszy raz? Zobacz, jak dołączyć', 'First time? See how to join', 'Zum ersten Mal? So trittst du bei'],
+    g_legal: ['VKCup nie jest powiązany z Rockstar Games ani Take-Two Interactive i nie jest przez te firmy wspierany. Nazwy i znaki towarowe należą do ich właścicieli.', 'VKCup is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Names and trademarks belong to their owners.', 'VKCup ist nicht mit Rockstar Games oder Take-Two Interactive verbunden und wird von diesen nicht unterstützt. Namen und Marken gehören ihren Inhabern.'],
+    g_ab_eye: ['Nasz serwer', 'Our server', 'Unser Server'],
+    g_ab_h: ['Czym jest VKCup?', 'What is VKCup?', 'Was ist VKCup?'],
+    g_ab_p: ['VKCup to największy camp w Polsce, serwer FiveM zbudowany pod rywalizację: campy z pulą nagród, system Wager do pojedynków i mapy treningowe otwarte całą dobę. Składy trenują między turniejami, pną się po rangach i walczą o pierwsze miejsce.', 'VKCup is the biggest camp in Poland, a FiveM server built for competition: camps with a prize pool, a Wager system for duels and training maps open around the clock. Squads practise between tournaments, climb the ranks and fight for first place.', 'VKCup ist das größte Camp in Polen, ein FiveM-Server für den Wettkampf: Camps mit Preisgeld, ein Wager-System für Duelle und rund um die Uhr offene Trainingsmaps. Teams trainieren zwischen den Turnieren, steigen in den Rängen auf und kämpfen um Platz eins.'],
+    g_ranks: ['Rang do zdobycia', 'Ranks to earn', 'Ränge zu erreichen'],
+    g_more: ['Czytaj więcej', 'Read more', 'Mehr lesen'],
+    g_fl_t: ['Edycja III', 'Edition III', 'Edition III'],
+    g_fl_s: ['Zapisy na Discordzie', 'Sign up on Discord', 'Anmeldung auf Discord'],
     n_start: ['Start', 'Home', 'Start'], n_updates: ['Aktualizacje', 'Updates', 'Updates'], n_shop: ['Sklep', 'Store', 'Shop'], n_ranking: ['Ranking', 'Ranking', 'Rangliste'],
     n_history: ['Historia', 'History', 'Geschichte'], n_team: ['Team', 'Team', 'Team'], n_guide: ['Poradnik', 'Guide', 'Anleitung'], n_rules: ['Regulamin', 'Rules', 'Regeln'],
     wheel_btn: ['Koło fortuny', 'Daily wheel', 'Glücksrad'], login: ['Zaloguj', 'Log in', 'Anmelden'], logout: ['Wyloguj', 'Log out', 'Abmelden'],
@@ -3346,7 +3487,7 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
 
   /* ================= ROUTER ================= */
   var ALIAS = { changelog: 'aktualizacje' };
-  var first = true, currentView = null, wiping = false, pending = null;
+  var first = true, currentView = null, wiping = false;
   var wipe = $('#wipe'), links = $('#links');
   function show(h) {
     $$('[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== h; });
@@ -3362,15 +3503,21 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
     if (VIEWS.indexOf(h) < 0) h = 'start';
     if (first) { first = false; show(h); return; }
     if (h === currentView) return;
-    if (wiping) { pending = h; return; }
+    if (wiping) return; /* po zakonczeniu przejscia route() sprawdzi adres jeszcze raz */
     if (REDUCED) { show(h); window.scrollTo(0, 0); return; }
     wiping = true; reset(); wipe.classList.add('cover');
     setTimeout(function () {
       show(h); window.scrollTo(0, 0); wipe.classList.add('leave');
-      setTimeout(function () { reset(); wiping = false; if (pending && pending !== currentView) { var p = pending; pending = null; location.hash = p; } else pending = null; }, 540);
+      setTimeout(function () { reset(); wiping = false; route(); }, 540);
     }, 470);
   }
   addEventListener('hashchange', route);
+  /* klik w zakladke, na ktorej juz jestes, wraca na gore */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest('a[href^="#"]'); if (!a || ev.defaultPrevented) return;
+    var h = a.getAttribute('href').slice(1); h = ALIAS[h] || h;
+    if (h && h === currentView && location.hash === '#' + h) window.scrollTo({ top: 0, behavior: 'instant' });
+  });
 
   /* ================= LOGOWANIE DISCORDEM ================= */
   var USER = store('vkcup.user');
@@ -4101,9 +4248,11 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
     var u = CONFIG.liveUrl, el = $('#liveN'); if (!u || !el) return;
     fetch(u, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (a) {
       var n = Array.isArray(a) ? a.length : 0; el.removeAttribute('data-i18n'); el.textContent = t('live_n', { n: n });
+      $('#navLiveN').textContent = n; $('#navLive').hidden = false;
     }).catch(function () { /* zostaje napis domyślny */ });
   }
   pollLive(); setInterval(pollLive, 60000); startSx();
+  (function () { var host = (CONFIG.command || '').replace(/^connect\s+/i, '').trim(); if (host) $('#playNow').href = 'fivem://connect/' + host; })();
 
 
   /* ================= STRONA GŁÓWNA: kroki przypięte, ruch przy przewijaniu, FAQ ================= */
@@ -4229,7 +4378,7 @@ model-viewer:not(:defined) { display: grid; place-items: center; }
   });
   document.addEventListener('submit', function (ev) { if (ev.target.id === 'rcForm') { ev.preventDefault(); rcSubmit(ev.target); } });
   var X12 = {
-    n_recruit: ['Rekrutacja', 'Recruitment', 'Rekrutierung'], rc_label: ['Rekrutacja', 'Recruitment', 'Rekrutierung'], rc_h: ['Dołącz do ekipy.', 'Join the crew.', 'Werde Teil der Crew.'],
+    n_recruit: ['Rekrutacja', 'Recruitment', 'Rekrutierung'], n_how: ['Jak grać', 'How to play', 'So geht’s'], rc_label: ['Rekrutacja', 'Recruitment', 'Rekrutierung'], rc_h: ['Dołącz do ekipy.', 'Join the crew.', 'Werde Teil der Crew.'],
     rc_lead: ['Dwa podania: na media (streamerzy i twórcy) oraz do VK Teamu (administracja, support, developerzy, managerowie). Wybierz właściwe i wypełnij formularz.', 'Two applications: for media (streamers and creators) and for the VK Team (administration, support, developers, managers). Pick the right one and fill in the form.', 'Zwei Bewerbungen: für Media (Streamer und Creator) und für das VK Team (Administration, Support, Entwickler, Manager). Wähle die passende und fülle das Formular aus.'],
     rc_note: ['Pola oznaczone gwiazdką są wymagane. Podanie sprawdza zespół, a odpowiedź dostajesz na Discordzie.', 'Fields marked with an asterisk are required. The team reviews your application and you get a reply on Discord.', 'Mit Sternchen markierte Felder sind Pflicht. Das Team prüft deine Bewerbung und du bekommst eine Antwort auf Discord.'],
     rc_agree: ['Potwierdzam, że dane są prawdziwe i zgadzam się na ich przetworzenie na potrzeby rekrutacji.', 'I confirm the data is true and I agree to it being processed for recruitment.', 'Ich bestätige, dass die Angaben stimmen, und stimme der Verarbeitung für die Rekrutierung zu.'],
